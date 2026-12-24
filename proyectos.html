@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" href="icono.png?v=1">
     <link rel="apple-touch-icon" href="icono.png?v=1">
-    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
     <header class="perfil">
@@ -110,6 +110,7 @@
                     <h2>Estadísticas de fútbol</h2>
                     <p>Posiciones, partidos, goleadores y equipos en un solo lugar.</p>
                     <p class="hecho">Java, MySQL y Next.js</p>
+                    <p class="original">Copia. Original: <a href="https://github.com/Donalson-Ical/INTERDEPARTAMENT" target="_blank" rel="noopener">Donalson-Ical/INTERDEPARTAMENT</a></p>
                     <div class="botones">
                         <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
@@ -148,30 +149,78 @@
                     </div>
                 </li>
             </ul>
-            <details class="mas" id="mas">
-                <summary>Más repos: prácticas, tareas y copias</summary>
+            <div class="mas" id="mas">
+                <h2>Prácticas y tareas</h2>
                 <ul class="minis">
-                    <li data-tipo="universidad"><img src="img/parcial2.webp" alt="Ventana de registro médico" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener">parcial2</a><span class="descripcion">Segundo parcial de programación: ventana de escritorio que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</span><span class="lenguaje">Java y SQL Server</span></li>
-                    <li data-tipo="universidad"><img src="img/lockbyte.webp" alt="Página de LOCKBYTE" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener">PROYSMEESTRE3</a><span class="descripcion">Página de LOCKBYTE, cámaras de seguridad.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" aria-label="Abrir PROYSMEESTRE3">Abrir</a></li>
-                    <li data-tipo="universidad"><img src="img/conta2.webp" alt="Menú de flujo de efectivo" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener">conta2</a><span class="descripcion">Flujo de efectivo, hecho en grupo.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" aria-label="Abrir conta2">Abrir</a></li>
-                    <li data-tipo="universidad"><img src="img/petcare.webp" alt="Ícono de PetCare" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/PetCare" target="_blank" rel="noopener">PetCare</a><span class="descripcion">App de Android para cuidar mascotas. Por ahora tiene las pantallas de entrada y de menú: mascotas, citas, recordatorios e historial.</span><span class="lenguaje">Kotlin</span></li>
-                    <li data-tipo="universidad"><img src="img/salario.webp" alt="Cálculo de un salario de 5000 quetzales" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener">CalculoSalarioJava</a><span class="descripcion">Programa de consola: escribes el salario, le resta IGSS e IRTRA y te da el líquido.</span><span class="lenguaje">Java</span></li>
-                    <li data-tipo="universidad"><img src="img/biblioteca.webp" alt="Datos de un libro en la consola" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener">EJEMPLOPOO.9.8.25</a><span class="descripcion">Ejemplo de clase para aprender objetos: guarda los datos de un libro y los muestra.</span><span class="lenguaje">C#</span></li>
-                    <li data-tipo="universidad"><img src="img/operaciones.webp" alt="Multiplicación de 8 por 5 en la consola" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener">Grupo-2</a><span class="descripcion">Programa de consola del equipo Error404: suma, resta, multiplica y divide dos números.</span><span class="lenguaje">C#</span></li>
-                    <li data-tipo="universidad"><img src="img/calculadora.webp" alt="Menú de la calculadora en la consola" width="1200" height="750" loading="lazy"><a class="nombre" href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener">Calculadora-Grupo2</a><span class="descripcion">Base de una calculadora del equipo Error404. Solo llegó al menú.</span><span class="lenguaje">C#</span></li>
+                    <li data-tipo="universidad">
+                        <img src="img/lockbyte.webp" alt="Menú de la página de LOCKBYTE" width="1200" height="750" loading="lazy">
+                        <h3>Cámaras de seguridad</h3>
+                        <p>Página de LOCKBYTE para ver cámaras a distancia.</p>
+                        <p class="hecho">HTML</p>
+                        <p class="enlaces-mini"><a href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" aria-label="Abrir Cámaras de seguridad">Abrir</a><a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" aria-label="Ver código de Cámaras de seguridad">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/conta2.webp" alt="Menú para elegir el periodo del flujo de efectivo" width="1200" height="750" loading="lazy">
+                        <h3>Flujo de efectivo</h3>
+                        <p>Hoja contable por trimestre, cuatrimestre, semestre o año. Hecha en grupo.</p>
+                        <p class="hecho">HTML y CSS</p>
+                        <p class="enlaces-mini"><a href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" aria-label="Abrir Flujo de efectivo">Abrir</a><a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" aria-label="Ver código de Flujo de efectivo">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/petcare.webp" alt="Ícono de PetCare: un corazón sobre pelaje de animales" width="1200" height="750" loading="lazy">
+                        <h3>PetCare</h3>
+                        <p>App de Android para mascotas. Por ahora tiene la entrada y el menú.</p>
+                        <p class="hecho">Kotlin</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/PetCare" target="_blank" rel="noopener" aria-label="Ver código de PetCare">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/parcial2.webp" alt="Ventana del registro con los datos de un paciente" width="1200" height="750" loading="lazy">
+                        <h3>Registro médico</h3>
+                        <p>Ventana que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</p>
+                        <p class="hecho">Java y SQL Server</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener" aria-label="Ver código de Registro médico">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/salario.webp" alt="Consola con los descuentos de un salario de 5000 quetzales" width="1200" height="750" loading="lazy">
+                        <h3>Cálculo de salario</h3>
+                        <p>Le resta IGSS e IRTRA al salario y te da el líquido.</p>
+                        <p class="hecho">Java</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener" aria-label="Ver código de Cálculo de salario">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/biblioteca.webp" alt="Consola con los datos de un libro" width="1200" height="750" loading="lazy">
+                        <h3>Biblioteca</h3>
+                        <p>Ejemplo de clase para aprender objetos: guarda un libro y muestra sus datos.</p>
+                        <p class="hecho">C#</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener" aria-label="Ver código de Biblioteca">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/promedio.webp" alt="Consola con el promedio de cinco notas" width="1200" height="750" loading="lazy">
+                        <h3>Promedio de notas</h3>
+                        <p>Mi solución del primer parcial de Programación II. Revisa que cada dato sea un número.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Examen original: <a href="https://github.com/bcaal87/seccionATest" target="_blank" rel="noopener">bcaal87/seccionATest</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/seccionATest/tree/feature/promedio-0902248046/seccionATest/alumnos/0902248046/Promedio" target="_blank" rel="noopener" aria-label="Ver código de Promedio de notas">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/operaciones.webp" alt="Consola que multiplica 8 por 5" width="1200" height="750" loading="lazy">
+                        <h3>Operaciones básicas</h3>
+                        <p>Suma, resta, multiplica y divide. Ejercicio del equipo Error404.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Grupo-2" target="_blank" rel="noopener">jimmyc29/Grupo-2</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener" aria-label="Ver código de Operaciones básicas">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/calculadora.webp" alt="Consola con el menú de la calculadora" width="1200" height="750" loading="lazy">
+                        <h3>Calculadora</h3>
+                        <p>Base para un ejercicio del equipo Error404. Solo tiene el menú.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Calculadora-Grupo2" target="_blank" rel="noopener">jimmyc29/Calculadora-Grupo2</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener" aria-label="Ver código de Calculadora">Ver código</a></p>
+                    </li>
                 </ul>
-                <ul class="repos">
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/FotoGPSApp" target="_blank" rel="noopener">FotoGPSApp</a><span class="descripcion">App de Android que toma una foto, busca tu ubicación, te da la dirección y la abre en el mapa.</span><span class="lenguaje">Kotlin</span></li>
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/seccionATest" target="_blank" rel="noopener">seccionATest</a><span class="descripcion">Instrucciones del primer parcial de Programación II: sacar un promedio en C# y entregarlo por pull request.</span><span class="lenguaje">C#</span></li>
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">Ejercicio de pull requests, hecho desde mi cuenta de la U.</span><span class="lenguaje">HTML</span></li>
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo001" target="_blank" rel="noopener">Ejemplo001</a><span class="descripcion">Práctica de Git en mi computadora: commits, ramas y archivos que no se suben.</span><span class="lenguaje">Texto</span></li>
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo002" target="_blank" rel="noopener">Ejemplo002</a><span class="descripcion">Repositorio de prueba en GitHub, del 19 de julio de 2025. Solo tiene la descripción.</span><span class="lenguaje">Texto</span></li>
-                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a><span class="descripcion">La presentación que se ve al entrar a mi cuenta de la U.</span><span class="lenguaje">Markdown</span></li>
-                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/practica26.7.25" target="_blank" rel="noopener">practica26.7.25</a><span class="descripcion">Práctica de Git en clase, de julio de 2025: commits, ramas y una biografía corta. Solo tiene archivos de texto.</span><span class="lenguaje">Texto</span></li>
-                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">Ejercicio de la U para aprender pull requests: cada estudiante sumó su página de biografía al mismo repositorio.</span><span class="lenguaje">HTML</span></li>
-                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/skill-icons" target="_blank" rel="noopener">skill-icons</a><span class="descripcion">Copia del proyecto que dibuja los íconos de tecnologías de mi perfil. No es mío.</span><span class="lenguaje">Externo</span><a class="abrir" href="https://skillicons.dev" target="_blank" rel="noopener" aria-label="Abrir skill-icons">Abrir</a></li>
-                </ul>
-            </details>
+            </div>
+            <p class="cuentas">El resto está en mis cuentas de GitHub: <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a> y <a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a>.</p>
         </section>
 
         <section class="desarrollo" id="desarrollo">
@@ -226,6 +275,6 @@
     </main>
 
     <script src="galeria.js?v=10"></script>
-    <script src="proyectos.js?v=2"></script>
+    <script src="proyectos.js?v=3"></script>
 </body>
 </html>
