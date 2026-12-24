@@ -272,8 +272,8 @@
         const conocida = Pasos.puerta();
         atraida = false;
         verde = 3;
-        if (conocida && combo === 4) {
-            voz.textContent = '«Otra vez el verde. Qué raro.»';
+        if (conocida && combo < 30) {
+            voz.textContent = combo === 4 ? '«Otra vez el verde. Qué raro.»' : '«Diez. El verde ya te conoce.»';
             const salida = VERDE + Math.PI + (Math.random() - 0.5);
             bola.vx = Math.cos(salida) * 1.1;
             bola.vy = Math.sin(salida) * 1.1;
@@ -281,7 +281,7 @@
         }
         if (combo === 30) lloverFichas();
         terminar();
-        voz.textContent = conocida ? `${puntos} puntos. «El verde ya te conoce.»` : '«Cayó en el verde. Nunca cae en el verde.»';
+        voz.textContent = conocida ? `${puntos} puntos. «Treinta. Ya vete a dormir.»` : '«Cayó en el verde. Nunca cae en el verde.»';
         Pasos.hallarPuerta();
         dispatchEvent(new Event('paso'));
         setTimeout(() => document.getElementById('puerta').scrollIntoView(), 1100);
