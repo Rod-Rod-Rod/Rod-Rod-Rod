@@ -1,0 +1,44 @@
+# Todos los días revisa los proyectos y actualiza las capturas que cambiaron.
+# También se puede correr a mano: pestaña Actions, Actualizar capturas, Run workflow.
+name: Actualizar capturas
+
+on:
+  schedule:
+    - cron: '14 9 * * *' # 3:14 de la madrugada en Guatemala
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: capturas
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - id: captura
+        continue-on-error: true
+        run: node capturas/capturar.js
+      - name: Guardar las que cambiaron
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add img
+          if git diff --cached --quiet; then echo "Nada cambió"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar capturas"
+          git pull --rebase
+          git push
+          # Lo que sube este robot no publica la página solo: hay que pedirlo.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Avisar si alguna falló
+        if: steps.captura.outcome == 'failure'
+        run: echo "Una captura falló. Se quedó la imagen anterior." && exit 1

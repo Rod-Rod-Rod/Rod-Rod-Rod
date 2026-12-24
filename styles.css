@@ -1197,8 +1197,37 @@ textarea {
     cursor: pointer;
 }
 
-.mas .repos {
-    margin-top: 0.75rem;
+.minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 1.75rem 1.25rem;
+    margin: 0.75rem 0 2.5rem;
+}
+
+.minis li {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+}
+
+.minis img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+.minis .nombre,
+.minis .abrir {
+    justify-self: start;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.minis .lenguaje {
+    color: var(--gris);
 }
 
 .repos li {
