@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" href="icono.png?v=1">
     <link rel="apple-touch-icon" href="icono.png?v=1">
-    <link rel="stylesheet" href="styles.css?v=20">
+    <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
     <header class="perfil">
@@ -39,191 +39,137 @@
     <main>
         <section class="portada corta">
             <h1>Proyectos</h1>
-            <p>Personales, de trabajo y de la universidad. Los que dicen «Abrir» se pueden usar ahora mismo.</p>
             <nav class="botones filtros" aria-label="Tipo de proyecto">
+                <a href="#todos" class="btn">Todos</a>
                 <a href="#personal" class="btn">Personal</a>
                 <a href="#trabajo" class="btn">Trabajo</a>
                 <a href="#universidad" class="btn">Universidad</a>
                 <a href="#desarrollo" class="btn">En desarrollo</a>
-                <a href="#repos" class="btn">Todos los repos</a>
             </nav>
         </section>
         <div class="franja" aria-hidden="true"></div>
 
-        <section id="personal">
-            <h2>Personal</h2>
-            <p class="cuenta">Lo que hago por mi cuenta. Está en <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a>.</p>
+        <section id="cuadricula" aria-label="Proyectos">
             <ul class="tarjetas">
-                <li class="tarjeta">
-                    <img src="img/circunferencia-arena.webp" alt="Vista previa de Circunferencia" width="1280" height="720" loading="lazy">
-                    <h3>Circunferencia</h3>
-                    <p>Un pong circular dentro de una ruleta: coleccionas bolas, mejoras tu mesa y apuestas tus fichas.</p>
-                    <p class="hecho">Videojuego hecho en Godot</p>
-                    <p class="hecho">En desarrollo. El código es privado por el momento.</p>
-                    <div class="botones"><a href="#desarrollo" class="btn">Conocer la historia</a></div>
+                <li class="tarjeta" data-tipo="personal desarrollo">
+                    <img src="img/circunferencia-arena.webp" alt="Vista previa de Circunferencia" width="1280" height="720">
+                    <p class="tipo">En desarrollo</p>
+                    <h2>Circunferencia</h2>
+                    <p>Un pong circular dentro de una ruleta. Lo difícil es irse.</p>
+                    <p class="hecho">Videojuego en Godot</p>
+                    <div class="botones">
+                        <a href="#desarrollo" class="btn btn-lleno">Ver historia</a>
+                    </div>
                 </li>
-                <li class="tarjeta">
+                <li class="tarjeta" data-tipo="personal">
                     <img src="img/contragenerator.webp?v=8" alt="Vista previa de Generador de contraseñas" width="1200" height="750">
-                    <h3>Generador de contraseñas</h3>
+                    <p class="tipo">Personal</p>
+                    <h2>Generador de contraseñas</h2>
                     <p>Crea contraseñas seguras y te dice qué tan difíciles son de adivinar.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/ocr.webp?v=7" alt="Vista previa de Imagen a texto" width="1200" height="750" class="claro">
-                    <h3>Imagen a texto</h3>
-                    <p>Subes, pegas o arrastras una imagen y te devuelve el texto que tiene.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
-                    <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
+                <li class="tarjeta" data-tipo="personal">
                     <img src="img/atrapanumero.webp?v=10" alt="Vista previa de Atrapa el número" width="1200" height="750">
-                    <h3>Atrapa el número</h3>
-                    <p>Juego: toca el número que te piden antes de que se acabe el tiempo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <p class="tipo">Personal</p>
+                    <h2>Atrapa el número</h2>
+                    <p>Toca el número que te piden antes de que se acabe el tiempo.</p>
+                    <p class="hecho">Juego en JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/atrapanumero/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/portafolio.webp?v=11" alt="Vista previa de Este portafolio" width="1200" height="750">
-                    <h3>Este portafolio</h3>
-                    <p>La página que estás viendo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/ocr.webp?v=7" alt="Vista previa de Imagen a texto" width="1200" height="750" class="claro">
+                    <p class="tipo">Personal</p>
+                    <h2>Imagen a texto</h2>
+                    <p>Subes una imagen y te devuelve el texto que tiene.</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
-                        <a href="index.html" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener" class="btn">Ver código</a>
+                        <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-            </ul>
-            <h3 class="repos-titulo">Prácticas y copias</h3>
-            <ul class="repos">
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/practica26.7.25" target="_blank" rel="noopener">practica26.7.25</a><span class="descripcion">Práctica de Git en clase, de julio de 2025: commits, ramas y una biografía corta. Solo tiene archivos de texto.</span><span class="lenguaje">Texto</span></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">Ejercicio de la U para aprender pull requests: cada estudiante sumó su página de biografía al mismo repositorio.</span><span class="lenguaje">HTML</span></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/skill-icons" target="_blank" rel="noopener">skill-icons</a><span class="descripcion">Copia del proyecto que dibuja los íconos de tecnologías de mi perfil. No es mío.</span><span class="lenguaje">Externo</span><a class="abrir" href="https://skillicons.dev" target="_blank" rel="noopener" aria-label="Abrir skill-icons">Abrir</a></li>
-            </ul>
-        </section>
-
-        <section id="trabajo">
-            <h2>Trabajo</h2>
-            <p class="cuenta">Páginas a las que les doy mantenimiento.</p>
-            <ul class="tarjetas">
-                <li class="tarjeta">
-                    <img src="img/ekipment.webp" alt="Vista previa de la página de EKIPMENT" width="1200" height="750">
-                    <h3>Página de EKIPMENT</h3>
-                    <p>La mantengo al día desde marzo de 2026: agrego apartados y actualizo textos, fotos y videos.</p>
-                    <p>No la creé yo. Ya existía y sigue el modelo de diseño de la empresa; mi parte es actualizarla.</p>
+                <li class="tarjeta" data-tipo="trabajo">
+                    <img src="img/ekipment.webp" alt="Vista previa de Página de EKIPMENT" width="1200" height="750">
+                    <p class="tipo">Trabajo</p>
+                    <h2>Página de EKIPMENT</h2>
+                    <p>No la creé yo: la mantengo al día desde marzo de 2026.</p>
                     <p class="hecho">Google Sites</p>
                     <div class="botones">
                         <a href="https://www.ekipment-gt.com" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                     </div>
                 </li>
-            </ul>
-        </section>
-
-        <section id="universidad">
-            <h2>Universidad</h2>
-            <p class="cuenta">Proyectos de la carrera. Mi cuenta de la U es <a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a>.</p>
-            <ul class="tarjetas">
-                <li class="tarjeta">
+                <li class="tarjeta" data-tipo="universidad">
                     <img src="img/interdepartament.webp?v=6" alt="Vista previa de Estadísticas de fútbol" width="1200" height="750">
-                    <h3>Estadísticas de fútbol</h3>
+                    <p class="tipo">Universidad</p>
+                    <h2>Estadísticas de fútbol</h2>
                     <p>Posiciones, partidos, goleadores y equipos en un solo lugar.</p>
                     <p class="hecho">Java, MySQL y Next.js</p>
                     <div class="botones">
                         <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/circuitos.webp?v=7" alt="Vista previa de Simulador de circuitos" width="1200" height="750" class="claro">
-                    <h3>Simulador de circuitos</h3>
+                <li class="tarjeta" data-tipo="universidad">
+                    <img src="img/circuitos.webp?v=7" alt="Vista previa de Simulador de circuitos" width="1200" height="750" class="claro" loading="lazy">
+                    <p class="tipo">Universidad</p>
+                    <h2>Simulador de circuitos</h2>
                     <p>Calcula resistencia, corriente y voltaje, en serie o en paralelo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
                         <a href="circuitos/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/estadistica.webp" alt="Vista previa de Tabla de frecuencia" width="1200" height="750">
-                    <h3>Tabla de frecuencia</h3>
-                    <p>Pegas tus datos y arma la tabla agrupada con media, mediana, moda y desviación.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                <li class="tarjeta" data-tipo="universidad">
+                    <img src="img/estadistica.webp" alt="Vista previa de Tabla de frecuencia" width="1200" height="750" loading="lazy">
+                    <p class="tipo">Universidad</p>
+                    <h2>Tabla de frecuencia</h2>
+                    <p>Pegas tus datos y arma la tabla con media, mediana y moda.</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
                         <a href="https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/lockbyte.webp?v=6" alt="Vista previa de Cámaras de seguridad" width="1200" height="750">
-                    <h3>Cámaras de seguridad</h3>
-                    <p>Página de LOCKBYTE para ver cámaras a distancia.</p>
-                    <p class="hecho">HTML</p>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/portafolio.webp?v=11" alt="Vista previa de Este portafolio" width="1200" height="750" loading="lazy">
+                    <p class="tipo">Personal</p>
+                    <h2>Este portafolio</h2>
+                    <p>La página que estás viendo. Tiene una mesa para jugar.</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
-                    <img src="img/conta2.webp?v=6" alt="Vista previa de Flujo de efectivo" width="1200" height="750" class="claro">
-                    <h3>Flujo de efectivo</h3>
-                    <p>Hoja contable por trimestre, cuatrimestre, semestre o año. Hecha en grupo.</p>
-                    <p class="hecho">HTML y CSS</p>
-                    <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" class="btn">Ver código</a>
+                        <a href="index.html" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                        <a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
             </ul>
-        </section>
-
-        <section id="repos">
-            <h2>Todos los repos</h2>
-            <p class="cuenta">Los 25 de mis dos cuentas de GitHub, también las prácticas. El nombre lleva al código.</p>
-            <h3 class="repos-titulo">Se abren en el navegador</h3>
-            <ul class="repos">
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener">contragenerator</a><span class="descripcion">Generador de contraseñas y frases.</span><span class="lenguaje">JavaScript</span><a class="abrir" href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" aria-label="Abrir contragenerator">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener">ocrgratuito</a><span class="descripcion">Convierte imágenes a texto.</span><span class="lenguaje">JavaScript</span><a class="abrir" href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" aria-label="Abrir ocrgratuito">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener">atrapanumero</a><span class="descripcion">Juego de atrapar el número que te piden.</span><span class="lenguaje">JavaScript</span><a class="abrir" href="https://rod-rod-rod.github.io/atrapanumero/" target="_blank" rel="noopener" aria-label="Abrir atrapanumero">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a><span class="descripcion">Este portafolio y mi perfil de GitHub.</span><span class="lenguaje">HTML</span><a class="abrir" href="index.html" target="_blank" rel="noopener" aria-label="Abrir Rod-Rod-Rod">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener">PROYSMEESTRE3</a><span class="descripcion">Página de LOCKBYTE, cámaras de seguridad.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" aria-label="Abrir PROYSMEESTRE3">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener">conta2</a><span class="descripcion">Flujo de efectivo, hecho en grupo.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" aria-label="Abrir conta2">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener">PROYECTOFISICAII</a><span class="descripcion">Simulador de circuitos en serie y paralelo.</span><span class="lenguaje">JavaScript</span><a class="abrir" href="circuitos/" target="_blank" rel="noopener" aria-label="Abrir PROYECTOFISICAII">Abrir</a></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI" target="_blank" rel="noopener">PROYECTOESTADISTICAI</a><span class="descripcion">Tabla de frecuencia agrupada con media, mediana y moda.</span><span class="lenguaje">JavaScript</span><a class="abrir" href="https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/" target="_blank" rel="noopener" aria-label="Abrir PROYECTOESTADISTICAI">Abrir</a></li>
-            </ul>
-            <h3 class="repos-titulo">Programas y apps</h3>
-            <ul class="repos">
-                <li><strong>circunferencia</strong><span class="descripcion">Mi videojuego: un pong circular dentro de una ruleta, en 5 idiomas. El código es privado por el momento.</span><span class="lenguaje">GDScript</span><a class="abrir" href="#desarrollo" aria-label="Abrir Circunferencia">Ver</a></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener">INTERDEPARTAMENT</a><span class="descripcion">Posiciones, partidos y goleadores de fútbol, con API y base de datos MySQL. Usa lista enlazada y tabla hash propias.</span><span class="lenguaje">Java y Next.js</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/FotoGPSApp" target="_blank" rel="noopener">FotoGPSApp</a><span class="descripcion">App de Android que toma una foto, busca tu ubicación, te da la dirección y la abre en el mapa.</span><span class="lenguaje">Kotlin</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/PetCare" target="_blank" rel="noopener">PetCare</a><span class="descripcion">App de Android para cuidar mascotas. Por ahora tiene las pantallas de entrada y de menú: mascotas, citas, recordatorios e historial.</span><span class="lenguaje">Kotlin</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener">parcial2</a><span class="descripcion">Segundo parcial de programación: ventana de escritorio que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</span><span class="lenguaje">Java y SQL Server</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a><span class="descripcion">La presentación que se ve al entrar a mi cuenta de la U.</span><span class="lenguaje">Markdown</span></li>
-            </ul>
-            <h3 class="repos-titulo">Prácticas de clase</h3>
-            <ul class="repos">
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener">CalculoSalarioJava</a><span class="descripcion">Programa de consola: escribes el salario, le resta IGSS e IRTRA y te da el líquido.</span><span class="lenguaje">Java</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener">EJEMPLOPOO.9.8.25</a><span class="descripcion">Ejemplo de clase para aprender objetos: guarda los datos de un libro y los muestra.</span><span class="lenguaje">C#</span></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/practica26.7.25" target="_blank" rel="noopener">practica26.7.25</a><span class="descripcion">Práctica de Git en clase, de julio de 2025: commits, ramas y una biografía corta. Solo tiene archivos de texto.</span><span class="lenguaje">Texto</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo001" target="_blank" rel="noopener">Ejemplo001</a><span class="descripcion">Práctica de Git en mi computadora: commits, ramas y archivos que no se suben.</span><span class="lenguaje">Texto</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo002" target="_blank" rel="noopener">Ejemplo002</a><span class="descripcion">Repositorio de prueba en GitHub, del 19 de julio de 2025. Solo tiene la descripción.</span><span class="lenguaje">Texto</span></li>
-            </ul>
-            <h3 class="repos-titulo">Copias de otros repositorios</h3>
-            <ul class="repos">
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener">Grupo-2</a><span class="descripcion">Programa de consola del equipo Error404: suma, resta, multiplica y divide dos números.</span><span class="lenguaje">C#</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener">Calculadora-Grupo2</a><span class="descripcion">Base de una calculadora del equipo Error404. Solo llegó al menú.</span><span class="lenguaje">C#</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/seccionATest" target="_blank" rel="noopener">seccionATest</a><span class="descripcion">Instrucciones del primer parcial de Programación II: sacar un promedio en C# y entregarlo por pull request.</span><span class="lenguaje">C#</span></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">Ejercicio de la U para aprender pull requests: cada estudiante sumó su página de biografía al mismo repositorio.</span><span class="lenguaje">HTML</span></li>
-                <li><a class="nombre" href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">El mismo ejercicio de pull requests, hecho desde mi cuenta de la U.</span><span class="lenguaje">HTML</span></li>
-                <li><a class="nombre" href="https://github.com/Rod-Rod-Rod/skill-icons" target="_blank" rel="noopener">skill-icons</a><span class="descripcion">Copia del proyecto que dibuja los íconos de tecnologías de mi perfil. No es mío.</span><span class="lenguaje">Externo</span><a class="abrir" href="https://skillicons.dev" target="_blank" rel="noopener" aria-label="Abrir skill-icons">Abrir</a></li>
-            </ul>
+            <details class="mas" id="mas">
+                <summary>Más repos: prácticas, tareas y copias</summary>
+                <ul class="repos">
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/FotoGPSApp" target="_blank" rel="noopener">FotoGPSApp</a><span class="descripcion">App de Android que toma una foto, busca tu ubicación, te da la dirección y la abre en el mapa.</span><span class="lenguaje">Kotlin</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/PetCare" target="_blank" rel="noopener">PetCare</a><span class="descripcion">App de Android para cuidar mascotas. Por ahora tiene las pantallas de entrada y de menú: mascotas, citas, recordatorios e historial.</span><span class="lenguaje">Kotlin</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener">parcial2</a><span class="descripcion">Segundo parcial de programación: ventana de escritorio que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</span><span class="lenguaje">Java y SQL Server</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener">PROYSMEESTRE3</a><span class="descripcion">Página de LOCKBYTE, cámaras de seguridad.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" aria-label="Abrir PROYSMEESTRE3">Abrir</a></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener">conta2</a><span class="descripcion">Flujo de efectivo, hecho en grupo.</span><span class="lenguaje">HTML</span><a class="abrir" href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" aria-label="Abrir conta2">Abrir</a></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener">CalculoSalarioJava</a><span class="descripcion">Programa de consola: escribes el salario, le resta IGSS e IRTRA y te da el líquido.</span><span class="lenguaje">Java</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener">EJEMPLOPOO.9.8.25</a><span class="descripcion">Ejemplo de clase para aprender objetos: guarda los datos de un libro y los muestra.</span><span class="lenguaje">C#</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener">Grupo-2</a><span class="descripcion">Programa de consola del equipo Error404: suma, resta, multiplica y divide dos números.</span><span class="lenguaje">C#</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener">Calculadora-Grupo2</a><span class="descripcion">Base de una calculadora del equipo Error404. Solo llegó al menú.</span><span class="lenguaje">C#</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/seccionATest" target="_blank" rel="noopener">seccionATest</a><span class="descripcion">Instrucciones del primer parcial de Programación II: sacar un promedio en C# y entregarlo por pull request.</span><span class="lenguaje">C#</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">El mismo ejercicio de pull requests, hecho desde mi cuenta de la U.</span><span class="lenguaje">HTML</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo001" target="_blank" rel="noopener">Ejemplo001</a><span class="descripcion">Práctica de Git en mi computadora: commits, ramas y archivos que no se suben.</span><span class="lenguaje">Texto</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/Ejemplo002" target="_blank" rel="noopener">Ejemplo002</a><span class="descripcion">Repositorio de prueba en GitHub, del 19 de julio de 2025. Solo tiene la descripción.</span><span class="lenguaje">Texto</span></li>
+                    <li data-tipo="universidad"><a class="nombre" href="https://github.com/RodrigoYalibat/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a><span class="descripcion">La presentación que se ve al entrar a mi cuenta de la U.</span><span class="lenguaje">Markdown</span></li>
+                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/practica26.7.25" target="_blank" rel="noopener">practica26.7.25</a><span class="descripcion">Práctica de Git en clase, de julio de 2025: commits, ramas y una biografía corta. Solo tiene archivos de texto.</span><span class="lenguaje">Texto</span></li>
+                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/appcontribucion" target="_blank" rel="noopener">appcontribucion</a><span class="descripcion">Ejercicio de la U para aprender pull requests: cada estudiante sumó su página de biografía al mismo repositorio.</span><span class="lenguaje">HTML</span></li>
+                    <li data-tipo="personal"><a class="nombre" href="https://github.com/Rod-Rod-Rod/skill-icons" target="_blank" rel="noopener">skill-icons</a><span class="descripcion">Copia del proyecto que dibuja los íconos de tecnologías de mi perfil. No es mío.</span><span class="lenguaje">Externo</span><a class="abrir" href="https://skillicons.dev" target="_blank" rel="noopener" aria-label="Abrir skill-icons">Abrir</a></li>
+                </ul>
+            </details>
         </section>
 
         <section class="desarrollo" id="desarrollo">
@@ -278,6 +224,6 @@
     </main>
 
     <script src="galeria.js?v=10"></script>
-    <script src="proyectos.js?v=1"></script>
+    <script src="proyectos.js?v=2"></script>
 </body>
 </html>

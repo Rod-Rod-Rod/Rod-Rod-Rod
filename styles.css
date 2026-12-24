@@ -821,8 +821,8 @@ textarea {
 
 .tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
 }
 
 .tarjeta {
@@ -835,7 +835,7 @@ textarea {
 }
 
 .tarjeta > :not(img) {
-    margin-inline: 1.5rem;
+    margin-inline: 1.15rem;
 }
 
 .tarjeta img {
@@ -852,18 +852,32 @@ textarea {
     filter: brightness(0.82);
 }
 
-.tarjeta h3 {
-    margin-block: 1.4rem 0.4rem;
-    font: 800 1.45rem/1.2 'Archivo', Arial, sans-serif;
+/* La categoría va sobre la orilla de la captura. */
+.tarjeta .tipo {
+    z-index: 1;
+    align-self: flex-start;
+    margin-top: -0.95rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    background: var(--verde);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.tarjeta .btn {
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+}
+
+.tarjeta h2 {
+    margin-block: 0.8rem 0.4rem;
+    font: 800 1.3rem/1.2 'Archivo', Arial, sans-serif;
     text-transform: none;
 }
 
-.tarjeta p + p:not(.hecho) {
-    margin-top: 0.6rem;
-}
-
 .tarjeta .botones {
-    margin-block: auto 1.5rem;
+    gap: 0.5rem;
+    margin-block: auto 1.15rem;
     padding-top: 1.25rem;
 }
 
@@ -873,17 +887,10 @@ textarea {
     color: var(--negro);
 }
 
-.tarjeta .estado {
-    margin: 0;
-}
-
 [hidden] {
     display: none !important;
 }
 
-#trabajo,
-#universidad,
-#repos,
 #desarrollo {
     padding-top: 5rem;
 }
@@ -1177,14 +1184,21 @@ textarea {
     font-size: 1.15rem;
 }
 
-/* Todos los repositorios */
-.repos-titulo {
-    margin: 2.75rem 0 0.75rem;
-    font-size: 1.4rem;
+/* Los demás repositorios */
+.mas {
+    margin-top: 2.5rem;
 }
 
-.cuenta + .repos-titulo {
-    margin-top: 0;
+.mas summary {
+    width: fit-content;
+    padding-block: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mas .repos {
+    margin-top: 0.75rem;
 }
 
 .repos li {
@@ -1274,9 +1288,6 @@ footer {
         padding-block: 3.5rem;
     }
 
-    #trabajo,
-    #universidad,
-    #repos,
     #desarrollo {
         padding-top: 3.5rem;
     }
