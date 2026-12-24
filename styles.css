@@ -666,7 +666,7 @@ textarea {
     background: #5e2a22;
 }
 
-/* Repositorios */
+/* Proyectos */
 .corta {
     padding-block: 3.5rem;
 }
@@ -710,6 +710,10 @@ textarea {
     text-transform: none;
 }
 
+.tarjeta p + p:not(.hecho) {
+    margin-top: 0.6rem;
+}
+
 .tarjeta .botones {
     margin-block: auto 1.5rem;
     padding-top: 1.25rem;
@@ -729,6 +733,7 @@ textarea {
     display: none !important;
 }
 
+#trabajo,
 #universidad,
 #desarrollo {
     padding-top: 5rem;
@@ -1086,6 +1091,7 @@ footer {
         padding-block: 3.5rem;
     }
 
+    #trabajo,
     #universidad,
     #desarrollo {
         padding-top: 3.5rem;
@@ -1118,14 +1124,13 @@ footer {
     }
 
     .filtros {
-        flex-wrap: nowrap;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 0.5rem;
     }
 
     .filtros .btn {
-        flex: 1 1 auto;
         padding: 0 0.4rem;
-        font-size: clamp(0.875rem, 3.9vw, 1.0625rem);
         white-space: nowrap;
     }
 
