@@ -9,6 +9,20 @@ Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-3a4a3f?style=for-the-badge)](https://www.linkedin.com/in/raydc2005)
 [![Instagram](https://img.shields.io/badge/Instagram-3a4a3f?style=for-the-badge&logo=instagram&logoColor=f4f1ea)](https://www.instagram.com/ra_ydc/)
 
+<p align="center">
+  <a href="https://rod-rod-rod.github.io/Rod-Rod-Rod/#puerta"><img src="img/mesa.svg" alt="Una ruleta con una bola que rebota sola" width="240"></a>
+</p>
+
+<p align="center"><em>La mesa está vacía. La bola gira sola.</em></p>
+
+<details>
+<summary>Hay una ficha tirada en el piso</summary>
+
+Tiene grabado un **3**. Va primero.
+
+Faltan dos. La segunda se le cayó a alguien que estaba creando una contraseña, y quedó hasta abajo del [README de ese repo](https://github.com/Rod-Rod-Rod/contragenerator#una-ficha).
+</details>
+
 ## Experiencia
 
 **EKIPMENT**, Santa Cruz Verapaz
