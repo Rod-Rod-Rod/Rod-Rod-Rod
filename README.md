@@ -13,6 +13,7 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 
 | Proyecto | Qué hace | |
 | :-- | :-- | :-- |
+| **Circunferencia** (en desarrollo) | Videojuego en Godot. Un pong circular dentro de una ruleta: coleccionas bolas, mejoras tu mesa y apuestas tus fichas. | [Capturas](https://rod-rod-rod.github.io/Rod-Rod-Rod/repos.html#desarrollo) |
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
 | **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
