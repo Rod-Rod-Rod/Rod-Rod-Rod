@@ -26,7 +26,7 @@ Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y
 | **PROYECTOESTADISTICAI** | Arma la tabla de frecuencia agrupada con media, mediana y moda | [Probar](https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/) · [Código](https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Probar](https://rod-rod-rod.github.io/Rod-Rod-Rod/circuitos/) · [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
 
-La lista completa está en [Todos los repos](https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html#repos).
+La lista completa está en [Proyectos](https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html).
 
 ## Con qué trabajo
 
