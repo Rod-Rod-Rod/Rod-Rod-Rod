@@ -13,7 +13,7 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 
 **EKIPMENT**, Santa Cruz Verapaz
 - **Encargado de bodega** (enero 2026 a hoy): inventario, reportes y apoyo administrativo.
-- **Soporte de la página web** (junio 2026 a hoy): mantengo al día [ekipment-gt.com](https://ekipment-gt.com), hecha en Google Sites. Sigo el modelo que ya tiene la empresa, así que la estética no la decido yo.
+- **Soporte de la página web** (marzo 2026 a hoy): mantengo al día [ekipment-gt.com](https://ekipment-gt.com), hecha en Google Sites. Sigo el modelo que ya tiene la empresa, así que la estética no la decido yo.
 
 ## Proyectos
 
