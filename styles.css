@@ -869,7 +869,8 @@ textarea {
     padding-inline: 0.9rem;
 }
 
-.tarjeta h2 {
+.tarjeta h2,
+.tarjeta h3 {
     margin-block: 0.8rem 0.4rem;
     font: 800 1.3rem/1.2 'Archivo', Arial, sans-serif;
     text-transform: none;
@@ -879,6 +880,48 @@ textarea {
     gap: 0.5rem;
     margin-block: auto 1.15rem;
     padding-top: 1.25rem;
+}
+
+.tarjeta p:not([class]) + p:not([class]) {
+    margin-top: 0.75rem;
+}
+
+/* La principal ocupa toda la fila. Si hay espacio, la captura va a la izquierda. */
+.ancha {
+    grid-column: 1 / -1;
+}
+
+.ancha img {
+    aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 78rem) {
+    .ancha {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-rows: auto auto auto auto 1fr;
+    }
+
+    .ancha img {
+        grid-row: 1 / -1;
+        height: 100%;
+        object-position: left;
+        border-right: 1px solid var(--linea);
+        border-bottom: 0;
+    }
+
+    .ancha > :not(img) {
+        grid-column: 2;
+    }
+
+    .ancha .tipo {
+        justify-self: start;
+        margin-top: 1.15rem;
+    }
+
+    .ancha .botones {
+        align-self: end;
+    }
 }
 
 .filtros [aria-current],
@@ -1017,40 +1060,6 @@ textarea {
 
 .cuadritos [aria-current] {
     border-color: var(--blanco);
-}
-
-.relato {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 3rem;
-    margin-top: 3rem;
-}
-
-.relato h3,
-.idiomas-titulo {
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
-}
-
-.relato p + p {
-    margin-top: 1rem;
-}
-
-.idiomas-titulo {
-    margin-top: 3rem;
-}
-
-.idiomas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.idiomas li {
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    background: var(--verde);
-    font-weight: 700;
 }
 
 .estado {
@@ -1372,7 +1381,6 @@ footer {
 
     .inicio,
     .puerta,
-    .relato,
     .fuertes,
     .trayecto li,
     .contacto,
