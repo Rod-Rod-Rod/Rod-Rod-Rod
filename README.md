@@ -22,7 +22,7 @@ Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y
 | **Circunferencia** (en desarrollo) | Videojuego en Godot, en 5 idiomas. Un pong circular dentro de una ruleta, con la historia de un casino del que cuesta irse | [Historia y capturas](https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html#desarrollo) |
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
-| **INTERDEPARTAMENT** | Estadísticas de fútbol, en grupo. Me encargué de lo visual | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) · [Repo del grupo](https://github.com/Donalson-Ical/INTERDEPARTAMENT) |
+| **INTERDEPARTAMENT** | Estadísticas de fútbol, en grupo de 4. Hice el backend en Java con Spring Boot: API REST, lista enlazada, tabla hash, árbol AVL y cola propias | [Mi código](https://github.com/Donalson-Ical/INTERDEPARTAMENT/tree/main/src/main/java/org/rodrodrod) · [Repo del grupo](https://github.com/Donalson-Ical/INTERDEPARTAMENT) |
 | **PROYECTOESTADISTICAI** | Arma la tabla de frecuencia agrupada con media, mediana y moda | [Probar](https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/) · [Código](https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Probar](https://rod-rod-rod.github.io/Rod-Rod-Rod/circuitos/) · [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
 
