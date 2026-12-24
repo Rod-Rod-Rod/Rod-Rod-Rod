@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de circuitos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Simulador de Circuitos Resistivos</h1>
+
+<!-- CONTENEDOR PARA ALINEAR FORMULARIO Y RESULTADOS -->
+<div id="contenedor-principal">
+    <!-- PANEL IZQUIERDO: FORMULARIO -->
+    <form id="formCircuito">
+        <h3>Ingreso de Datos</h3>
+        Voltaje (V): <input type="number" id="voltaje" step="0.01" required>
+        Tipo de conexión:
+        <select id="tipo">
+            <option value="serie">Serie</option>
+            <option value="paralelo">Paralelo</option>
+        </select>
+
+        <div id="resistoresContainer"></div>
+        <button type="button" id="agregarResistorBtn">Agregar Resistor</button>
+        <button type="submit">Calcular</button>
+        <button type="button" id="reiniciarBtn">Reiniciar</button>
+    </form>
+
+    <!-- PANEL DERECHO: RESULTADOS -->
+    <div id="resultados">
+        <table id="tablaResultados">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Resistencia (Ω)</th>
+                    <th>Voltaje (V)</th>
+                    <th>Corriente (A)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filas generadas dinámicamente -->
+            </tbody>
+        </table>
+        <br>
+        <p id="resTotal">Resistencia Total: —</p>
+        <p id="corrienteTotal">Corriente Total: —</p>
+        <p id="voltajeTotal">Voltaje Total: —</p>
+    </div>
+</div>
+
+<!-- CANVAS DEL CIRCUITO -->
+<canvas id="canvasCircuito" width="1200" height="400"></canvas>
+<button id="descargarImagenBtn" type="button">Obtener imagen PNG</button>
+
+<script src="script.js"></script>
+</body>
+
+</html>

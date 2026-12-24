@@ -74,11 +74,11 @@
         combo = 0;
         if (--vidas > 0) return sacar();
         voz.textContent = `${puntos} puntos. ${FRASES[Math.min(++rondas, FRASES.length - 1)]}`;
-        if (Pasos.leer() === 0) escapar();
+        if (Pasos.leer() === 0 && rondas > 1) escapar();
         terminar();
     }
 
-    // La primera vez que se pierde, la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
+    // Quien pierde dos partidas ya se quedó a jugar: la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
     async function escapar() {
         Pasos.guardar(1);
         const anuncio = document.getElementById('anuncio');
