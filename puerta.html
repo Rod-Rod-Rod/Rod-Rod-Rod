@@ -6,7 +6,7 @@
     <title>3:14</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body class="adentro">
     <main>
@@ -14,22 +14,27 @@
         <div id="cerrada" class="lineas">
             <p>La puerta está cerrada desde este lado.</p>
             <p>Adentro se oye una bola que gira.</p>
-            <a href="index.html#puerta" class="btn">Buscar la hora</a>
+            <a href="index.html" class="btn">Volver a la mesa</a>
         </div>
-        <div id="abierta" class="lineas" hidden>
-            <p>Del otro lado hay una mesa redonda. Alguien ya había puesto tu nombre en la silla.</p>
-            <p>«Seguiste a la bola hasta aquí. Todos la siguen.»</p>
-            <p>«Afuera el reloj avanza. Aquí siempre es la misma hora.»</p>
-            <p>«Cuando la mesa de verdad esté abierta, escribe <strong>314</strong> en el menú. Hay una grabación de esa noche.»</p>
-            <p>«Todavía no te digo quién sale en ella.»</p>
+        <article id="abierta" class="libro" hidden>
+            <h2>La mesa vacía</h2>
+            <p>Hay una cámara en el techo de Circunferencia. Es redonda, cromada, con un lente grande como el ojo de un pez. Nadie recuerda quién la puso. Mira hacia abajo sin parpadear, como miran las cosas que no tienen otra cosa que hacer. Son las tres catorce de la madrugada y la mesa está vacía. Aun así, la bola gira.</p>
+            <p>La mesa es un círculo de paño verde rodeado por un aro de casillas rojas, negras y verdes. Sobre ella, la bola corre en línea recta, choca contra el borde y vuelve al centro con un zumbido eléctrico. No hay nadie que la empuje y nadie que la detenga. Gira porque eso es lo que hace una bola en este lugar: ir y volver hasta que alguien decida por ella.</p>
+            <p>Las paredes son curvas, de metal pulido, y reflejan todo un poco deformado, como una cuchara. En el techo corren tubos de luz que cambian despacio de color. Hay contadores de números verdes que suben solos y relojes de aguja que marcan horas que no existen. Todo parece construido por alguien que imaginó el futuro hace mucho tiempo y se quedó esperándolo.</p>
+            <p>Cerca de la entrada, en una mesita redonda, está sentado el Crupier. Es una máquina. Tiene el torso de cromo, un chaleco pintado, un moño rojo y guantes blancos. Su cara es de porcelana, con una grieta fina que le baja por la mejilla izquierda, y sus ojos son dos esferas de vidrio que siguen la bola a todas partes. Con una mano sostiene una pequeña paleta. Va de un lado a otro, siempre llega a tiempo, siempre devuelve la bola. No se cansa. No se equivoca. Lleva así mucho tiempo, aunque «mucho» es una palabra que en este lugar ya no significa nada.</p>
+            <p>Junto a la barra hay una vitrina de cristal llena de botellas. Debajo, un joyero de terciopelo con huecos redondos. Adentro descansan bolas de todos los colores. Una de ellas, la que tiene un ojo pintado, parece mirar hacia arriba. Hacia la cámara.</p>
+            <p>Entonces, en la grabación, se mueve algo. Una puerta lisa se abre en la pared. Alguien entra, con la cara todavía mojada, y se sienta a la mesa grande. La cámara no alcanza a ver su cara; solo unas manos que se apoyan en el paño, despacio, como si ya conocieran el lugar. Las manos tiemblan un poco. Es la hora en que tiemblan las manos de la gente que acaba de perderlo todo.</p>
+            <p>La paleta del Crupier se detiene un instante. Solo un instante. Por primera vez en mucho tiempo, la bola cae. La cabeza de porcelana gira hacia la mesa grande con un chasquido de engranes.</p>
+            <p>De una rejilla en su pecho sale una voz amable, un poco gastada, como de disco viejo: «Bienvenido. Primera vez, ¿verdad?»</p>
+            <p class="hecho">Así empieza la historia de Circunferencia. Cuando el juego esté listo, escribe <strong>314</strong> en el menú.</p>
             <div class="botones">
-                <a href="repos.html#desarrollo" class="btn btn-lleno">Ver Circunferencia</a>
-                <a href="index.html" class="btn">Salir</a>
+                <a id="juego" class="btn btn-lleno" hidden>Jugar</a>
+                <a href="repos.html#desarrollo" class="btn">Ver Circunferencia</a>
                 <a href="index.html" id="renacer" class="btn">Empezar de nuevo</a>
             </div>
-        </div>
+        </article>
     </main>
-    <script src="pasos.js?v=2"></script>
-    <script src="adentro.js?v=2"></script>
+    <script src="pasos.js?v=3"></script>
+    <script src="adentro.js?v=3"></script>
 </body>
 </html>

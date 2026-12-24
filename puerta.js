@@ -1,4 +1,4 @@
-// La puerta no se ve hasta que alguien toca diez veces la casilla verde de la mesa.
+// La puerta no se ve hasta que la bola cae en la casilla verde de la mesa.
 (function () {
     const FRASE = '3deba350f9033121a0e6fe4811f839f67db7fce1bae8f49a2d3d65f5728c45e7'; // solo la huella: la frase no está aquí
     const LARGO = 20;
@@ -80,9 +80,8 @@
     }
 
     function mostrar() {
-        const paso = Pasos.leer();
-        seccion.hidden = paso < 4;
-        hoja.classList.toggle('entreabierta', paso >= 5);
+        seccion.hidden = !Pasos.puerta();
+        hoja.classList.toggle('entreabierta', Pasos.leer() >= 5);
     }
 
     campo.addEventListener('input', () => {

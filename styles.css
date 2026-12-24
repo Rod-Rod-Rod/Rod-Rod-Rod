@@ -460,6 +460,21 @@ section.puerta {
     font-size: clamp(5rem, 24vw, 13rem);
 }
 
+.libro {
+    max-width: 38rem;
+    font-size: 1.1875rem;
+    line-height: 1.7;
+}
+
+.libro p + p {
+    margin-top: 1.25rem;
+}
+
+.libro .hecho {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+}
+
 .lineas {
     display: grid;
     justify-items: start;

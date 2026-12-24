@@ -14,16 +14,10 @@
         '«Te guardé tu lugar. Nadie más lo quiso.»',
         '«Dejaste de contar las vueltas. Eso es bueno. Contar duele.»'
     ];
-    const PISTAS = [
-        ['La mesa está vacía. La bola gira sola.'],
-        ['Tu bola sigue rodando en ', '../atrapanumero/', 'Atrapa el número', '.'],
-        ['En el espacio de ', '../atrapanumero/', 'Atrapa el número', ' hay un cuadrito que no se queda quieto.'],
-        ['Tu carta está en clave. El ', '../ocrgratuito/', 'conversor de imágenes', ' la sabe leer.'],
-        ['La frase la tiene el ', '../contragenerator/#dato', 'generador de contraseñas', '. Dale la hora como dato.'],
-        ['Ya tienes la frase. ', '#puerta', 'La puerta', ' está al final.']
-    ];
+    const VERDE = VUELTA / 74;            // centro de la casilla verde
+    const JUGADAS_VERDES = [4, 10, 30];   // en estos combos la bola se va sola al verde
     let bola, estela, paleta = 0, meta = 0, jugando = false, vidas = 3, combo = 0, puntos = 0;
-    let rondas = 0, brillo = 0, toques = 0, verde = 0, visible = true, antes = 0;
+    let rondas = 0, brillo = 0, verde = 0, atraida = false, visible = true, antes = 0;
 
     const giro = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // deja el ángulo entre -PI y PI
 
@@ -52,6 +46,7 @@
         verde = Math.max(0, verde - dt * 4);
         estela.push([bola.x, bola.y]);
         if (estela.length > 14) estela.shift();
+        if (atraida) return doblar(dt);
         if (Math.hypot(bola.x, bola.y) < BORDE || bola.x * bola.vx + bola.y * bola.vy < 0) return;
 
         const angulo = Math.atan2(bola.y, bola.x);
@@ -64,20 +59,17 @@
             vx: Math.cos(salida) * rapidez, vy: Math.sin(salida) * rapidez
         };
         brillo = 1;
-        if (jugando) puntos += 10 * ++combo;
+        if (!jugando) return;
+        puntos += 10 * ++combo;
+        atraida = JUGADAS_VERDES.includes(combo);
     }
 
     function perder() {
         combo = 0;
         if (--vidas > 0) return sacar();
-        jugando = false;
-        lienzo.classList.remove('jugando');
-        boton.hidden = false;
-        boton.textContent = 'Jugar otra vez';
         voz.textContent = `${puntos} puntos. ${FRASES[Math.min(++rondas, FRASES.length - 1)]}`;
         if (Pasos.leer() === 0) escapar();
-        sacar();
-        if (quieto.matches) dibujar();
+        terminar();
     }
 
     // La primera vez que se pierde, la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
@@ -220,7 +212,6 @@
         meta = Math.atan2(e.clientY - caja.top - caja.height / 2, e.clientX - caja.left - caja.width / 2);
     });
     lienzo.addEventListener('keydown', (e) => {
-        if (!jugando && e.key === '0') return tocarVerde();
         const lado = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
         if (!jugando || !lado) return;
         e.preventDefault();
@@ -245,34 +236,65 @@
     document.getElementById('cerrar-anuncio').addEventListener('click', () => {
         document.getElementById('anuncio').close();
     });
+    document.getElementById('reclamar').addEventListener('click', (e) => {
+        e.target.hidden = true;
+        document.getElementById('anuncio-texto').textContent = 'Tarde. Ya va por el espacio, entre planetas con número.';
+    });
 
-    // Lo que dice el Crupier al entrar: orienta a quien ya empezó a seguir la bola.
-    function darPista() {
-        const [antes, enlace, nombre, despues] = PISTAS[Math.min(Pasos.leer(), 5)];
-        voz.textContent = antes;
-        if (!enlace) return;
-        const a = document.createElement('a');
-        a.href = enlace;
-        a.textContent = nombre;
-        voz.append(a, despues);
+    // Lo que dice el Crupier al entrar: orienta sin decir a dónde ir.
+    function pista() {
+        const paso = Pasos.leer();
+        if (paso >= 5) return '«Veinte caracteres. Ya te los dieron.»';
+        if (paso >= 3) return Pasos.puerta() ? '«Esa carta no se lee con los ojos.»' : '«Cuatro seguidas y el verde te abre.»';
+        if (paso === 2) return '«Diez brillos. El 3, el 1 y el 4 miran al mismo lugar.»';
+        if (paso === 1) return '«Tu bola ya va por el espacio. Las demás llevan número.»';
+        return Pasos.puerta() ? '«Falta que pierdas. Todos pierden.»' : 'La mesa está vacía. La bola gira sola.';
     }
 
-    // La casilla verde: al cuarto toque contesta, al décimo aparece la puerta y al 300, ni modo.
-    function tocarVerde() {
-        toques++;
-        verde = 1;
+    // La bola dobla hacia la casilla verde aunque iba para otro lado. Si topa antes, resbala por el borde.
+    function doblar(dt) {
+        const dx = Math.cos(VERDE) * BORDE - bola.x;
+        const dy = Math.sin(VERDE) * BORDE - bola.y;
+        const lejos = Math.hypot(dx, dy);
+        const rapidez = 1.1;
+        const fuerza = Math.min(1, dt * 5);
+        bola.vx += (dx / lejos * rapidez - bola.vx) * fuerza;
+        bola.vy += (dy / lejos * rapidez - bola.vy) * fuerza;
+        const radio = Math.hypot(bola.x, bola.y);
+        if (radio > BORDE) {
+            bola.x *= BORDE / radio;
+            bola.y *= BORDE / radio;
+        }
+        if (lejos < 0.08) caerEnVerde();
+    }
+
+    function caerEnVerde() {
+        const conocida = Pasos.puerta();
+        atraida = false;
+        verde = 3;
+        if (conocida && combo === 4) {
+            voz.textContent = '«Otra vez el verde. Qué raro.»';
+            const salida = VERDE + Math.PI + (Math.random() - 0.5);
+            bola.vx = Math.cos(salida) * 1.1;
+            bola.vy = Math.sin(salida) * 1.1;
+            return;
+        }
+        if (combo === 30) lloverFichas();
+        terminar();
+        voz.textContent = conocida ? `${puntos} puntos. «El verde ya te conoce.»` : '«Cayó en el verde. Nunca cae en el verde.»';
+        Pasos.hallarPuerta();
+        dispatchEvent(new Event('paso'));
+        setTimeout(() => document.getElementById('puerta').scrollIntoView(), 1100);
+    }
+
+    function terminar() {
+        jugando = false;
+        combo = 0;
+        lienzo.classList.remove('jugando');
+        boton.hidden = false;
+        boton.textContent = 'Jugar otra vez';
+        sacar();
         if (quieto.matches) dibujar();
-        if (toques === 4) voz.textContent = '«Al verde nadie le apuesta. Sigue.»';
-        if (toques === 10) {
-            Pasos.guardar(4);
-            dispatchEvent(new Event('paso'));
-            voz.textContent = '«Diez. Alguien quitó el cuadro que tapaba la puerta.»';
-            setTimeout(() => document.getElementById('puerta').scrollIntoView(), 700);
-        }
-        if (toques === 300) {
-            voz.textContent = '«Trescientos. Ya vete a dormir.»';
-            lloverFichas();
-        }
     }
 
     function lloverFichas() {
@@ -288,19 +310,8 @@
         }
     }
 
-    function sobreVerde(e) {
-        const caja = lienzo.getBoundingClientRect();
-        const x = (e.clientX - caja.left) / caja.width * 2 - 1;
-        const y = (e.clientY - caja.top) / caja.height * 2 - 1;
-        const lejos = Math.hypot(x, y);
-        return !jugando && lejos > 0.78 && lejos < 1.08 && Math.abs(Math.atan2(y, x)) < 0.28;
-    }
-
-    lienzo.addEventListener('click', (e) => { if (sobreVerde(e)) tocarVerde(); });
-    lienzo.addEventListener('pointermove', (e) => { lienzo.style.cursor = sobreVerde(e) ? 'pointer' : ''; });
-
     const hora = new Date();
-    darPista();
+    voz.textContent = pista();
     if (Pasos.leer() === 0 && hora.getHours() === 3 && hora.getMinutes() === 14) voz.textContent = '«Tú tampoco puedes dormir.»';
     sacar();
     requestAnimationFrame(cuadro);
