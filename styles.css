@@ -102,21 +102,21 @@ ul {
     color: var(--gris);
 }
 
-nav {
+.perfil nav {
     display: grid;
     gap: 2px;
     padding: 1rem 0.75rem;
 }
 
-nav a {
+.perfil nav a {
     padding: 0.65rem 0.75rem;
     border-radius: 6px;
     font-weight: 700;
     text-decoration: none;
 }
 
-nav a:hover,
-nav a[aria-current] {
+.perfil nav a:hover,
+.perfil nav a[aria-current] {
     background: var(--verde);
 }
 
@@ -333,7 +333,7 @@ textarea {
     overflow: hidden;
 }
 
-.tarjeta > :not(img) {
+.tarjeta > :not(img, .dibujo) {
     margin-inline: 1.5rem;
 }
 
@@ -358,6 +358,45 @@ textarea {
 .tarjeta .botones {
     margin-block: auto 1.5rem;
     padding-top: 1.25rem;
+}
+
+.filtros [aria-current],
+.filtros [aria-current]:hover {
+    background: var(--blanco);
+    color: var(--negro);
+}
+
+.dibujo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1200 / 750;
+    border-bottom: 1px solid var(--linea);
+    background: var(--negro);
+}
+
+.dibujo svg {
+    width: 42%;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 16;
+}
+
+.dibujo circle:last-child {
+    fill: var(--blanco);
+    stroke: none;
+}
+
+.tarjeta .estado {
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#universidad,
+#desarrollo {
+    padding-top: 5rem;
 }
 
 .cuenta {
@@ -514,13 +553,18 @@ footer {
         font-size: 1.9rem;
     }
 
-    nav {
+    .perfil nav {
         grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
         padding: 0.75rem 0.5rem;
     }
 
     section {
         padding-block: 3.5rem;
+    }
+
+    #universidad,
+    #desarrollo {
+        padding-top: 3.5rem;
     }
 }
 

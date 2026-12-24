@@ -6,7 +6,7 @@
     <title>Repositorios - Rodrigo Yalibat</title>
     <meta name="description" content="Repositorios de Rodrigo Yalibat en GitHub.">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
     <header class="perfil">
@@ -30,17 +30,24 @@
         <section class="portada corta">
             <h1>Repositorios</h1>
             <p>Cosas que he hecho. Las que dicen "Abrir" las puedes usar ahora mismo.</p>
-            <div class="botones">
-                <a href="#personal" class="btn btn-lleno">GitHub personal</a>
+            <nav class="botones filtros" aria-label="Tipo de proyecto">
+                <a href="#personal" class="btn">Personal</a>
                 <a href="#universidad" class="btn">Universidad</a>
-            </div>
+                <a href="#desarrollo" class="btn">En desarrollo</a>
+            </nav>
         </section>
         <div class="franja" aria-hidden="true"></div>
 
         <section id="personal">
-            <h2>GitHub personal</h2>
+            <h2>Personal</h2>
             <p class="cuenta">Lo que hago por mi cuenta. Está en <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a>.</p>
             <ul class="tarjetas">
+                <li class="tarjeta">
+                    <div class="dibujo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="20"/></svg></div>
+                    <h3>Circunferencia</h3>
+                    <p>El videojuego en el que estoy trabajando ahora. El código es privado por el momento.</p>
+                    <div class="botones"><p class="estado">En desarrollo</p></div>
+                </li>
                 <li class="tarjeta">
                     <img src="img/contragenerator.webp?v=6" alt="Vista previa de Generador de contraseñas" width="1200" height="750">
                     <h3>Generador de contraseñas</h3>
@@ -125,7 +132,7 @@
             </ul>
         </section>
 
-        <section class="desarrollo">
+        <section class="desarrollo" id="desarrollo">
             <div>
                 <p class="estado">En desarrollo</p>
                 <h2>Circunferencia</h2>
@@ -139,5 +146,7 @@
             <p>Hecho con naturalidad y código limpio 🌿</p>
         </footer>
     </main>
+
+    <script src="repos.js?v=8"></script>
 </body>
 </html>
