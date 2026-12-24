@@ -4,232 +4,132 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Repositorios - Rodrigo Yalibat</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Repositorios de Rodrigo Yalibat en GitHub.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-leaf"></i>
-                <span class="logo-text">Rodrigo</span>
+    <header class="perfil">
+        <div class="perfil-cabeza">
+            <div class="avatar" aria-hidden="true">RY</div>
+            <div>
+                <p class="perfil-nombre">Rodrigo Yalibat</p>
+                <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">@Rod-Rod-Rod</a>
             </div>
-            <div class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Inicio</a></li>
-                <li><a href="index.html#sobre-mi" class="nav-link">Sobre Mí</a></li>
-                <li><a href="#" class="nav-link">Repositorios</a></li>
-                <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
-            </ul>
         </div>
-    </nav>
+        <div class="franja" aria-hidden="true"></div>
+        <nav aria-label="Principal">
+            <a href="index.html#proyectos">Proyectos</a>
+            <a href="index.html#sobre-mi">Sobre mí</a>
+            <a href="repos.html" aria-current="page">Repositorios</a>
+            <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <dl class="datos">
+            <div><dt>Estudia</dt><dd>Ingeniería en Ciencias y Sistemas</dd></div>
+            <div><dt>Universidad</dt><dd>Mariano Gálvez, Campus Cobán</dd></div>
+            <div><dt>Vive en</dt><dd>Alta Verapaz, Guatemala</dd></div>
+            <div><dt>Disponible</dt><dd>Trabajo remoto</dd></div>
+        </dl>
+    </header>
 
-    <!-- MAIN CONTENT -->
-    <div class="container">
-        <section class="repos-container">
-            <!-- INTRO -->
-            <div class="repos-intro">
-                <h1><i class="fas fa-code-branch"></i> Mis Repositorios</h1>
-                <p>
-                    Aquí puedes explorar todos mis repositorios en GitHub. Tengo dos cuentas activas: 
-                    <strong>Rod-Rod-Rod</strong> para proyectos principales y desarrollo, y 
-                    <strong>RodrigoYalibat</strong> para trabajos académicos.
-                </p>
-            </div>
-
-            <!-- ROD-ROD-ROD ACCOUNT (Principal) -->
-            <div class="account-section">
-                <h2 class="account-title">
-                    <i class="fas fa-github"></i> Rod-Rod-Rod
-                    <span class="account-type">(Cuenta Principal)</span>
-                </h2>
-                <div class="repos-list">
-                    <!-- INTERDEPARTAMENT -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">INTERDEPARTAMENT</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">Java</span>
-                            <span class="language-badge">Spring Boot</span>
-                            <span class="language-badge">MySQL</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/INTERDEPARTAMENT" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- PROYECTOFISICAII -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">PROYECTOFISICAII</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/PROYECTOFISICAII" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- Generador Contraseñas -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Generador Contraseñas</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/Generador-Contraseñas" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- OCR Gratuito -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">OCR Gratuito</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">Python</span>
-                            <span class="language-badge">OpenCV</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/OCR-Gratuito" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- Atrapa Número -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Atrapa Número</h3>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/Atrapa-Numero" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- Conta2 -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Conta2</h3>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/Rod-Rod-Rod/Conta2" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RODRIGOYALIBAT ACCOUNT (Estudiantil) -->
-            <div class="account-section">
-                <h2 class="account-title">
-                    <i class="fas fa-github"></i> RodrigoYalibat
-                    <span class="account-type">(Cuenta Estudiantil)</span>
-                </h2>
-                <div class="repos-list">
-                    <!-- PROYSMEESTRE3 -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">PROYSMEESTRE3</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/RodrigoYalibat/PROYSMEESTRE3" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- App Contribución -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">App Contribución</h3>
-                            <i class="fas fa-star repo-icon"></i>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/RodrigoYalibat/App-Contribucion" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-
-                    <!-- Mi Portafolio Web -->
-                    <div class="repo-card">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Mi Portafolio Web</h3>
-                        </div>
-                        <div class="repo-languages">
-                            <span class="language-badge">HTML5</span>
-                            <span class="language-badge">CSS3</span>
-                            <span class="language-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/RodrigoYalibat/Mi-Portafolio-Web" target="_blank" class="repo-link">
-                            <i class="fas fa-external-link-alt"></i> Ir al Repositorio
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CTA BACK HOME -->
-            <div style="text-align: center; margin-top: 5rem; padding: 2rem; border-top: 1px solid #e8e6e3;">
-                <p style="margin-bottom: 1.5rem; color: #333;">¿Quieres saber más sobre mí?</p>
-                <a href="index.html" class="btn btn-primary">
-                    <i class="fas fa-arrow-left"></i> Volver al Inicio
-                </a>
-            </div>
+    <main>
+        <section class="portada">
+            <h1>Mis repositorios</h1>
+            <p>Tengo dos cuentas: Rod-Rod-Rod para mis proyectos principales y RodrigoYalibat para los de la universidad.</p>
         </section>
-    </div>
+        <div class="franja" aria-hidden="true"></div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024 Rodrigo Yalibat - Todos los derechos reservados</p>
-                <div class="footer-links">
-                    <a href="https://github.com/Rod-Rod-Rod" target="_blank" title="GitHub Principal">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://github.com/RodrigoYalibat" target="_blank" title="GitHub Estudios">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-note">
-                <p>Hecho con naturalidad y código limpio 🌿</p>
-            </div>
-        </div>
-    </footer>
+        <section>
+            <h2>Rod-Rod-Rod</h2>
+            <ul class="repos">
+                <li class="repo">
+                    <h3>Generador de Contraseñas</h3>
+                    <p>Contraseñas y frases seguras, con su nivel de fuerza.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
+                        <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>OCR Gratuito</h3>
+                    <p>Convierte imágenes a texto.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
+                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>Atrapa Número</h3>
+                    <p>Juego web de números.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>Conta2</h3>
+                    <p>Flujo de efectivo por trimestre y cuatrimestre.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>PROYSMEESTRE3</h3>
+                    <p>Sitio de LOCKBYTE, cámaras de seguridad.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>Mi Portafolio Web</h3>
+                    <p>El código de esta página.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-    <script src="script.js"></script>
+        <section>
+            <h2>RodrigoYalibat</h2>
+            <ul class="repos">
+                <li class="repo">
+                    <h3>INTERDEPARTAMENT</h3>
+                    <p>Estadísticas de fútbol: equipos, partidos y jugadores.</p>
+                    <p class="hecho">Next.js y TypeScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>PROYECTOFISICAII</h3>
+                    <p>Simulador de circuitos en serie y paralelo.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <div class="botones">
+                        <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+                <li class="repo">
+                    <h3>App Contribución</h3>
+                    <p>Práctica en grupo de contribuciones con Git.</p>
+                    <p class="hecho">HTML</p>
+                    <div class="botones">
+                        <a href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener" class="btn">Código</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Rodrigo Yalibat</p>
+            <p>Hecho con naturalidad y código limpio 🌿</p>
+        </footer>
+    </main>
+
 </body>
 </html>

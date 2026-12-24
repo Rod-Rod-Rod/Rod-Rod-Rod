@@ -33,21 +33,9 @@ https://formspree.io/f/XXXXXXXXX
 
 ### PASO 4: Configurar tu portafolio
 
-1. Abre el archivo **script.js** en tu editor
-2. Busca la línea 26 donde dice: `const formspreeId = 'TU_FORM_ID';`
-3. Reemplaza **'TU_FORM_ID'** con tu ID real
-
-**ANTES:**
-
-```javascript
-const formspreeId = "TU_FORM_ID";
-```
-
-**DESPUÉS:**
-
-```javascript
-const formspreeId = "abc123xyz456"; // Ejemplo
-```
+1. Abre **index.html** en tu editor
+2. Busca `action="https://formspree.io/f/..."` en el formulario
+3. Cambia lo que va después de `/f/` por tu ID
 
 ---
 
@@ -86,10 +74,6 @@ Todos los campos son **obligatorios**.
 
 ## ❌ Solución de problemas
 
-### "Por favor configura tu ID de Formspree"
-
-**Solución:** Asegúrate de haber reemplazado `'TU_FORM_ID'` con tu ID real en script.js
-
 ### No llega el email
 
 1. Revisa la **carpeta de spam/correo no deseado**
@@ -121,7 +105,7 @@ Si quieres cambiar el formulario:
 En `index.html`, cambia:
 
 ```html
-<i class="fas fa-paper-plane"></i> Enviar Mensaje
+<button type="submit" class="btn btn-lleno" id="submitBtn">Enviar mensaje</button>
 ```
 
 Por lo que quieras.

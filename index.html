@@ -4,182 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rodrigo Yalibat - Desarrollador</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Portafolio de Rodrigo Yalibat, estudiante de Ingeniería en Sistemas y desarrollador en Guatemala.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-leaf"></i>
-                <span class="logo-text">Rodrigo</span>
+    <header class="perfil">
+        <div class="perfil-cabeza">
+            <div class="avatar" aria-hidden="true">RY</div>
+            <div>
+                <p class="perfil-nombre">Rodrigo Yalibat</p>
+                <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">@Rod-Rod-Rod</a>
             </div>
-            <div class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
+        </div>
+        <div class="franja" aria-hidden="true"></div>
+        <nav aria-label="Principal">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="repos.html">Repositorios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <dl class="datos">
+            <div><dt>Estudia</dt><dd>Ingeniería en Ciencias y Sistemas</dd></div>
+            <div><dt>Universidad</dt><dd>Mariano Gálvez, Campus Cobán</dd></div>
+            <div><dt>Vive en</dt><dd>Alta Verapaz, Guatemala</dd></div>
+            <div><dt>Disponible</dt><dd>Trabajo remoto</dd></div>
+        </dl>
+    </header>
+
+    <main>
+        <section class="portada">
+            <h1>Código que resuelve problemas reales</h1>
+            <p>Soy Rodrigo. Trabajo sobre todo con Java, Spring Boot y desarrollo web, y combino la lógica técnica con un toque humano en cada proyecto.</p>
+            <div class="botones">
+                <a href="#proyectos" class="btn btn-lleno">Ver proyectos</a>
+                <a href="#contacto" class="btn">Contactarme</a>
             </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#inicio" class="nav-link">Inicio</a></li>
-                <li><a href="#sobre-mi" class="nav-link">Sobre Mí</a></li>
-                <li><a href="repos.html" class="nav-link">Repositorios</a></li>
-                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </section>
+        <div class="franja" aria-hidden="true"></div>
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            <article class="destacado">
+                <img src="img/contragenerator.webp" alt="Pantalla del generador con una contraseña creada y su nivel de fuerza" width="900" height="600">
+                <div>
+                    <h3>Generador de Contraseñas</h3>
+                    <p>Crea contraseñas seguras o frases fáciles de recordar, y estima cuánto tardarían en adivinarlas. Todo pasa en el navegador.</p>
+                    <div class="botones">
+                        <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
+                        <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Ver código</a>
+                    </div>
+                </div>
+            </article>
+            <ul class="lista">
+                <li><a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener"><strong>OCR Gratuito</strong><span>Convierte imágenes a texto desde el navegador.</span></a></li>
+                <li><a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener"><strong>INTERDEPARTAMENT</strong><span>Estadísticas de fútbol: equipos, partidos y jugadores.</span></a></li>
+                <li><a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener"><strong>PROYECTOFISICAII</strong><span>Simulador de circuitos en serie y paralelo.</span></a></li>
             </ul>
-        </div>
-    </nav>
+            <a href="repos.html" class="btn">Ver todos los repositorios</a>
+        </section>
 
-    <!-- HERO SECTION -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-text">
-                <h1 class="hero-title">Desarrollador Creativo</h1>
-                <p class="hero-subtitle">Construyendo soluciones con código y naturalidad</p>
-                <p class="hero-description">
-                    Soy Rodrigo, desarrollador fullstack apasionado por crear experiencias digitales 
-                    significativas. Me especializo en Java, Spring Boot, y desarrollo web interactivo. 
-                    Combino la lógica técnica con un toque humano en cada proyecto.
-                </p>
-                <div class="hero-buttons">
-                    <a href="repos.html" class="btn btn-primary">
-                        <i class="fas fa-code-branch"></i> Ver Mis Repositorios
-                    </a>
-                    <a href="#contacto" class="btn btn-secondary">
-                        <i class="fas fa-envelope"></i> Contactarme
-                    </a>
-                </div>
+        <section id="sobre-mi">
+            <h2>Sobre mí</h2>
+            <div class="texto">
+                <p>He estado programando durante años, trabajando en proyectos que van desde aplicaciones de escritorio hasta soluciones web complejas. Mi enfoque siempre ha sido crear código limpio, mantenible y, lo más importante, que resuelva problemas reales.</p>
+                <p>Más allá del código, creo en la importancia de entender los problemas desde la perspectiva del usuario y crear soluciones que sean tanto técnicamente sólidas como intuitivas.</p>
             </div>
-        </div>
-    </section>
+            <ul class="tecnologias" aria-label="Tecnologías">
+                <li>Java</li><li>Spring Boot</li><li>MySQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>C++</li><li>C#</li>
+            </ul>
+        </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="sobre-mi" class="section about">
-        <div class="container">
-            <h2 class="section-title"><i class="fas fa-user"></i> Sobre Mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Un desarrollador con pasión por lo humano</h3>
-                    <p>
-                        He estado programando durante años, trabajando en proyectos que van desde 
-                        aplicaciones de escritorio hasta soluciones web complejas. Mi enfoque siempre 
-                        ha sido crear código limpio, mantenible y, lo más importante, que resuelva 
-                        problemas reales.
-                    </p>
-                    <p>
-                        Mi trayectoria incluye experiencia en Java, Spring Boot, C++, C#, y tecnologías 
-                        web modernas. Pero más allá del código, creo en la importancia de entender 
-                        los problemas desde la perspectiva del usuario y crear soluciones que sean 
-                        tanto técnicamente sólidas como intuitivas.
-                    </p>
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contacto">
+                <div>
+                    <p>Siempre estoy interesado en escuchar sobre nuevos proyectos y oportunidades.</p>
+                    <ul class="lista enlaces">
+                        <li><a href="mailto:contactoraydc@gmail.com"><strong>Correo</strong><span>contactoraydc@gmail.com</span></a></li>
+                        <li><a href="https://www.linkedin.com/in/raydc2005" target="_blank" rel="noopener"><strong>LinkedIn</strong><span>raydc2005</span></a></li>
+                        <li><a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener"><strong>GitHub</strong><span>Rod-Rod-Rod</span></a></li>
+                        <li><a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener"><strong>GitHub U</strong><span>RodrigoYalibat</span></a></li>
+                    </ul>
                 </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h4>8+</h4>
-                        <p>Proyectos Principales</p>
-                    </div>
-                    <div class="stat">
-                        <h4>15+</h4>
-                        <p>Repositorios</p>
-                    </div>
-                    <div class="stat">
-                        <h4>100%</h4>
-                        <p>Open Source</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REPOS SECTION -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title"><i class="fas fa-folder-open"></i> Mis Repositorios</h2>
-            <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #333;">
-                Tengo dos cuentas de GitHub activas. <strong>RodRodRod</strong> es mi cuenta principal de desarrollo, 
-                mientras que <strong>RodrigoYalibat</strong> es mi cuenta estudiantil con proyectos académicos.
-            </p>
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="repos.html" class="btn btn-primary">
-                    <i class="fas fa-th-list"></i> Ver Todos los Repositorios
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contacto" class="section contact">
-        <div class="container">
-            <h2 class="section-title"><i class="fas fa-comments"></i> Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-text">
-                    <h3>Hablemos</h3>
-                    <p>
-                        Siempre estoy interesado en escuchar sobre nuevos proyectos y oportunidades. 
-                        Puedes contactarme a través de cualquiera de los canales abajo o completar 
-                        el formulario a la derecha.
-                    </p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/Rod-Rod-Rod" target="_blank">GitHub Principal</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/RodrigoYalibat" target="_blank">GitHub de Universidad</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:contactoraydc@gmail.com">Email</a>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fab fa-linkedin"></i>
-                            <a href="https://www.linkedin.com/in/raydc2005" target="_blank">LinkedIn</a>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://formspree.io/f/xjgdwbpw" method="POST">
-                    <div class="form-group">
-                        <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="asunto">Asunto</label>
-                        <input type="text" id="asunto" name="subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="mensaje">Mensaje</label>
-                        <textarea id="mensaje" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" id="submitBtn">
-                        <i class="fas fa-paper-plane"></i> Enviar Mensaje
-                    </button>
-                    <div id="formMessage" style="display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px; text-align: center; font-weight: 600;"></div>
+                <form id="contactForm" action="https://formspree.io/f/xjgdwbpw" method="POST">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="name" autocomplete="name" required>
+                    <label for="email">Correo</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="subject" required>
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-lleno" id="submitBtn">Enviar mensaje</button>
+                    <p id="formMessage" role="status"></p>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2026 Rodrigo Yalibat - Todos los derechos reservados</p>
-                <div class="footer-links">
-                    <a href="https://github.com/Rod-Rod-Rod" target="_blank" title="GitHub Principal">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://github.com/RodrigoYalibat" target="_blank" title="GitHub de Universidad">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
+        <footer>
+            <p>&copy; 2026 Rodrigo Yalibat</p>
+            <p>Hecho con naturalidad y código limpio 🌿</p>
+        </footer>
+    </main>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
