@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" href="icono.png?v=1">
     <link rel="apple-touch-icon" href="icono.png?v=1">
-    <link rel="stylesheet" href="styles.css?v=19">
+    <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body class="adentro">
     <main>
@@ -20,8 +20,7 @@
         <section class="puerta" id="puerta" hidden>
             <div>
                 <h1>Esta puerta no estaba aquí</h1>
-                <p>Encontraste un ARG: una historia escondida entre mis sitios, que se sigue con pistas. Es opcional y el portafolio funciona igual sin ella.</p>
-                <p>La puerta no tiene manija. Se abre con una frase de 20 caracteres.</p>
+                <p>No tiene manija. Se abre con una frase de 20 caracteres.</p>
                 <form id="cerradura" autocomplete="off">
                     <label for="frase">Frase</label>
                     <div class="celdas">
@@ -29,11 +28,25 @@
                     </div>
                     <p id="aviso-puerta" role="status"></p>
                 </form>
+                <div class="crupier">
+                    <p id="luces"></p>
+                    <p id="pista"></p>
+                </div>
+                <details>
+                    <summary>¿Qué es esto?</summary>
+                    <p>Un ARG: una historia escondida entre mis sitios, que se sigue con pistas. Es opcional y el portafolio funciona igual sin ella. Tu avance se guarda solo en este navegador.</p>
+                </details>
                 <a href="index.html">Volver a la mesa</a>
             </div>
-            <div class="marco" aria-hidden="true"><div id="hoja" class="hoja"></div></div>
+            <div class="entrada" aria-hidden="true">
+                <svg class="tragaluz" id="tragaluz" viewBox="0 0 200 100"><path d="M4.0 97.6A96 96 0 0 1 20.9 45.5L52.2 67.1A58 58 0 0 0 42.0 98.6Z"/><path d="M23.8 41.6A96 96 0 0 1 68.1 9.5L80.7 45.3A58 58 0 0 0 53.9 64.7Z"/><path d="M72.6 8.0A96 96 0 0 1 127.4 8.0L116.5 44.4A58 58 0 0 0 83.5 44.4Z"/><path d="M131.9 9.5A96 96 0 0 1 176.2 41.6L146.1 64.7A58 58 0 0 0 119.3 45.3Z"/><path d="M179.1 45.5A96 96 0 0 1 196.0 97.6L158.0 98.6A58 58 0 0 0 147.8 67.1Z"/><text x="100" y="94">3:14</text></svg>
+                <div class="marco"><div id="hoja" class="hoja">
+                    <svg class="mirilla" viewBox="0 0 120 70"><path d="M4 35Q60 -22 116 35Q60 92 4 35Z" fill="#f4f1ea"/><g id="iris"><circle cx="60" cy="35" r="23" fill="#1f7a45"/><circle cx="60" cy="35" r="10"/><circle cx="67" cy="28" r="4" fill="#fff"/></g></svg>
+                </div></div>
+            </div>
         </section>
         <article id="abierta" class="libro" hidden>
+            <p class="camara" aria-hidden="true"><span>CÁM 01</span><span class="graba">Grabando</span><span id="reloj">3:14:00</span></p>
             <h1>3:14</h1>
             <h2>La mesa vacía</h2>
             <p>Hay una cámara en el techo de Circunferencia. Es redonda, cromada, con un lente grande como el ojo de un pez. Nadie recuerda quién la puso. Mira hacia abajo sin parpadear, como miran las cosas que no tienen otra cosa que hacer. Son las tres catorce de la madrugada y la mesa está vacía. Aun así, la bola gira.</p>
@@ -47,12 +60,14 @@
             <p class="hecho">Así empieza la historia de Circunferencia. Cuando el juego esté listo, escribe <strong>314</strong> en el menú.</p>
             <div class="botones">
                 <a id="juego" class="btn btn-lleno" hidden>Jugar</a>
+                <button type="button" id="compartir" class="btn btn-lleno">Compartir sin spoilers</button>
                 <a href="proyectos.html#desarrollo" class="btn">Ver Circunferencia</a>
                 <a href="index.html" id="renacer" class="btn">Empezar de nuevo</a>
             </div>
+            <p id="compartido" role="status"></p>
         </article>
     </main>
-    <script src="pasos.js?v=3"></script>
-    <script src="puerta.js?v=5"></script>
+    <script src="pasos.js?v=4"></script>
+    <script src="puerta.js?v=6"></script>
 </body>
 </html>

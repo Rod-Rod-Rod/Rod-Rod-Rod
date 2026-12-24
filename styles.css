@@ -422,23 +422,171 @@ section.puerta {
     min-height: 1.6em;
 }
 
-/* La luz está detrás: se ve por la rendija de abajo y llena todo cuando se abre. */
+/* La luz está detrás: crece con cada pista y llena todo cuando se abre. */
+.entrada {
+    position: relative;
+    width: clamp(12rem, 24vw, 17rem);
+}
+
+.entrada::after {
+    content: '';
+    position: absolute;
+    inset: 100% -35% auto;
+    height: 5rem;
+    background: linear-gradient(rgb(244 241 234 / 0.5), transparent);
+    clip-path: polygon(26% 0, 74% 0, 100% 100%, 0 100%);
+    opacity: calc(0.15 + var(--luz, 0) * 0.85);
+}
+
+.tragaluz {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    overflow: visible;
+}
+
+.tragaluz path {
+    fill: #1c1c1c;
+    stroke: var(--linea);
+}
+
+.tragaluz .prendida {
+    fill: #b3202a;
+    stroke: none;
+    filter: drop-shadow(0 0 7px rgb(214 52 62 / 0.75));
+}
+
+.tragaluz .prendida:nth-of-type(5) {
+    fill: #3ddc84;
+    filter: drop-shadow(0 0 7px rgb(61 220 132 / 0.75));
+}
+
+.tragaluz text {
+    fill: var(--blanco);
+    font: 400 26px var(--titulos);
+    text-anchor: middle;
+}
+
 .marco {
-    width: clamp(11rem, 20vw, 15rem);
-    aspect-ratio: 1 / 2;
-    padding: 0 0 5px;
+    aspect-ratio: 5 / 8;
+    padding-bottom: 5px;
     background: #fff;
-    box-shadow: 0 0 2.5rem rgb(244 241 234 / 0.22);
+    box-shadow: 0 0 calc(1rem + var(--luz, 0) * 3rem) rgb(244 241 234 / 0.25);
     perspective: 60rem;
 }
 
+/* Los dos paneles hundidos de la puerta van dibujados en el fondo. */
 .hoja {
+    position: relative;
     height: 100%;
-    background: #101411;
     border: 1px solid var(--linea);
     border-bottom: 0;
+    background: #141a16;
     transform-origin: left;
     transition: transform 1.6s ease-in;
+}
+
+.hoja::before,
+.hoja::after {
+    content: '';
+    position: absolute;
+    inset: 38% 12% 6%;
+    border: 2px solid;
+    border-color: #060807 #2c352f #2c352f #060807;
+    background: #0f1411;
+}
+
+.hoja::after {
+    inset: 6% 12% 66%;
+}
+
+.mirilla {
+    position: absolute;
+    z-index: 1;
+    top: 13%;
+    left: 32%;
+    width: 36%;
+    overflow: hidden;
+}
+
+#iris {
+    transition: transform 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mirilla {
+        animation: parpadear 6s infinite;
+    }
+
+    .graba::before {
+        animation: titilar 1.2s steps(2, jump-none) infinite;
+    }
+}
+
+@keyframes parpadear {
+    0%, 95%, 100% { transform: none; }
+    97.5% { transform: scaleY(0.06); }
+}
+
+@keyframes titilar {
+    to { opacity: 0; }
+}
+
+.crupier {
+    margin-top: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    background: var(--verde);
+}
+
+#luces {
+    font-weight: 700;
+}
+
+.puerta .crupier p + p {
+    margin-top: 0.25rem;
+}
+
+.puerta details {
+    margin-top: 1.25rem;
+}
+
+.puerta summary {
+    width: fit-content;
+    padding-block: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.camara {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--linea);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.camara #reloj {
+    margin-left: auto;
+}
+
+.graba::before {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: #e5333f;
+}
+
+#compartido {
+    margin-top: 1rem;
+    min-height: 1.6em;
 }
 
 .hoja.entreabierta {
@@ -735,6 +883,7 @@ textarea {
 
 #trabajo,
 #universidad,
+#repos,
 #desarrollo {
     padding-top: 5rem;
 }
@@ -1028,6 +1177,40 @@ textarea {
     font-size: 1.15rem;
 }
 
+/* Todos los repositorios */
+.repos-titulo {
+    margin: 2.75rem 0 0.75rem;
+    font-size: 1.4rem;
+}
+
+.cuenta + .repos-titulo {
+    margin-top: 0;
+}
+
+.repos li {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 8.5rem 4rem;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--linea);
+}
+
+.repos strong,
+.repos .nombre {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.repos .lenguaje {
+    color: var(--gris);
+}
+
+.repos .abrir {
+    grid-column: 4;
+    font-weight: 700;
+}
+
 section + section {
     padding-top: 0;
 }
@@ -1093,6 +1276,7 @@ footer {
 
     #trabajo,
     #universidad,
+    #repos,
     #desarrollo {
         padding-top: 3.5rem;
     }
@@ -1147,8 +1331,15 @@ footer {
         padding-bottom: 2.5rem;
     }
 
-    .marco {
+    .entrada {
+        order: -1;
         justify-self: center;
+        width: 9.5rem;
+        margin-bottom: 4rem;
+    }
+
+    .entrada::after {
+        height: 3.5rem;
     }
 
     .inicio,
@@ -1185,5 +1376,24 @@ footer {
 @media (max-width: 24rem) {
     h1 {
         font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 48rem) {
+    .repos li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .repos .descripcion {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .repos .lenguaje {
+        grid-row: 3;
+    }
+
+    .repos .abrir {
+        grid-area: 1 / 2;
     }
 }
