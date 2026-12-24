@@ -7,6 +7,7 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 [![Portafolio](https://img.shields.io/badge/Portafolio-3a4a3f?style=for-the-badge)](https://rod-rod-rod.github.io/Rod-Rod-Rod/)
 [![Correo](https://img.shields.io/badge/Correo-3a4a3f?style=for-the-badge&logo=gmail&logoColor=f4f1ea)](mailto:contactoraydc@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-3a4a3f?style=for-the-badge)](https://www.linkedin.com/in/raydc2005)
+[![Instagram](https://img.shields.io/badge/Instagram-3a4a3f?style=for-the-badge&logo=instagram&logoColor=f4f1ea)](https://www.instagram.com/ra_ydc/)
 
 ## Proyectos
 
