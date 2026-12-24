@@ -15,7 +15,7 @@
         '«Dejaste de contar las vueltas. Eso es bueno. Contar duele.»'
     ];
     const VERDE = VUELTA / 74;            // centro de la casilla verde
-    const JUGADAS_VERDES = [4, 10, 30];   // en estos combos la bola se va sola al verde
+    const JUGADAS_VERDES = [4, 10, 30];   // en estos combos el rebote va directo al verde
     let bola, estela, paleta = 0, meta = 0, jugando = false, vidas = 3, combo = 0, puntos = 0;
     let rondas = 0, brillo = 0, verde = 0, atraida = false, visible = true, antes = 0;
 
@@ -46,22 +46,28 @@
         verde = Math.max(0, verde - dt * 4);
         estela.push([bola.x, bola.y]);
         if (estela.length > 14) estela.shift();
-        if (atraida) return doblar(dt);
         if (Math.hypot(bola.x, bola.y) < BORDE || bola.x * bola.vx + bola.y * bola.vy < 0) return;
 
+        if (atraida) return caerEnVerde();
         const angulo = Math.atan2(bola.y, bola.x);
         const golpe = giro(angulo - paleta);
         if (jugando && Math.abs(golpe) > PALETA + 0.07) return perder();
         const rapidez = Math.min(1.9, Math.hypot(bola.vx, bola.vy) * (jugando ? 1.035 : 1));
-        const salida = angulo + Math.PI + golpe * 1.3 + (Math.random() - 0.5) * 0.9;
+        // Rebota como en un espejo; pegarle con la orilla de la paleta la desvía más.
+        let desvio = giro(angulo - Math.atan2(bola.vy, bola.vx)) + golpe * 0.9 + (Math.random() - 0.5) * 0.3;
+        desvio = Math.max(-0.9, Math.min(0.9, desvio));
+        if (jugando) {
+            puntos += 10 * ++combo;
+            atraida = JUGADAS_VERDES.includes(combo);
+            if (atraida) desvio = giro(VERDE - angulo - Math.PI) / 2;
+            else if (JUGADAS_VERDES.includes(combo + 1)) desvio = lejosDelVerde(angulo, desvio);
+        }
+        const salida = angulo + Math.PI + desvio;
         bola = {
             x: Math.cos(angulo) * BORDE, y: Math.sin(angulo) * BORDE,
             vx: Math.cos(salida) * rapidez, vy: Math.sin(salida) * rapidez
         };
         brillo = 1;
-        if (!jugando) return;
-        puntos += 10 * ++combo;
-        atraida = JUGADAS_VERDES.includes(combo);
     }
 
     function perder() {
@@ -75,7 +81,6 @@
     // La primera vez que se pierde, la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
     async function escapar() {
         Pasos.guardar(1);
-        dispatchEvent(new Event('paso'));
         const anuncio = document.getElementById('anuncio');
         if (quieto.matches) return anuncio.showModal();
 
@@ -245,27 +250,16 @@
     function pista() {
         const paso = Pasos.leer();
         if (paso >= 5) return '«Veinte caracteres. Ya te los dieron.»';
-        if (paso >= 3) return Pasos.puerta() ? '«Esa carta no se lee con los ojos.»' : '«Cuatro seguidas y el verde te abre.»';
-        if (paso === 2) return '«Diez brillos. El 3, el 1 y el 4 miran al mismo lugar.»';
+        if (paso >= 3) return Pasos.puerta() ? '«Esa carta no se lee con los ojos.»' : '«Cuatro seguidas y cae en el verde.»';
+        if (paso === 2) return '«De diez brillos, el 3, el 4 y el 10 son la misma estrella.»';
         if (paso === 1) return '«Tu bola ya va por el espacio. Las demás llevan número.»';
         return Pasos.puerta() ? '«Falta que pierdas. Todos pierden.»' : 'La mesa está vacía. La bola gira sola.';
     }
 
-    // La bola dobla hacia la casilla verde aunque iba para otro lado. Si topa antes, resbala por el borde.
-    function doblar(dt) {
-        const dx = Math.cos(VERDE) * BORDE - bola.x;
-        const dy = Math.sin(VERDE) * BORDE - bola.y;
-        const lejos = Math.hypot(dx, dy);
-        const rapidez = 1.1;
-        const fuerza = Math.min(1, dt * 5);
-        bola.vx += (dx / lejos * rapidez - bola.vx) * fuerza;
-        bola.vy += (dy / lejos * rapidez - bola.vy) * fuerza;
-        const radio = Math.hypot(bola.x, bola.y);
-        if (radio > BORDE) {
-            bola.x *= BORDE / radio;
-            bola.y *= BORDE / radio;
-        }
-        if (lejos < 0.08) caerEnVerde();
+    // Antes de una jugada verde, la bola no debe caer pegada a esa casilla: el tiro saldría de lado.
+    function lejosDelVerde(angulo, desvio) {
+        const opciones = [desvio, -desvio, 0.65, -0.65, 0.9, -0.9];
+        return opciones.find((d) => Math.abs(giro(angulo + Math.PI + 2 * d - VERDE)) > 1.2) ?? desvio;
     }
 
     function caerEnVerde() {
@@ -283,8 +277,7 @@
         terminar();
         voz.textContent = conocida ? `${puntos} puntos. «Treinta. Ya vete a dormir.»` : '«Cayó en el verde. Nunca cae en el verde.»';
         Pasos.hallarPuerta();
-        dispatchEvent(new Event('paso'));
-        setTimeout(() => document.getElementById('puerta').scrollIntoView(), 1100);
+        if (!conocida) setTimeout(() => { location.href = 'puerta.html'; }, 1600);
     }
 
     function terminar() {
@@ -312,6 +305,12 @@
 
     const hora = new Date();
     voz.textContent = pista();
+    if (Pasos.puerta()) {
+        const enlace = document.createElement('a');
+        enlace.href = 'puerta.html';
+        enlace.textContent = 'Volver a la puerta';
+        voz.append(' ', enlace);
+    }
     if (Pasos.leer() === 0 && hora.getHours() === 3 && hora.getMinutes() === 14) voz.textContent = '«Tú tampoco puedes dormir.»';
     sacar();
     requestAnimationFrame(cuadro);

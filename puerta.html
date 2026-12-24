@@ -6,17 +6,32 @@
     <title>3:14</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body class="adentro">
     <main>
-        <h1>3:14</h1>
-        <div id="cerrada" class="lineas">
-            <p>La puerta está cerrada desde este lado.</p>
-            <p>Adentro se oye una bola que gira.</p>
+        <div id="nada" class="lineas" hidden>
+            <p>Aquí no hay nada.</p>
+            <p>Pero se oye una bola que gira.</p>
             <a href="index.html" class="btn">Volver a la mesa</a>
         </div>
+        <section class="puerta" id="puerta" hidden>
+            <div>
+                <h1>Esta puerta no estaba aquí</h1>
+                <p>No tiene manija ni letrero. Se abre con una frase de 20 caracteres.</p>
+                <form id="cerradura" autocomplete="off">
+                    <label for="frase">Frase</label>
+                    <div class="celdas">
+                        <input type="text" id="frase" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aviso-puerta">
+                    </div>
+                    <p id="aviso-puerta" role="status"></p>
+                </form>
+                <a href="index.html">Volver a la mesa</a>
+            </div>
+            <div class="marco" aria-hidden="true"><div id="hoja" class="hoja"></div></div>
+        </section>
         <article id="abierta" class="libro" hidden>
+            <h1>3:14</h1>
             <h2>La mesa vacía</h2>
             <p>Hay una cámara en el techo de Circunferencia. Es redonda, cromada, con un lente grande como el ojo de un pez. Nadie recuerda quién la puso. Mira hacia abajo sin parpadear, como miran las cosas que no tienen otra cosa que hacer. Son las tres catorce de la madrugada y la mesa está vacía. Aun así, la bola gira.</p>
             <p>La mesa es un círculo de paño verde rodeado por un aro de casillas rojas, negras y verdes. Sobre ella, la bola corre en línea recta, choca contra el borde y vuelve al centro con un zumbido eléctrico. No hay nadie que la empuje y nadie que la detenga. Gira porque eso es lo que hace una bola en este lugar: ir y volver hasta que alguien decida por ella.</p>
@@ -35,6 +50,6 @@
         </article>
     </main>
     <script src="pasos.js?v=3"></script>
-    <script src="adentro.js?v=3"></script>
+    <script src="puerta.js?v=5"></script>
 </body>
 </html>

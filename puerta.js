@@ -1,3 +1,11 @@
+// Aquí va el enlace de itch.io. Mientras esté vacío, el botón "Jugar" no sale.
+const JUEGO = '';
+if (JUEGO) {
+    const boton = document.getElementById('juego');
+    boton.href = JUEGO;
+    boton.hidden = false;
+}
+
 // La puerta no se ve hasta que la bola cae en la casilla verde de la mesa.
 (function () {
     const FRASE = '3deba350f9033121a0e6fe4811f839f67db7fce1bae8f49a2d3d65f5728c45e7'; // solo la huella: la frase no está aquí
@@ -76,11 +84,19 @@
         aviso.textContent = 'La puerta cede sola.';
         hoja.classList.add('abierta');
         hoja.scrollIntoView({ block: 'center' });
-        setTimeout(() => { location.href = 'puerta.html'; }, quieto.matches ? 600 : 1900);
+        setTimeout(() => {
+            mostrar();
+            scrollTo({ top: 0, behavior: 'instant' });
+        }, quieto.matches ? 600 : 1900);
     }
 
+    // Una sola cosa a la vez: nada, la puerta o lo que hay del otro lado.
     function mostrar() {
-        seccion.hidden = !Pasos.puerta();
+        let pasada = false;
+        try { pasada = sessionStorage.getItem('puerta') === '314'; } catch { /* sin almacenamiento */ }
+        document.getElementById('abierta').hidden = !pasada;
+        seccion.hidden = pasada || !Pasos.puerta();
+        document.getElementById('nada').hidden = pasada || Pasos.puerta();
         hoja.classList.toggle('entreabierta', Pasos.leer() >= 5);
     }
 
@@ -92,7 +108,7 @@
         e.preventDefault();
         if (campo.value.length < LARGO) aviso.textContent = `Le faltan ${LARGO - campo.value.length} caracteres.`;
     });
-    addEventListener('paso', mostrar);
+    document.getElementById('renacer').addEventListener('click', () => Pasos.borrar());
     addEventListener('pageshow', () => {
         abierta = false;
         campo.value = '';
@@ -100,6 +116,5 @@
         hoja.classList.remove('abierta');
         pintar();
         mostrar();
-        if (location.hash === '#puerta' && !seccion.hidden) seccion.scrollIntoView();
     });
 })();
