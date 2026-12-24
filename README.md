@@ -2,7 +2,7 @@
 
 Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y Sistemas (5° semestre) en la Universidad Mariano Gálvez, Campus Cobán. Vivo en Santa Cruz Verapaz, Guatemala.
 
-Me gustan el desarrollo backend, las estructuras de datos y las soluciones que resuelven problemas reales. Construyo proyectos en Java y Spring Boot, y estoy disponible para trabajo remoto.
+Me gustan el desarrollo backend, las estructuras de datos y las soluciones que resuelven problemas reales. Construyo proyectos en Java y desarrollo web, y estoy disponible para trabajo remoto.
 
 [![Portafolio](https://img.shields.io/badge/Portafolio-3a4a3f?style=for-the-badge)](https://rod-rod-rod.github.io/Rod-Rod-Rod/)
 [![Correo](https://img.shields.io/badge/Correo-3a4a3f?style=for-the-badge&logo=gmail&logoColor=f4f1ea)](mailto:personalwork.rod@gmail.com)
@@ -15,12 +15,12 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 | :-- | :-- | :-- |
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
-| **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java y Spring Boot, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
+| **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
 
 ## Con qué trabajo
 
-[![Java, Spring, JavaScript, HTML, CSS, C++, C# y MySQL](https://skillicons.dev/icons?i=java,spring,js,html,css,cpp,cs,mysql&theme=dark)](https://skillicons.dev)
+[![Java, JavaScript, HTML, CSS, C++, C# y MySQL](https://skillicons.dev/icons?i=java,js,html,css,cpp,cs,mysql&theme=dark)](https://skillicons.dev)
 
 [![Git, GitHub, VS Code, IntelliJ IDEA y Linux](https://skillicons.dev/icons?i=git,github,vscode,idea,linux&theme=dark)](https://skillicons.dev)
 

@@ -120,20 +120,6 @@ nav a[aria-current] {
     background: var(--verde);
 }
 
-.datos {
-    display: grid;
-    gap: 0.85rem;
-    margin-top: auto;
-    padding: 1.25rem 1.5rem 1.5rem;
-    border-top: 1px solid var(--linea);
-    line-height: 1.35;
-}
-
-.datos dt {
-    color: var(--gris);
-    font-size: 0.9rem;
-}
-
 /* Contenido */
 section {
     max-width: 72rem;
@@ -532,10 +518,6 @@ footer {
     nav {
         grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
         padding: 0.75rem 0.5rem;
-    }
-
-    .datos {
-        display: none;
     }
 
     section {
