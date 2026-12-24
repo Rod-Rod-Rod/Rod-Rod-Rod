@@ -48,10 +48,9 @@
         if (estela.length > 14) estela.shift();
         if (Math.hypot(bola.x, bola.y) < BORDE || bola.x * bola.vx + bola.y * bola.vy < 0) return;
 
-        if (atraida) return caerEnVerde();
         const angulo = Math.atan2(bola.y, bola.x);
         const golpe = giro(angulo - paleta);
-        if (jugando && Math.abs(golpe) > PALETA + 0.07) return perder();
+        if (jugando && Math.abs(golpe) > PALETA + 0.07) return atraida ? caerEnVerde() : perder();
         const rapidez = Math.min(1.9, Math.hypot(bola.vx, bola.vy) * (jugando ? 1.035 : 1));
         // Rebota como en un espejo; pegarle con la orilla de la paleta la desvía más.
         let desvio = giro(angulo - Math.atan2(bola.vy, bola.vx)) + golpe * 0.9 + (Math.random() - 0.5) * 0.3;
@@ -262,22 +261,15 @@
         return opciones.find((d) => Math.abs(giro(angulo + Math.PI + 2 * d - VERDE)) > 1.2) ?? desvio;
     }
 
+    // Solo pasa si nadie puso la paleta: con la paleta rebota y la partida sigue igual.
     function caerEnVerde() {
-        const conocida = Pasos.puerta();
         atraida = false;
         verde = 3;
-        if (conocida && combo < 30) {
-            voz.textContent = combo === 4 ? '«Otra vez el verde. Qué raro.»' : '«Diez. El verde ya te conoce.»';
-            const salida = VERDE + Math.PI + (Math.random() - 0.5);
-            bola.vx = Math.cos(salida) * 1.1;
-            bola.vy = Math.sin(salida) * 1.1;
-            return;
-        }
         if (combo === 30) lloverFichas();
         terminar();
-        voz.textContent = conocida ? `${puntos} puntos. «Treinta. Ya vete a dormir.»` : '«Cayó en el verde. Nunca cae en el verde.»';
+        voz.textContent = Pasos.puerta() ? '«Otra vez el verde. Ya sabes a dónde va.»' : '«Cayó en el verde. Nunca cae en el verde.»';
         Pasos.hallarPuerta();
-        if (!conocida) setTimeout(() => { location.href = 'puerta.html'; }, 1600);
+        setTimeout(() => { location.href = 'puerta.html'; }, 1600);
     }
 
     function terminar() {
