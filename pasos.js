@@ -2,14 +2,14 @@
 // porque las tres páginas comparten dirección.
 const Pasos = {
     leer() {
-        try { return Number(localStorage.getItem('circunferencia-paso')) || 0; } catch { return 0; }
+        try { return Number(localStorage.getItem('circunferencia-ruta')) || 0; } catch { return 0; }
     },
     guardar(paso) {
-        try { localStorage.setItem('circunferencia-paso', Math.max(paso, this.leer())); } catch { /* sin almacenamiento */ }
+        try { localStorage.setItem('circunferencia-ruta', Math.max(paso, this.leer())); } catch { /* sin almacenamiento */ }
     },
     borrar() {
         try {
-            localStorage.removeItem('circunferencia-paso');
+            localStorage.removeItem('circunferencia-ruta');
             sessionStorage.removeItem('puerta');
         } catch { /* sin almacenamiento */ }
     }

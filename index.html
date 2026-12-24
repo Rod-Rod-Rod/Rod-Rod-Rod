@@ -6,7 +6,7 @@
     <title>Rodrigo Yalibat - Desarrollador</title>
     <meta name="description" content="Portafolio de Rodrigo Yalibat, estudiante de Ingeniería en Sistemas y desarrollador en Guatemala.">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=15">
+    <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
     <header class="perfil">
@@ -103,18 +103,17 @@
             </div>
         </section>
 
-        <section class="puerta" id="puerta">
+        <section class="puerta" id="puerta" hidden>
             <div>
                 <h2>Esta puerta no estaba aquí</h2>
-                <p>No tiene manija ni letrero. Se abre con una hora.</p>
-                <p id="pista">En la mesa de arriba saben algo. Juega una ronda.</p>
-                <div class="hora" role="group" aria-label="Hora de la puerta. Toca cada número para cambiarlo.">
-                    <button type="button" class="cifra" data-valor="0"><b>0</b></button>
-                    <span aria-hidden="true">:</span>
-                    <button type="button" class="cifra" data-valor="0"><b>0</b></button>
-                    <button type="button" class="cifra" data-valor="0"><b>0</b></button>
-                </div>
-                <p id="aviso-puerta" role="status"></p>
+                <p>No tiene manija ni letrero. Se abre con una frase de 20 caracteres.</p>
+                <form id="cerradura" autocomplete="off">
+                    <label for="frase">Frase</label>
+                    <div class="celdas">
+                        <input type="text" id="frase" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aviso-puerta">
+                    </div>
+                    <p id="aviso-puerta" role="status"></p>
+                </form>
             </div>
             <div class="marco" aria-hidden="true"><div id="hoja" class="hoja"></div></div>
         </section>
@@ -135,8 +134,8 @@
     </main>
 
     <script src="galeria.js?v=10"></script>
-    <script src="pasos.js?v=1"></script>
-    <script src="mesa.js?v=2"></script>
-    <script src="puerta.js?v=2"></script>
+    <script src="pasos.js?v=2"></script>
+    <script src="mesa.js?v=3"></script>
+    <script src="puerta.js?v=3"></script>
 </body>
 </html>

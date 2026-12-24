@@ -12,11 +12,18 @@
         '«Bienvenido. Primera vez, ¿verdad?»',
         '«Bienvenido de nuevo. ¿La de siempre?»',
         '«Te guardé tu lugar. Nadie más lo quiso.»',
-        '«Hay una puerta al final de esta página. No tiene manija.»',
         '«Dejaste de contar las vueltas. Eso es bueno. Contar duele.»'
     ];
+    const PISTAS = [
+        ['La mesa está vacía. La bola gira sola.'],
+        ['Tu bola sigue rodando en ', '../atrapanumero/', 'Atrapa el número', '.'],
+        ['En el espacio de ', '../atrapanumero/', 'Atrapa el número', ' hay un cuadrito que no se queda quieto.'],
+        ['Tu carta está en clave. El ', '../ocrgratuito/', 'conversor de imágenes', ' la sabe leer.'],
+        ['La frase la tiene el ', '../contragenerator/#dato', 'generador de contraseñas', '. Dale la hora como dato.'],
+        ['Ya tienes la frase. ', '#puerta', 'La puerta', ' está al final.']
+    ];
     let bola, estela, paleta = 0, meta = 0, jugando = false, vidas = 3, combo = 0, puntos = 0;
-    let rondas = 0, brillo = 0, visible = true, antes = 0;
+    let rondas = 0, brillo = 0, toques = 0, verde = 0, visible = true, antes = 0;
 
     const giro = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // deja el ángulo entre -PI y PI
 
@@ -42,6 +49,7 @@
         bola.x += bola.vx * dt;
         bola.y += bola.vy * dt;
         brillo = Math.max(0, brillo - dt * 3);
+        verde = Math.max(0, verde - dt * 4);
         estela.push([bola.x, bola.y]);
         if (estela.length > 14) estela.shift();
         if (Math.hypot(bola.x, bola.y) < BORDE || bola.x * bola.vx + bola.y * bola.vy < 0) return;
@@ -149,7 +157,7 @@
             ctx.beginPath();
             ctx.arc(0, 0, 0.92, i / casillas * VUELTA + 0.008, (i + 1) / casillas * VUELTA - 0.008);
             ctx.lineWidth = 0.11;
-            ctx.strokeStyle = i === 0 ? '#1f7a45' : i % 2 ? '#b3202a' : '#1c1c1c';
+            ctx.strokeStyle = i === 0 ? (verde > 0.3 ? '#5dffa5' : '#1f7a45') : i % 2 ? '#b3202a' : '#1c1c1c';
             ctx.stroke();
         }
         circulo(0.855, '#06140d');
@@ -212,6 +220,7 @@
         meta = Math.atan2(e.clientY - caja.top - caja.height / 2, e.clientX - caja.left - caja.width / 2);
     });
     lienzo.addEventListener('keydown', (e) => {
+        if (!jugando && e.key === '0') return tocarVerde();
         const lado = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
         if (!jugando || !lado) return;
         e.preventDefault();
@@ -237,10 +246,62 @@
         document.getElementById('anuncio').close();
     });
 
+    // Lo que dice el Crupier al entrar: orienta a quien ya empezó a seguir la bola.
+    function darPista() {
+        const [antes, enlace, nombre, despues] = PISTAS[Math.min(Pasos.leer(), 5)];
+        voz.textContent = antes;
+        if (!enlace) return;
+        const a = document.createElement('a');
+        a.href = enlace;
+        a.textContent = nombre;
+        voz.append(a, despues);
+    }
+
+    // La casilla verde: al cuarto toque contesta, al décimo aparece la puerta y al 300, ni modo.
+    function tocarVerde() {
+        toques++;
+        verde = 1;
+        if (quieto.matches) dibujar();
+        if (toques === 4) voz.textContent = '«Al verde nadie le apuesta. Sigue.»';
+        if (toques === 10) {
+            Pasos.guardar(4);
+            dispatchEvent(new Event('paso'));
+            voz.textContent = '«Diez. Alguien quitó el cuadro que tapaba la puerta.»';
+            setTimeout(() => document.getElementById('puerta').scrollIntoView(), 700);
+        }
+        if (toques === 300) {
+            voz.textContent = '«Trescientos. Ya vete a dormir.»';
+            lloverFichas();
+        }
+    }
+
+    function lloverFichas() {
+        if (quieto.matches) return;
+        for (let i = 0; i < 60; i++) {
+            const ficha = document.createElement('div');
+            ficha.className = `ficha-cae ${['roja', 'negra', 'verde'][i % 3]}`;
+            ficha.style.left = `${Math.random() * 100}%`;
+            document.body.append(ficha);
+            ficha.animate({ transform: ['translateY(-4rem)', `translateY(110vh) rotate(${Math.random() * 1080}deg)`] },
+                { duration: 1500 + Math.random() * 1500, delay: Math.random() * 1500, easing: 'ease-in', fill: 'both' })
+                .finished.then(() => ficha.remove());
+        }
+    }
+
+    function sobreVerde(e) {
+        const caja = lienzo.getBoundingClientRect();
+        const x = (e.clientX - caja.left) / caja.width * 2 - 1;
+        const y = (e.clientY - caja.top) / caja.height * 2 - 1;
+        const lejos = Math.hypot(x, y);
+        return !jugando && lejos > 0.78 && lejos < 1.08 && Math.abs(Math.atan2(y, x)) < 0.28;
+    }
+
+    lienzo.addEventListener('click', (e) => { if (sobreVerde(e)) tocarVerde(); });
+    lienzo.addEventListener('pointermove', (e) => { lienzo.style.cursor = sobreVerde(e) ? 'pointer' : ''; });
+
     const hora = new Date();
-    voz.textContent = hora.getHours() === 3 && hora.getMinutes() === 14
-        ? '«Tú tampoco puedes dormir.»'
-        : 'La mesa está vacía. La bola gira sola.';
+    darPista();
+    if (Pasos.leer() === 0 && hora.getHours() === 3 && hora.getMinutes() === 14) voz.textContent = '«Tú tampoco puedes dormir.»';
     sacar();
     requestAnimationFrame(cuadro);
 })();

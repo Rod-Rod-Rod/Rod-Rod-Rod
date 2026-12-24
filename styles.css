@@ -310,25 +310,61 @@ section.puerta {
     margin-top: 0.75rem;
 }
 
-.hora {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 2rem;
-    font: 400 3.25rem/1.4 var(--titulos);
+#cerradura {
+    margin-top: 1.75rem;
+}
+
+.celdas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 32rem;
+    border-radius: 6px;
+    font: 400 clamp(1.2rem, 5.4vw, 2rem)/1.5 var(--titulos);
+}
+
+/* El campo real va encima y no se ve: lo escrito se pinta en las tarjetas. */
+.celdas input {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: text;
+}
+
+.celdas:focus-within {
+    outline: 3px solid var(--blanco);
+    outline-offset: 5px;
 }
 
 .cifra {
     position: relative;
-    width: 1.15em;
-    height: 1.4em;
-    border: 0;
-    border-radius: 6px;
+    height: 1.5em;
+    border-radius: 4px;
     background: linear-gradient(#46594c calc(50% - 1px), var(--negro) calc(50% - 1px) calc(50% + 1px), var(--verde) calc(50% + 1px));
-    color: var(--blanco);
-    font: inherit;
-    cursor: pointer;
+    text-align: center;
 }
+
+.celdas:focus-within .sigue {
+    box-shadow: inset 0 -4px var(--blanco);
+}
+
+.ficha-cae {
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 6px dashed var(--blanco);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.roja { background: #b3202a; }
+.negra { background: #1c1c1c; }
+.verde { background: #1f7a45; }
 
 .cifra b {
     font-weight: 400;
@@ -348,12 +384,12 @@ section.puerta {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 1.4em;
+    height: 1.5em;
 }
 
 .cifra .arriba {
     top: 0;
-    border-radius: 6px 6px 0 0;
+    border-radius: 4px 4px 0 0;
     background: #46594c;
     transform-origin: bottom;
 }
@@ -364,7 +400,7 @@ section.puerta {
 
 .cifra .abajo {
     bottom: 0;
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 4px 4px;
     background: var(--verde);
     transform-origin: top;
 }
@@ -374,6 +410,7 @@ section.puerta {
 }
 
 #aviso-puerta {
+    margin-top: 1rem;
     min-height: 1.6em;
 }
 
