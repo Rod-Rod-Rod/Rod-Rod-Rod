@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Rodrigo Yalibat</title>
+    <meta name="description" content="Escríbele a Rodrigo Yalibat para proyectos y oportunidades.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+    <header class="perfil">
+        <div class="perfil-cabeza">
+            <div class="avatar" aria-hidden="true">RY</div>
+            <div>
+                <p class="perfil-nombre">Rodrigo Yalibat</p>
+                <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">@Rod-Rod-Rod</a>
+            </div>
+        </div>
+        <div class="franja" aria-hidden="true"></div>
+        <nav aria-label="Principal">
+            <a href="index.html">Inicio</a>
+            <a href="repos.html">Repositorios</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html" aria-current="page">Contacto</a>
+        </nav>
+        <dl class="datos">
+            <div><dt>Estudia</dt><dd>Ingeniería en Ciencias y Sistemas</dd></div>
+            <div><dt>Vive en</dt><dd>Alta Verapaz, Guatemala</dd></div>
+            <div><dt>Disponible</dt><dd>Trabajo remoto</dd></div>
+        </dl>
+    </header>
+
+    <main>
+        <section class="portada">
+            <h1>Hablemos</h1>
+            <p>Siempre estoy interesado en escuchar sobre nuevos proyectos y oportunidades.</p>
+            <a class="correo" href="mailto:personalwork.rod@gmail.com">personalwork.rod@<wbr>gmail.com</a>
+        </section>
+        <div class="franja" aria-hidden="true"></div>
+
+        <section class="contacto">
+            <div>
+                <h2>Escríbeme</h2>
+                <form id="contactForm" action="https://formspree.io/f/xjgdwbpw" method="POST">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="name" autocomplete="name" required>
+                    <label for="email">Correo</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="subject" required>
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="message" rows="6" required></textarea>
+                    <button type="submit" class="btn btn-lleno" id="submitBtn">Enviar mensaje</button>
+                    <p id="formMessage" role="status"></p>
+                </form>
+            </div>
+            <div>
+                <h2>Redes</h2>
+                <ul class="lista enlaces">
+                    <li><a href="https://www.instagram.com/ra_ydc/" target="_blank" rel="noopener"><strong>Instagram</strong><span>@ra_ydc</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/raydc2005" target="_blank" rel="noopener"><strong>LinkedIn</strong><span>raydc2005</span></a></li>
+                    <li><a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener"><strong>GitHub</strong><span>Rod-Rod-Rod</span></a></li>
+                    <li><a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener"><strong>GitHub U</strong><span>RodrigoYalibat</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Rodrigo Yalibat</p>
+            <p>Hecho con naturalidad y código limpio 🌿</p>
+        </footer>
+    </main>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>

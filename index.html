@@ -6,7 +6,7 @@
     <title>Rodrigo Yalibat - Desarrollador</title>
     <meta name="description" content="Portafolio de Rodrigo Yalibat, estudiante de Ingeniería en Sistemas y desarrollador en Guatemala.">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
     <header class="perfil">
@@ -19,14 +19,13 @@
         </div>
         <div class="franja" aria-hidden="true"></div>
         <nav aria-label="Principal">
-            <a href="#proyectos">Proyectos</a>
-            <a href="#sobre-mi">Sobre mí</a>
+            <a href="index.html" aria-current="page">Inicio</a>
             <a href="repos.html">Repositorios</a>
-            <a href="#contacto">Contacto</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
         </nav>
         <dl class="datos">
             <div><dt>Estudia</dt><dd>Ingeniería en Ciencias y Sistemas</dd></div>
-            <div><dt>Universidad</dt><dd>Mariano Gálvez, Campus Cobán</dd></div>
             <div><dt>Vive en</dt><dd>Alta Verapaz, Guatemala</dd></div>
             <div><dt>Disponible</dt><dd>Trabajo remoto</dd></div>
         </dl>
@@ -37,70 +36,35 @@
             <h1>Código que resuelve problemas reales</h1>
             <p>Soy Rodrigo. Trabajo sobre todo con Java, Spring Boot y desarrollo web, y combino la lógica técnica con un toque humano en cada proyecto.</p>
             <div class="botones">
-                <a href="#proyectos" class="btn btn-lleno">Ver proyectos</a>
-                <a href="#contacto" class="btn">Contactarme</a>
+                <a href="repos.html" class="btn btn-lleno">Ver repositorios</a>
+                <a href="contacto.html" class="btn">Contactarme</a>
             </div>
         </section>
         <div class="franja" aria-hidden="true"></div>
 
-        <section id="proyectos">
-            <h2>Proyectos</h2>
+        <section>
+            <h2>Lo más reciente</h2>
             <article class="destacado">
                 <img src="img/contragenerator.webp" alt="Pantalla del generador con una contraseña creada y su nivel de fuerza" width="900" height="600">
                 <div>
                     <h3>Generador de Contraseñas</h3>
-                    <p>Crea contraseñas seguras o frases fáciles de recordar, y estima cuánto tardarían en adivinarlas. Todo pasa en el navegador.</p>
+                    <p>Crea contraseñas seguras o frases fáciles de recordar, y estima cuánto tardarían en adivinarlas.</p>
+                    <p class="hecho">HTML, CSS y JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
                         <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </div>
             </article>
-            <ul class="lista">
-                <li><a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener"><strong>OCR Gratuito</strong><span>Convierte imágenes a texto desde el navegador.</span></a></li>
-                <li><a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener"><strong>INTERDEPARTAMENT</strong><span>Estadísticas de fútbol con backend en Java y Spring Boot.</span></a></li>
-                <li><a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener"><strong>PROYECTOFISICAII</strong><span>Simulador de circuitos en serie y paralelo.</span></a></li>
-            </ul>
-            <a href="repos.html" class="btn">Ver todos los repositorios</a>
         </section>
 
-        <section id="sobre-mi">
-            <h2>Sobre mí</h2>
-            <div class="texto">
-                <p>He estado programando durante años, trabajando en proyectos que van desde aplicaciones de escritorio hasta soluciones web complejas. Mi enfoque siempre ha sido crear código limpio, mantenible y, lo más importante, que resuelva problemas reales.</p>
-                <p>Más allá del código, creo en la importancia de entender los problemas desde la perspectiva del usuario y crear soluciones que sean tanto técnicamente sólidas como intuitivas.</p>
+        <section class="desarrollo">
+            <div>
+                <p class="estado">En desarrollo</p>
+                <h2>Circunferencia</h2>
+                <p>El videojuego en el que estoy trabajando ahora. El código es privado por el momento.</p>
             </div>
-            <ul class="tecnologias" aria-label="Tecnologías">
-                <li>Java</li><li>Spring Boot</li><li>MySQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>C++</li><li>C#</li>
-            </ul>
-        </section>
-
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <div class="contacto">
-                <div>
-                    <p>Siempre estoy interesado en escuchar sobre nuevos proyectos y oportunidades.</p>
-                    <ul class="lista enlaces">
-                        <li><a href="mailto:contactoraydc@gmail.com"><strong>Correo</strong><span>contactoraydc@gmail.com</span></a></li>
-                        <li><a href="https://www.linkedin.com/in/raydc2005" target="_blank" rel="noopener"><strong>LinkedIn</strong><span>raydc2005</span></a></li>
-                        <li><a href="https://www.instagram.com/ra_ydc/" target="_blank" rel="noopener"><strong>Instagram</strong><span>@ra_ydc</span></a></li>
-                        <li><a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener"><strong>GitHub</strong><span>Rod-Rod-Rod</span></a></li>
-                        <li><a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener"><strong>GitHub U</strong><span>RodrigoYalibat</span></a></li>
-                    </ul>
-                </div>
-                <form id="contactForm" action="https://formspree.io/f/xjgdwbpw" method="POST">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" name="name" autocomplete="name" required>
-                    <label for="email">Correo</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
-                    <label for="asunto">Asunto</label>
-                    <input type="text" id="asunto" name="subject" required>
-                    <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="message" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-lleno" id="submitBtn">Enviar mensaje</button>
-                    <p id="formMessage" role="status"></p>
-                </form>
-            </div>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="20"/></svg>
         </section>
 
         <footer>
@@ -108,7 +72,5 @@
             <p>Hecho con naturalidad y código limpio 🌿</p>
         </footer>
     </main>
-
-    <script src="script.js?v=2"></script>
 </body>
 </html>

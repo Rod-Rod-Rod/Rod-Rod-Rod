@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Repositorios - Rodrigo Yalibat</title>
+    <title>Repositorios - Rodrigo Yalibat</title>
     <meta name="description" content="Repositorios de Rodrigo Yalibat en GitHub.">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
     <header class="perfil">
@@ -19,14 +19,13 @@
         </div>
         <div class="franja" aria-hidden="true"></div>
         <nav aria-label="Principal">
-            <a href="index.html#proyectos">Proyectos</a>
-            <a href="index.html#sobre-mi">Sobre mí</a>
+            <a href="index.html">Inicio</a>
             <a href="repos.html" aria-current="page">Repositorios</a>
-            <a href="index.html#contacto">Contacto</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
         </nav>
         <dl class="datos">
             <div><dt>Estudia</dt><dd>Ingeniería en Ciencias y Sistemas</dd></div>
-            <div><dt>Universidad</dt><dd>Mariano Gálvez, Campus Cobán</dd></div>
             <div><dt>Vive en</dt><dd>Alta Verapaz, Guatemala</dd></div>
             <div><dt>Disponible</dt><dd>Trabajo remoto</dd></div>
         </dl>
@@ -34,94 +33,105 @@
 
     <main>
         <section class="portada">
-            <h1>Mis repositorios</h1>
-            <p>Tengo dos cuentas: Rod-Rod-Rod para mis proyectos principales y RodrigoYalibat para los de la universidad.</p>
+            <h1>Repositorios</h1>
+            <p>Mis proyectos principales están en Rod-Rod-Rod y los de la universidad en RodrigoYalibat.</p>
+            <div class="botones">
+                <a href="#rod" class="btn btn-lleno">Rod-Rod-Rod</a>
+                <a href="#universidad" class="btn">RodrigoYalibat</a>
+            </div>
         </section>
         <div class="franja" aria-hidden="true"></div>
 
-        <section>
+        <section id="rod">
             <h2>Rod-Rod-Rod</h2>
-            <ul class="repos">
-                <li class="repo">
+            <article class="destacado">
+                <img src="img/contragenerator.webp" alt="Pantalla del generador con una contraseña creada y su nivel de fuerza" width="900" height="600">
+                <div>
                     <h3>Generador de Contraseñas</h3>
-                    <p>Contraseñas y frases seguras, con su nivel de fuerza.</p>
+                    <p>Crea contraseñas seguras o frases fáciles de recordar, y estima cuánto tardarían en adivinarlas.</p>
                     <p class="hecho">HTML, CSS y JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
-                        <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
-                </li>
-                <li class="repo">
+                </div>
+            </article>
+            <ul class="piezas">
+                <li class="pieza">
+                    <img src="img/ocr.webp" alt="Pantalla del conversor de imagen a texto" width="960" height="600" loading="lazy">
                     <h3>OCR Gratuito</h3>
-                    <p>Convierte imágenes a texto.</p>
+                    <p>Convierte imágenes a texto desde el navegador.</p>
                     <p class="hecho">HTML, CSS y JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Probar</a>
-                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="repo">
-                    <h3>Atrapa Número</h3>
-                    <p>Juego web de números.</p>
+                <li class="pieza">
+                    <img src="img/atrapanumero.webp" alt="Juego con números flotando y una barra de tiempo" width="960" height="600" loading="lazy">
+                    <h3>Atrapa el Número</h3>
+                    <p>Juego: atrapa el número que te piden antes de que se acabe el tiempo.</p>
                     <p class="hecho">HTML, CSS y JavaScript</p>
                     <div class="botones">
-                        <a href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="repo">
+                <li class="pieza">
+                    <img src="img/conta2.webp" alt="Menú para elegir el periodo del flujo de efectivo" width="960" height="600" loading="lazy">
                     <h3>Conta2</h3>
-                    <p>Flujo de efectivo por trimestre y cuatrimestre.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <p>Flujo de efectivo por trimestre, cuatrimestre, semestre o año. Trabajo en grupo.</p>
+                    <p class="hecho">HTML y CSS</p>
                     <div class="botones">
-                        <a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="repo">
-                    <h3>PROYSMEESTRE3</h3>
-                    <p>Sitio de LOCKBYTE, cámaras de seguridad.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                <li class="pieza">
+                    <img src="img/lockbyte.webp" alt="Pantalla de inicio de LOCKBYTE con sus opciones" width="960" height="600" loading="lazy">
+                    <h3>LOCKBYTE</h3>
+                    <p>Sitio para ver cámaras de seguridad, proyecto del tercer semestre.</p>
+                    <p class="hecho">HTML</p>
                     <div class="botones">
-                        <a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" class="btn">Código</a>
-                    </div>
-                </li>
-                <li class="repo">
-                    <h3>Mi Portafolio Web</h3>
-                    <p>El código de esta página.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
-                    <div class="botones">
-                        <a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
             </ul>
+            <ul class="lista">
+                <li><a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener"><strong>Mi Portafolio Web</strong><span>El código de esta página.</span></a></li>
+            </ul>
         </section>
 
-        <section>
+        <section class="desarrollo">
+            <div>
+                <p class="estado">En desarrollo</p>
+                <h2>Circunferencia</h2>
+                <p>El videojuego en el que estoy trabajando ahora. El código es privado por el momento.</p>
+            </div>
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="20"/></svg>
+        </section>
+
+        <section id="universidad">
             <h2>RodrigoYalibat</h2>
-            <ul class="repos">
-                <li class="repo">
-                    <h3>INTERDEPARTAMENT</h3>
-                    <p>Estadísticas de fútbol: equipos, partidos y jugadores.</p>
-                    <p class="hecho">Java, Spring Boot, MySQL y Next.js</p>
-                    <div class="botones">
-                        <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Código</a>
+            <article class="placa">
+                <h3>INTERDEPARTAMENT</h3>
+                <p>Estadísticas de fútbol con API REST. Usa lista enlazada y tabla hash propias.</p>
+                <p class="hecho">Java, Spring Boot, MySQL y Next.js</p>
+                <div class="botones">
+                        <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
-                </li>
-                <li class="repo">
-                    <h3>PROYECTOFISICAII</h3>
-                    <p>Simulador de circuitos en serie y paralelo.</p>
+            </article>
+            <article class="destacado">
+                <img src="img/circuitos.webp" alt="Simulador con tres resistencias en serie y sus resultados" width="960" height="600" loading="lazy">
+                <div>
+                    <h3>Circuitos Resistivos</h3>
+                    <p>Simulador de circuitos en serie y paralelo para Física II.</p>
                     <p class="hecho">HTML, CSS y JavaScript</p>
                     <div class="botones">
-                        <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Código</a>
+                        <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
-                </li>
-                <li class="repo">
-                    <h3>App Contribución</h3>
-                    <p>Práctica en grupo de contribuciones con Git.</p>
-                    <p class="hecho">HTML</p>
-                    <div class="botones">
-                        <a href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener" class="btn">Código</a>
-                    </div>
-                </li>
+                </div>
+            </article>
+            <ul class="lista">
+                <li><a href="https://github.com/RodrigoYalibat/appcontribucion" target="_blank" rel="noopener"><strong>App Contribución</strong><span>Práctica en grupo de contribuciones con Git.</span></a></li>
             </ul>
         </section>
 
@@ -130,6 +140,5 @@
             <p>Hecho con naturalidad y código limpio 🌿</p>
         </footer>
     </main>
-
 </body>
 </html>

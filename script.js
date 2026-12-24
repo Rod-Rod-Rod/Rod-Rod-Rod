@@ -25,7 +25,7 @@ contactForm.addEventListener('submit', async (e) => {
         mostrar('Mensaje enviado. Te contactaré pronto.', 'bien');
         contactForm.reset();
     } catch {
-        mostrar('No se pudo enviar. Intenta de nuevo o escríbeme a contactoraydc@gmail.com.', 'mal');
+        mostrar('No se pudo enviar. Intenta de nuevo o escríbeme a personalwork.rod@gmail.com.', 'mal');
     } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Enviar mensaje';

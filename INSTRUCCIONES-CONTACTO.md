@@ -33,7 +33,7 @@ https://formspree.io/f/XXXXXXXXX
 
 ### PASO 4: Configurar tu portafolio
 
-1. Abre **index.html** en tu editor
+1. Abre **contacto.html** en tu editor
 2. Busca `action="https://formspree.io/f/..."` en el formulario
 3. Cambia lo que va después de `/f/` por tu ID
 
@@ -102,7 +102,7 @@ Si quieres cambiar el formulario:
 ```
 
 **Cambiar texto del botón:**
-En `index.html`, cambia:
+En `contacto.html`, cambia:
 
 ```html
 <button type="submit" class="btn btn-lleno" id="submitBtn">Enviar mensaje</button>

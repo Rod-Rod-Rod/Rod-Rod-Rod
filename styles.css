@@ -261,21 +261,10 @@ h2 {
 .texto {
     display: grid;
     gap: 1rem;
+}
+
+.texto p:not(.grande) {
     max-width: 42rem;
-}
-
-.tecnologias {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-}
-
-.tecnologias li {
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    background: var(--verde);
-    font-weight: 700;
 }
 
 /* Contacto */
@@ -283,6 +272,18 @@ h2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3.5rem;
+}
+
+.enlaces {
+    margin-top: 0;
+}
+
+.correo {
+    display: inline-block;
+    margin-top: 2rem;
+    font: 400 clamp(1.35rem, 3.6vw, 3rem)/1.1 var(--titulos);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
 }
 
 .enlaces a {
@@ -331,39 +332,162 @@ textarea {
 }
 
 /* Repositorios */
-.repos {
+.piezas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 1.5rem;
+    margin-top: 3rem;
 }
 
-.repo {
+.pieza {
     display: flex;
     flex-direction: column;
-    padding: 1.5rem;
+}
+
+.pieza img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.25rem;
     border: 1px solid var(--linea);
     border-radius: 6px;
 }
 
-.repo h3 {
-    margin-bottom: 0.6rem;
-    font-size: 1.15rem;
-    overflow-wrap: anywhere;
+.pieza h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
 }
 
-.repo .hecho {
-    margin-top: 0.5rem;
-    color: var(--gris);
-}
-
-.repo .botones {
+.pieza .botones {
     margin-top: auto;
     padding-top: 1.25rem;
 }
 
-.repo .btn {
-    min-height: 2.75rem;
-    padding: 0 1rem;
+.hecho {
+    margin-top: 0.5rem;
+    color: var(--gris);
+}
+
+.placa {
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 6px;
+    background: var(--verde);
+}
+
+.placa h3 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.placa .hecho {
+    color: var(--blanco);
+}
+
+/* En desarrollo */
+.desarrollo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.desarrollo h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 4.4vw, 4rem);
+}
+
+.desarrollo p:last-child {
+    max-width: 32rem;
+}
+
+.desarrollo svg {
+    flex: none;
+    width: clamp(7rem, 20vw, 13rem);
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 16;
+}
+
+.desarrollo circle:last-child {
+    fill: var(--blanco);
+    stroke: none;
+}
+
+.estado {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    background: var(--verde);
+    font-weight: 700;
+}
+
+/* Sobre mí */
+.retrato {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.iniciales {
+    display: grid;
+    place-items: center;
+    width: clamp(9rem, 24vw, 19rem);
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--negro);
+    font: 400 clamp(4rem, 11vw, 8.5rem)/1 var(--titulos);
+}
+
+.grande {
+    margin-bottom: 1rem;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.ficha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+}
+
+.ficha div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--linea);
+}
+
+.ficha dt {
+    color: var(--gris);
+}
+
+.ficha dd {
+    font-weight: 700;
+}
+
+.grupos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 2.5rem 2rem;
+}
+
+.grupos h3 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5rem solid var(--verde);
+    font-size: 1.15rem;
+}
+
+.grupos li {
+    padding: 0.3rem 0;
+    font-size: 1.15rem;
 }
 
 section + section {
@@ -406,14 +530,12 @@ footer {
     }
 
     nav {
-        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
         padding: 0.75rem 0.5rem;
     }
 
     .datos {
-        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-        margin: 0;
-        padding: 1.25rem;
+        display: none;
     }
 
     section {
@@ -423,12 +545,15 @@ footer {
 
 @media (max-width: 44rem) {
     .destacado,
-    .contacto {
+    .contacto,
+    .piezas,
+    .ficha,
+    .retrato {
         grid-template-columns: 1fr;
     }
 
     .contacto {
-        gap: 1rem;
+        gap: 3rem;
     }
 
     .destacado > div {
@@ -453,6 +578,6 @@ footer {
 
 @media (max-width: 24rem) {
     h1 {
-        font-size: 2rem;
+        font-size: 1.9rem;
     }
 }
