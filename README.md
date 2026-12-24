@@ -14,7 +14,7 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 | :-- | :-- | :-- |
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
-| **INTERDEPARTAMENT** | Estadísticas de fútbol: equipos, partidos y jugadores | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
+| **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java y Spring Boot, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
 
 ## Con qué trabajo
