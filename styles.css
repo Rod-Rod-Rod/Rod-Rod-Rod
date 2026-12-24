@@ -490,6 +490,40 @@ textarea {
     border-color: var(--blanco);
 }
 
+.relato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+    margin-top: 3rem;
+}
+
+.relato h3,
+.idiomas-titulo {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.relato p + p {
+    margin-top: 1rem;
+}
+
+.idiomas-titulo {
+    margin-top: 3rem;
+}
+
+.idiomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.idiomas li {
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    background: var(--verde);
+    font-weight: 700;
+}
+
 .estado {
     display: inline-block;
     margin-bottom: 1rem;
@@ -641,6 +675,7 @@ footer {
         height: 2.5rem;
     }
 
+    .relato,
     .contacto,
     .ficha,
     .retrato {
