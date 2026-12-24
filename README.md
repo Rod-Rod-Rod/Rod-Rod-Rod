@@ -22,7 +22,7 @@ Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y
 | **Circunferencia** (en desarrollo) | Videojuego en Godot, en 5 idiomas. Un pong circular dentro de una ruleta, con la historia de un casino del que cuesta irse | [Historia y capturas](https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html#desarrollo) |
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
-| **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
+| **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) · [Original](https://github.com/Donalson-Ical/INTERDEPARTAMENT) |
 | **PROYECTOESTADISTICAI** | Arma la tabla de frecuencia agrupada con media, mediana y moda | [Probar](https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/) · [Código](https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Probar](https://rod-rod-rod.github.io/Rod-Rod-Rod/circuitos/) · [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
 
