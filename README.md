@@ -23,7 +23,10 @@ Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y
 | **Generador de Contraseñas** | Crea contraseñas o frases seguras y estima cuánto tardarían en adivinarlas | [Probar](https://rod-rod-rod.github.io/contragenerator/) · [Código](https://github.com/Rod-Rod-Rod/contragenerator) |
 | **OCR Gratuito** | Convierte imágenes a texto desde el navegador | [Probar](https://rod-rod-rod.github.io/ocrgratuito/) · [Código](https://github.com/Rod-Rod-Rod/ocrgratuito) |
 | **INTERDEPARTAMENT** | Estadísticas de fútbol con backend en Java, API REST y MySQL. Usa lista enlazada y tabla hash propias | [Código](https://github.com/RodrigoYalibat/INTERDEPARTAMENT) |
+| **PROYECTOESTADISTICAI** | Arma la tabla de frecuencia agrupada con media, mediana y moda | [Probar](https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/) · [Código](https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI) |
 | **PROYECTOFISICAII** | Simulador de circuitos en serie y paralelo | [Probar](https://rod-rod-rod.github.io/Rod-Rod-Rod/circuitos/) · [Código](https://github.com/RodrigoYalibat/PROYECTOFISICAII) |
+
+La lista completa está en [Todos los repos](https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html#repos).
 
 ## Con qué trabajo
 

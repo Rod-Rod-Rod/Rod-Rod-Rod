@@ -245,16 +245,6 @@
         document.getElementById('anuncio-texto').textContent = 'Tarde. Ya va por el espacio, entre planetas con número.';
     });
 
-    // Lo que dice el Crupier al entrar: orienta sin decir a dónde ir.
-    function pista() {
-        const paso = Pasos.leer();
-        if (paso >= 5) return '«Veinte caracteres. Ya te los dieron.»';
-        if (paso >= 3) return Pasos.puerta() ? '«Esa carta no se lee con los ojos.»' : '«Cuatro seguidas y cae en el verde.»';
-        if (paso === 2) return '«De diez brillos, el 3, el 4 y el 10 son la misma estrella.»';
-        if (paso === 1) return '«Tu bola ya va por el espacio. Las demás llevan número.»';
-        return Pasos.puerta() ? '«Falta que pierdas. Todos pierden.»' : 'La mesa está vacía. La bola gira sola.';
-    }
-
     // Antes de una jugada verde, la bola no debe caer pegada a esa casilla: el tiro saldría de lado.
     function lejosDelVerde(angulo, desvio) {
         const opciones = [desvio, -desvio, 0.65, -0.65, 0.9, -0.9];
@@ -296,7 +286,7 @@
     }
 
     const hora = new Date();
-    voz.textContent = pista();
+    voz.textContent = Pasos.pista();
     if (Pasos.puerta()) {
         const enlace = document.createElement('a');
         enlace.href = 'puerta.html';
