@@ -559,6 +559,28 @@ textarea {
     text-wrap: balance;
 }
 
+.trayecto li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--linea);
+}
+
+.trayecto h3 {
+    font: 800 1.3rem/1.25 'Archivo', Arial, sans-serif;
+    text-transform: none;
+}
+
+.trayecto .hecho {
+    margin-top: 0.25rem;
+}
+
+.trayecto p:not(.hecho, .fecha) {
+    max-width: 42rem;
+    margin-top: 0.75rem;
+}
+
 .ficha {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -676,6 +698,7 @@ footer {
     }
 
     .relato,
+    .trayecto li,
     .contacto,
     .ficha,
     .retrato {

@@ -9,6 +9,12 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-3a4a3f?style=for-the-badge)](https://www.linkedin.com/in/raydc2005)
 [![Instagram](https://img.shields.io/badge/Instagram-3a4a3f?style=for-the-badge&logo=instagram&logoColor=f4f1ea)](https://www.instagram.com/ra_ydc/)
 
+## Experiencia
+
+**EKIPMENT**, Santa Cruz Verapaz
+- **Encargado de bodega** (enero 2026 a hoy): inventario, reportes y apoyo administrativo.
+- **Soporte de la página web** (junio 2026 a hoy): mantengo al día [ekipment-gt.com](https://ekipment-gt.com), hecha en Google Sites. Sigo el modelo que ya tiene la empresa, así que la estética no la decido yo.
+
 ## Proyectos
 
 | Proyecto | Qué hace | |
