@@ -2,7 +2,7 @@
 
 Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y Sistemas en la Universidad Mariano Gálvez, Campus Cobán. Vivo en Santa Cruz Verapaz, Guatemala. Mi inglés es Intermedio II, también en la Mariano Gálvez.
 
-Me gustan el desarrollo backend, las estructuras de datos y las soluciones que resuelven problemas reales. Construyo proyectos en Java y desarrollo web, y estoy disponible para trabajo remoto.
+**Trabajo mejor en frontend**, con HTML, CSS y JavaScript. También hago videojuegos en Godot, y estoy aprendiendo backend con Java y SQL. Estoy disponible para trabajo remoto.
 
 [![Portafolio](https://img.shields.io/badge/Portafolio-3a4a3f?style=for-the-badge)](https://rod-rod-rod.github.io/Rod-Rod-Rod/)
 [![Correo](https://img.shields.io/badge/Correo-3a4a3f?style=for-the-badge&logo=gmail&logoColor=f4f1ea)](mailto:personalwork.rod@gmail.com)
@@ -27,7 +27,7 @@ Me gustan el desarrollo backend, las estructuras de datos y las soluciones que r
 
 ## Con qué trabajo
 
-[![Java, JavaScript, HTML, CSS, C++, C# y MySQL](https://skillicons.dev/icons?i=java,js,html,css,cpp,cs,mysql&theme=dark)](https://skillicons.dev)
+[![HTML, CSS, JavaScript, Godot, Java, MySQL, C++ y C#](https://skillicons.dev/icons?i=html,css,js,godot,java,mysql,cpp,cs&theme=dark)](https://skillicons.dev)
 
 [![Git, GitHub, VS Code, IntelliJ IDEA y Linux](https://skillicons.dev/icons?i=git,github,vscode,idea,linux&theme=dark)](https://skillicons.dev)
 
