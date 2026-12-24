@@ -6,7 +6,7 @@
     <title>Rodrigo Yalibat - Desarrollador</title>
     <meta name="description" content="Portafolio de Rodrigo Yalibat, estudiante de Ingeniería en Sistemas y desarrollador en Guatemala.">
     <meta name="theme-color" content="#000000">
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
     <header class="perfil">
@@ -103,12 +103,11 @@
             </div>
         </section>
 
-        <!-- La primera ficha no está en esta página. Está donde guardo el código. -->
         <section class="puerta" id="puerta">
             <div>
                 <h2>Esta puerta no estaba aquí</h2>
                 <p>No tiene manija ni letrero. Se abre con una hora.</p>
-                <p>Alguien dejó tres fichas, cada una con un número. La primera está en <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">mi perfil de GitHub</a>.</p>
+                <p id="pista">En la mesa de arriba saben algo. Juega una ronda.</p>
                 <div class="hora" role="group" aria-label="Hora de la puerta. Toca cada número para cambiarlo.">
                     <button type="button" class="cifra" data-valor="0"><b>0</b></button>
                     <span aria-hidden="true">:</span>
@@ -120,6 +119,15 @@
             <div class="marco" aria-hidden="true"><div id="hoja" class="hoja"></div></div>
         </section>
 
+        <dialog id="anuncio" class="anuncio" aria-labelledby="anuncio-titulo">
+            <button type="button" id="cerrar-anuncio" class="cerrar" aria-label="Cerrar">&times;</button>
+            <p class="premio">Premio</p>
+            <h2 id="anuncio-titulo">¡Eres la visita número 314!</h2>
+            <p>Ganaste una bola sin número. Se fue rodando a otra página: atrapa tres planetas y sale.</p>
+            <a href="../atrapanumero/" class="btn btn-lleno">Ir por mi bola</a>
+            <small>Este anuncio es de mentira. No hay premio ni te pide datos.</small>
+        </dialog>
+
         <footer>
             <p>&copy; 2026 Rodrigo Yalibat</p>
             <p>Hecho con naturalidad y código limpio 🌿</p>
@@ -127,7 +135,8 @@
     </main>
 
     <script src="galeria.js?v=10"></script>
-    <script src="mesa.js?v=1"></script>
-    <script src="puerta.js?v=1"></script>
+    <script src="pasos.js?v=1"></script>
+    <script src="mesa.js?v=2"></script>
+    <script src="puerta.js?v=2"></script>
 </body>
 </html>

@@ -1,6 +1,12 @@
-// La puerta se abre con una hora. Las pistas empiezan en el README de mi GitHub.
+// La puerta se abre con una hora. La pista cambia según lo que ya se hizo en las otras páginas.
 (function () {
     const HORA = '314';
+    const PISTAS = [
+        ['En la mesa de arriba saben algo. Juega una ronda.'],
+        ['Hay una bola sin número rodando en ', '../atrapanumero/', 'Atrapa el número', '. Atrapa tres planetas y sale.'],
+        ['La bola traía una hora. Escríbela como dato en el ', '../contragenerator/', 'generador de contraseñas', '.'],
+        ['Ya le quitaron el seguro. Pon la hora que traía la bola.']
+    ];
     const puerta = document.getElementById('hoja');
     const cifras = [...document.querySelectorAll('.cifra')];
     const aviso = document.getElementById('aviso-puerta');
@@ -26,6 +32,20 @@
         mitad('abajo', viejo, 0, 0, 130, 'linear').then((i) => i.remove());
         mitad('arriba', viejo, 0, -90, 0, 'ease-in').then((i) => i.remove());
         mitad('abajo', nuevo, 90, 0, 130, 'ease-out').then((i) => i.remove());
+    }
+
+    function mostrarPista() {
+        const paso = Math.min(Pasos.leer(), 3);
+        const [antes, enlace, nombre, despues] = PISTAS[paso];
+        const pista = document.getElementById('pista');
+        pista.textContent = antes;
+        if (enlace) {
+            const a = document.createElement('a');
+            a.href = enlace;
+            a.textContent = nombre;
+            pista.append(a, despues);
+        }
+        puerta.classList.toggle('entreabierta', paso === 3);
     }
 
     function abrir() {
@@ -61,5 +81,7 @@
         abierta = false;
         puerta.classList.remove('abierta');
         aviso.textContent = '';
+        mostrarPista();
     });
+    addEventListener('paso', mostrarPista);
 })();

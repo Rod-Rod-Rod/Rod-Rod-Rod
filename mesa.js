@@ -67,8 +67,69 @@
         boton.hidden = false;
         boton.textContent = 'Jugar otra vez';
         voz.textContent = `${puntos} puntos. ${FRASES[Math.min(++rondas, FRASES.length - 1)]}`;
+        if (Pasos.leer() === 0) escapar();
         sacar();
         if (quieto.matches) dibujar();
+    }
+
+    // La primera vez que se pierde, la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
+    async function escapar() {
+        Pasos.guardar(1);
+        dispatchEvent(new Event('paso'));
+        const anuncio = document.getElementById('anuncio');
+        if (quieto.matches) return anuncio.showModal();
+
+        boton.disabled = true;
+        const caja = lienzo.getBoundingClientRect();
+        const x = caja.left + caja.width / 2 * (1 + bola.x);
+        const y = caja.top + caja.height / 2 * (1 + bola.y);
+        const fuera = document.createElement('div');
+        fuera.className = 'bola-fuera';
+        document.body.append(fuera);
+        await fuera.animate([
+            { transform: `translate(${x}px, ${y}px) scale(0.12)` },
+            { transform: `translate(${(x + innerWidth / 2) / 2}px, ${Math.min(y, innerHeight / 2) - 60}px) scale(0.5)`, offset: 0.6 },
+            { transform: `translate(${innerWidth / 2}px, ${innerHeight / 2}px) scale(2.6)` }
+        ], { duration: 850, easing: 'ease-in', fill: 'both' }).finished;
+
+        const grieta = romper();
+        fuera.remove();
+        document.querySelector('main').animate(
+            { transform: ['translate(0)', 'translate(-14px, 9px)', 'translate(12px, -8px)', 'translate(-7px, 4px)', 'translate(0)'] },
+            { duration: 380 });
+        setTimeout(() => {
+            boton.disabled = false;
+            anuncio.showModal();
+        }, 750);
+        anuncio.addEventListener('close', () => grieta.remove(), { once: true });
+    }
+
+    // Vidrio roto: rayos torcidos desde el centro y anillos que los unen.
+    function romper() {
+        const ancho = innerWidth;
+        const alto = innerHeight;
+        const largo = Math.hypot(ancho, alto) / 2;
+        const rayos = Array.from({ length: 13 }, (_, i) => {
+            const base = (i + Math.random() * 0.7) / 13 * VUELTA;
+            return [0.03, 0.12, 0.26, 0.5, 1].map((d) => {
+                const a = base + (Math.random() - 0.5) * 0.22;
+                return [ancho / 2 + Math.cos(a) * d * largo, alto / 2 + Math.sin(a) * d * largo].map(Math.round);
+            });
+        });
+        let trazo = rayos.map((r) => `M${r.join('L')}`).join('');
+        for (const nivel of [0, 1, 2]) {
+            rayos.forEach((r, i) => {
+                if (nivel < 2 || Math.random() < 0.5) trazo += `M${r[nivel]}L${rayos[(i + 1) % rayos.length][nivel]}`;
+            });
+        }
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const linea = document.createElementNS(svg.namespaceURI, 'path');
+        svg.setAttribute('class', 'grieta');
+        svg.setAttribute('aria-hidden', 'true');
+        linea.setAttribute('d', trazo);
+        svg.append(linea);
+        document.body.append(svg);
+        return svg;
     }
 
     function dibujar() {
@@ -171,6 +232,10 @@
         lienzo.width = lienzo.height = Math.round(lienzo.clientWidth * Math.min(2, devicePixelRatio));
         dibujar();
     }).observe(lienzo);
+
+    document.getElementById('cerrar-anuncio').addEventListener('click', () => {
+        document.getElementById('anuncio').close();
+    });
 
     const hora = new Date();
     voz.textContent = hora.getHours() === 3 && hora.getMinutes() === 14
