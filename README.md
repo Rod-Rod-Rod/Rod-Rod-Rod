@@ -1,6 +1,6 @@
 <a href="https://rod-rod-rod.github.io/Rod-Rod-Rod/"><img src="img/banner.png" alt="Rodrigo Yalibat. Código que resuelve problemas reales" width="100%"></a>
 
-Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y Sistemas (5° semestre) en la Universidad Mariano Gálvez, Campus Cobán. Vivo en Santa Cruz Verapaz, Guatemala.
+Soy **Rodrigo Andrés Yalibat Del Cid**, estudiante de Ingeniería en Ciencias y Sistemas en la Universidad Mariano Gálvez, Campus Cobán. Vivo en Santa Cruz Verapaz, Guatemala. Mi inglés es Intermedio II, también en la Mariano Gálvez.
 
 Me gustan el desarrollo backend, las estructuras de datos y las soluciones que resuelven problemas reales. Construyo proyectos en Java y desarrollo web, y estoy disponible para trabajo remoto.
 
