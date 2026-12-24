@@ -19,6 +19,9 @@
     --blanco: #f4f1ea;
     --gris: #b4bbb2;
     --linea: #2c352f;
+    /* Margen lateral: centra el contenido cuando la pantalla es muy ancha. */
+    --margen: clamp(1.25rem, 5vw, 4.5rem);
+    --lado: max(var(--margen), calc((100% - 72rem) / 2 + var(--margen)));
     --titulos: 'Archivo Black', 'Arial Black', sans-serif;
 }
 
@@ -122,13 +125,11 @@ ul {
 
 /* Contenido */
 section {
-    max-width: 72rem;
     scroll-margin-top: 2.5rem;
-    padding: 5rem clamp(1.25rem, 5vw, 4.5rem);
+    padding: 5rem var(--lado);
 }
 
 .portada {
-    max-width: none;
     background: var(--verde);
 }
 
@@ -195,24 +196,8 @@ h2 {
 }
 
 /* Proyectos */
-.destacado {
-    border: 1px solid var(--linea);
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.destacado img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.destacado > div {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-}
-
 .destacado h3 {
-    margin-bottom: 0.75rem;
+    margin: 1.75rem 0 0.75rem;
     font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
@@ -402,21 +387,107 @@ textarea {
 
 .galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1fr) 5.75rem;
     gap: 1rem;
+}
+
+.desarrollo .galeria {
     margin-top: 2rem;
 }
 
-.galeria img {
-    display: block;
-    width: 100%;
-    height: auto;
+.visor {
+    position: relative;
+}
+
+.pista {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
     border: 1px solid var(--linea);
     border-radius: 6px;
 }
 
-.galeria img:first-child {
-    grid-column: 1 / -1;
+.pista::-webkit-scrollbar {
+    display: none;
+}
+
+.pista img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    scroll-snap-align: start;
+}
+
+.flecha {
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--blanco);
+    cursor: pointer;
+}
+
+.flecha:hover {
+    background: var(--verde);
+}
+
+.flecha svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: var(--negro);
+    stroke-width: 3;
+}
+
+.flecha:hover svg {
+    stroke: var(--blanco);
+}
+
+.anterior {
+    left: 0.75rem;
+}
+
+.siguiente {
+    right: 0.75rem;
+}
+
+.cuadritos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cuadritos button {
+    width: 5.75rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid var(--linea);
+    border-radius: 6px;
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.cuadritos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+}
+
+.cuadritos button:hover img,
+.cuadritos [aria-current] img {
+    opacity: 1;
+}
+
+.cuadritos [aria-current] {
+    border-color: var(--blanco);
 }
 
 .estado {
@@ -503,7 +574,7 @@ footer {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    padding: 1.5rem clamp(1.25rem, 5vw, 4.5rem);
+    padding: 1.5rem var(--lado);
     border-top: 1px solid var(--linea);
     color: var(--gris);
 }
@@ -548,8 +619,28 @@ footer {
     }
 }
 
+@media (max-width: 78rem) {
+    .galeria {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cuadritos {
+        flex-direction: row;
+    }
+
+    .cuadritos button {
+        flex: 0 1 4.5rem;
+        min-width: 0;
+    }
+}
+
 @media (max-width: 44rem) {
-    .galeria,
+    .flecha {
+        top: calc(50% - 1.25rem);
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
     .contacto,
     .ficha,
     .retrato {
