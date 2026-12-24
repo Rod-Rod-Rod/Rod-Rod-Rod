@@ -196,7 +196,7 @@ h2 {
 /* Proyectos */
 .destacado {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
     border: 1px solid var(--linea);
     border-radius: 6px;
     overflow: hidden;
@@ -216,8 +216,9 @@ h2 {
 }
 
 .destacado h3 {
+    overflow-wrap: anywhere;
     margin-bottom: 0.75rem;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
 }
 
 .lista {
@@ -318,56 +319,59 @@ textarea {
 }
 
 /* Repositorios */
-.piezas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem 1.5rem;
-    margin-top: 3rem;
+.corta {
+    padding-block: 3.5rem;
 }
 
-.pieza {
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta {
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background: #0c0f0d;
+    overflow: hidden;
 }
 
-.pieza img {
+.tarjeta > :not(img) {
+    margin-inline: 1.5rem;
+}
+
+.tarjeta img {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: 1.25rem;
-    border: 1px solid var(--linea);
-    border-radius: 6px;
+    border-bottom: 1px solid var(--linea);
 }
 
-.pieza h3 {
-    margin-bottom: 0.5rem;
-    font-size: 1.4rem;
+/* Baja un poco las capturas de fondo blanco para que no encandilen. */
+.tarjeta .claro {
+    filter: brightness(0.82);
 }
 
-.pieza .botones {
-    margin-top: auto;
+.tarjeta h2 {
+    margin-block: 1.4rem 0.4rem;
+    font: 800 1.45rem/1.2 'Archivo', Arial, sans-serif;
+    text-transform: none;
+}
+
+.tarjeta .botones {
+    margin-block: auto 1.5rem;
     padding-top: 1.25rem;
+}
+
+.mas {
+    margin-top: 2.5rem;
 }
 
 .hecho {
     margin-top: 0.5rem;
     color: var(--gris);
-}
-
-.placa {
-    margin-bottom: 1.5rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-radius: 6px;
-    background: var(--verde);
-}
-
-.placa h3 {
-    margin-bottom: 1rem;
-    font-size: clamp(1.25rem, 4vw, 3.5rem);
-}
-
-.placa .hecho {
-    color: var(--blanco);
 }
 
 /* En desarrollo */
@@ -526,9 +530,7 @@ footer {
 }
 
 @media (max-width: 44rem) {
-    .destacado,
     .contacto,
-    .piezas,
     .ficha,
     .retrato {
         grid-template-columns: 1fr;
@@ -561,5 +563,9 @@ footer {
 @media (max-width: 24rem) {
     h1 {
         font-size: 1.9rem;
+    }
+
+    .destacado h3 {
+        font-size: 1.1rem;
     }
 }
