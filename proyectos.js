@@ -56,12 +56,12 @@ document.querySelectorAll('[data-prima]').forEach((item) => {
         frente.inert = aPrima;
         reverso.inert = !aPrima;
     }
-    function flecha(texto, etiqueta, cara, aPrima) {
+    function flecha(texto, cara, aPrima) {
         const nueva = document.createElement('button');
         nueva.type = 'button';
         nueva.className = 'voltear';
         nueva.textContent = texto;
-        nueva.setAttribute('aria-label', `${etiqueta} de ${nombre}`);
+        nueva.setAttribute('aria-label', `${texto} de ${nombre}`);
         nueva.addEventListener('click', () => {
             vueltas++; // siempre suma, para que gire hacia el mismo lado
             giro.style.transform = `rotateY(${vueltas * 180}deg)`;
@@ -70,8 +70,8 @@ document.querySelectorAll('[data-prima]').forEach((item) => {
         });
         cara.querySelector('.botones').before(nueva);
     }
-    flecha('Prima', 'Ver versión Prima', frente, true);
-    flecha('Original', 'Volver al original', reverso, false);
+    flecha('Ver versión Prima', frente, true);
+    flecha('Volver al original', reverso, false);
     mostrarCara(false);
 
     giro.append(frente, reverso);

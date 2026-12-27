@@ -898,6 +898,7 @@ textarea {
 }
 
 .tarjeta .btn {
+    flex: 1 0 auto;
     min-height: 2.75rem;
     padding-inline: 0.9rem;
 }
@@ -938,48 +939,53 @@ textarea {
     backface-visibility: hidden;
 }
 
-/* Un cuadro con el lado de afuera curvo, para que apunte sin ocupar mucho. */
+/* Una barra con la punta curva, del mismo tamaño que los botones de abajo. */
 .voltear {
-    position: relative;
-    z-index: 0;
-    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     min-height: 2.75rem;
-    padding: 0 1rem 0 0.65rem;
+    padding: 0 1.15rem 0 0.9rem;
     border: 0;
-    border-radius: 6px;
-    background: none;
+    border-radius: 6px 1.5rem 1.5rem 6px / 6px 50% 50% 6px;
+    background: var(--verde);
     color: var(--blanco);
     font: inherit;
-    font-size: 0.9375rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.voltear::after {
+    width: 0.55rem;
+    height: 0.55rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    content: '';
+    transition: translate 0.15s;
+}
+
+.voltear:hover {
+    background: var(--blanco);
+    color: var(--negro);
+}
+
+.voltear:hover::after {
+    translate: 0.2rem;
+}
+
+.giro .hecho {
+    margin-bottom: 1.15rem;
 }
 
 .giro .voltear {
-    margin: auto 0.6rem 0;
+    margin-top: auto;
 }
 
 .giro .botones {
     margin-top: 0;
-    padding-top: 0.4rem;
-}
-
-.voltear::before {
-    position: absolute;
-    inset: 0.4rem 0;
-    z-index: -1;
-    border-radius: 4px 1rem 1rem 4px / 4px 50% 50% 4px;
-    background: var(--verde);
-    content: '';
-    transition: background-color 0.15s;
-}
-
-.voltear:hover {
-    color: var(--negro);
-}
-
-.voltear:hover::before {
-    background: var(--blanco);
+    padding-top: 0.5rem;
 }
 
 .reverso {
