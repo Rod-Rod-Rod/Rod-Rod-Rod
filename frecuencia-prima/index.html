@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla de frecuencia agrupada</title>
+<meta name="description" content="Genera la tabla de frecuencia agrupada, sus gráficas y las medidas estadísticas de tus datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1><span class="t1">Tabla de</span> <span class="t2">frecuencia</span> <span class="t3">agrupada</span></h1>
+
+  <form id="formulario" novalidate>
+    <label for="datos">Datos, separados por espacios, comas o saltos de línea (mínimo 21)</label>
+    <textarea id="datos" rows="6" spellcheck="false" aria-describedby="estado"></textarea>
+    <p id="estado" role="status"></p>
+    <div class="botones">
+      <button class="principal">Calcular</button>
+      <button type="button" id="ejemplo">Usar 500 datos de ejemplo</button>
+      <label class="boton">Abrir archivo<input type="file" id="archivo" accept=".txt,.csv"></label>
+      <button type="button" id="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <div id="salida" hidden>
+    <section>
+      <h2>Tabla</h2>
+      <div class="desliza">
+        <table>
+          <thead><tr><th>Intervalo</th><th>Marca</th><th>f</th><th>F</th><th>fr</th><th>%</th></tr></thead>
+          <tbody id="filas"></tbody>
+          <tfoot id="pie"></tfoot>
+        </table>
+      </div>
+      <p class="nota">f: frecuencia absoluta. F: acumulada. fr: relativa.</p>
+      <div class="botones"><button type="button" id="csv">Descargar CSV</button><button type="button" id="imprimir">Imprimir</button></div>
+    </section>
+
+    <div class="graficas">
+      <section><h2>Histograma</h2><div id="histograma"></div></section>
+      <section><h2>Ojiva</h2><div id="ojiva"></div></section>
+    </div>
+
+    <section><h2>Medidas</h2><dl id="medidas"></dl></section>
+  </div>
+</main>
+<footer>Estadística I · 2025</footer>
+<script src="calculo.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
