@@ -919,6 +919,30 @@ textarea {
     margin-top: 0.75rem;
 }
 
+/* Proyectos de la U que se voltean para mostrar su versión Prima. */
+.voltea {
+    display: grid;
+    perspective: 75rem;
+}
+
+.giro {
+    display: grid;
+    min-width: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.giro > .tarjeta {
+    grid-area: 1 / 1;
+    min-width: 0;
+    backface-visibility: hidden;
+}
+
+.reverso,
+.volteada {
+    transform: rotateY(180deg);
+}
+
 #desarrollo .tarjeta {
     padding-bottom: 1.5rem;
 }
@@ -1448,6 +1472,10 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .giro {
+        transition: none;
+    }
+
     html {
         scroll-behavior: auto;
     }
