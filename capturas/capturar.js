@@ -84,6 +84,10 @@ const CAPTURAS = {
         url: `${ROD}/Rod-Rod-Rod/frecuencia-prima/`, ...tarjeta(1000),
         antes: (p) => p.evaluate(() => document.querySelector('.graficas').scrollIntoView())
     },
+    'lockbyte-prima': {
+        url: `${ROD}/Rod-Rod-Rod/lockbyte-prima/`, ...tarjeta(1000),
+        distinto: 0.2 // las fechas siempre cambian
+    },
     lockbyte: { url: `${ROD}/PROYSMEESTRE3/`, ...tarjeta(900) },
     conta2: { url: `${ROD}/conta2/`, ...tarjeta(1000) },
     ekipment: { url: 'https://www.ekipment-gt.com/quienes-somos', ...tarjeta(960), espera: 4000 }
