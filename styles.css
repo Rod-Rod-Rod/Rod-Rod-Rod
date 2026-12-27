@@ -949,8 +949,15 @@ textarea {
     grid-column: 1 / -1;
 }
 
-.ancha img {
+.ancha img,
+#desarrollo .tarjeta img {
     aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 60rem) {
+    #desarrollo .tarjetas {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 @media (min-width: 78rem) {
@@ -1109,6 +1116,21 @@ textarea {
     height: 100%;
     object-fit: cover;
     opacity: 0.55;
+}
+
+/* Las seis de Circunferencia se reparten el alto de la captura grande. */
+@media (min-width: 78.01rem) {
+    .desarrollo .cuadritos {
+        height: 0;
+        min-height: 100%;
+        gap: 0.6rem;
+    }
+
+    .desarrollo .cuadritos button {
+        flex: 1 1 0;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
 }
 
 .cuadritos button:hover img,
