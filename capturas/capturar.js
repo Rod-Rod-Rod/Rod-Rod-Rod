@@ -45,7 +45,7 @@ const CAPTURAS = {
         }
     },
     atrapanumero: {
-        url: `${ROD}/atrapanumero/`, ...tarjeta(1200),
+        url: `${ROD}/atrapanumero/`, ancho: 1200, w: 1800, h: 1125,
         distinto: 0.2, // los planetas siempre se mueven
         async antes(p) {
             await p.click('#start-button');
