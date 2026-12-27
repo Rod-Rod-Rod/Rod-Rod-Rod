@@ -282,7 +282,8 @@ h1 {
 
 /* La puerta */
 section.puerta {
-    padding: 0;
+    align-self: start;
+    padding: max(0px, 50vh - 23rem) 0 0;
     border: 0;
 }
 
@@ -301,13 +302,19 @@ section.puerta {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 3rem;
-    align-items: end;
+    /* Todo cuelga de arriba: si el texto crece, la puerta se queda en su sitio. */
+    align-items: start;
     border-top: 1px solid var(--linea);
 }
 
+.puerta > * {
+    margin-bottom: 5rem;
+}
+
+/* El texto va sobre la luz del piso. */
 .puerta > :first-child {
-    align-self: center;
-    padding-bottom: 5rem;
+    position: relative;
+    z-index: 1;
 }
 
 .puerta p {
@@ -438,6 +445,12 @@ section.puerta {
     opacity: calc(0.15 + var(--luz, 0) * 0.85);
 }
 
+@media (min-width: 44rem) and (max-width: 56rem) {
+    .entrada::after {
+        inset-inline: -10%;
+    }
+}
+
 .tragaluz {
     display: block;
     width: 100%;
@@ -511,6 +524,15 @@ section.puerta {
 
 #iris {
     transition: transform 0.12s ease-out;
+}
+
+/* Con una frase equivocada el ojo se entrecierra un momento. */
+.mirilla.duda {
+    animation: dudar 1.1s ease-in-out;
+}
+
+@keyframes dudar {
+    25%, 75% { transform: scaleY(0.3); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -590,11 +612,11 @@ section.puerta {
 }
 
 .hoja.entreabierta {
-    transform: rotateY(-14deg);
+    transform: rotateY(20deg);
 }
 
 .hoja.abierta {
-    transform: rotateY(-100deg);
+    transform: rotateY(90deg);
 }
 
 .adentro {
@@ -610,6 +632,10 @@ section.puerta {
     min-height: 100dvh;
     margin: 0 auto;
     padding: 3rem 1.25rem;
+}
+
+.adentro main:has(> #puerta:not([hidden])) {
+    align-content: start;
 }
 
 .adentro h1 {
@@ -1425,8 +1451,12 @@ footer {
         gap: 0;
     }
 
+    section.puerta {
+        padding-top: 0;
+    }
+
     .puerta > :first-child {
-        padding-bottom: 2.5rem;
+        margin-bottom: 2.5rem;
     }
 
     .entrada {
