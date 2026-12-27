@@ -72,6 +72,7 @@ if (JUEGO) {
         }
         if (await huella(texto) === FRASE) return abrir();
         aviso.textContent = 'Esa no es.';
+        mirilla.classList.add('duda');
         if (!quieto.matches) {
             campo.parentElement.animate({ transform: ['none', 'translateX(-8px)', 'translateX(8px)', 'translateX(-4px)', 'none'] }, 300);
         }
@@ -106,16 +107,19 @@ if (JUEGO) {
         seccion.style.setProperty('--luz', total / 5);
     }
 
-    // El ojo de la mirilla sigue el puntero.
+    // El ojo de la mirilla sigue el puntero y, al escribir, la casilla que toca.
     const iris = document.getElementById('iris');
-    addEventListener('pointermove', (e) => {
+    const mirilla = iris.ownerSVGElement;
+    mirilla.addEventListener('animationend', () => mirilla.classList.remove('duda'));
+    function mirar(x, y) {
         if (seccion.hidden || quieto.matches) return;
-        const caja = iris.ownerSVGElement.getBoundingClientRect();
-        const dx = e.clientX - caja.left - caja.width / 2;
-        const dy = e.clientY - caja.top - caja.height / 2;
+        const caja = mirilla.getBoundingClientRect();
+        const dx = x - caja.left - caja.width / 2;
+        const dy = y - caja.top - caja.height / 2;
         const lejos = Math.max(120, Math.hypot(dx, dy));
         iris.style.transform = `translate(${dx / lejos * 24}px, ${dy / lejos * 8}px)`;
-    });
+    }
+    addEventListener('pointermove', (e) => mirar(e.clientX, e.clientY));
 
     // El reloj de la cámara nunca llega a las 3:15.
     const reloj = document.getElementById('reloj');
@@ -143,6 +147,8 @@ if (JUEGO) {
 
     campo.addEventListener('input', () => {
         pintar();
+        const casilla = celdas[Math.min(campo.value.length, LARGO - 1)].getBoundingClientRect();
+        mirar(casilla.left + casilla.width / 2, casilla.top + casilla.height / 2);
         revisar();
     });
     document.getElementById('cerradura').addEventListener('submit', (e) => {
