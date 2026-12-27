@@ -89,6 +89,7 @@ const CAPTURAS = {
         distinto: 0.2 // las fechas siempre cambian
     },
     'flujo-prima': { url: `${ROD}/flujo-prima/`, ...tarjeta(1000) },
+    'futbol-prima': { url: `${ROD}/futbol-prima/`, ...tarjeta(1000) },
     lockbyte: { url: `${ROD}/PROYSMEESTRE3/`, ...tarjeta(900) },
     conta2: { url: `${ROD}/conta2/`, ...tarjeta(1000) },
     ekipment: { url: 'https://www.ekipment-gt.com/quienes-somos', ...tarjeta(960), espera: 4000 }
