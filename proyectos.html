@@ -5,20 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyectos - Rodrigo Yalibat</title>
     <meta name="description" content="Proyectos personales, de trabajo y de la universidad de Rodrigo Yalibat.">
-    <meta name="theme-color" content="#000000">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_GT">
+    <meta property="og:title" content="Proyectos - Rodrigo Yalibat">
+    <meta property="og:description" content="Proyectos personales, de trabajo y de la universidad de Rodrigo Yalibat.">
     <meta property="og:url" content="https://rod-rod-rod.github.io/Rod-Rod-Rod/proyectos.html">
-    <meta property="og:title" content="Proyectos de Rodrigo Yalibat">
-    <meta property="og:description" content="Proyectos personales, de trabajo y de la universidad.">
-    <meta property="og:image" content="https://rod-rod-rod.github.io/Rod-Rod-Rod/vista.jpg">
+    <meta property="og:image" content="https://rod-rod-rod.github.io/Rod-Rod-Rod/img/compartir.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Portafolio de Rodrigo Yalibat">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" href="icono.png?v=1">
     <link rel="apple-touch-icon" href="icono.png?v=1">
-    <link rel="stylesheet" href="styles.css?v=20">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
     <header class="perfil">
@@ -41,8 +39,8 @@
     <main>
         <section class="portada corta">
             <h1>Proyectos</h1>
-            <p>Personales, de trabajo y de la universidad. Los que dicen «Abrir» se pueden usar ahora mismo.</p>
             <nav class="botones filtros" aria-label="Tipo de proyecto">
+                <a href="#todos" class="btn">Todos</a>
                 <a href="#personal" class="btn">Personal</a>
                 <a href="#trabajo" class="btn">Trabajo</a>
                 <a href="#universidad" class="btn">Universidad</a>
@@ -51,166 +49,220 @@
         </section>
         <div class="franja" aria-hidden="true"></div>
 
-        <section id="personal">
-            <h2>Personal</h2>
-            <p class="cuenta">Lo que hago por mi cuenta. Está en <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a>.</p>
+        <section id="cuadricula" aria-label="Proyectos">
             <ul class="tarjetas">
-                <li class="tarjeta">
-                    <img src="img/circunferencia-arena.webp" alt="Vista previa de Circunferencia" width="1280" height="720" loading="lazy">
-                    <h3>Circunferencia</h3>
-                    <p>Un pong circular dentro de una ruleta: coleccionas bolas, mejoras tu mesa y apuestas tus fichas.</p>
-                    <p class="hecho">Videojuego hecho en Godot</p>
-                    <div class="botones"><p class="estado">En desarrollo</p></div>
+                <li class="tarjeta" data-tipo="personal desarrollo">
+                    <img src="img/circunferencia-arena.webp" alt="Vista previa de Circunferencia" width="1280" height="720">
+                    <p class="tipo">En desarrollo</p>
+                    <h2>Circunferencia</h2>
+                    <p>Un pong circular dentro de una ruleta. Lo difícil es irse.</p>
+                    <p class="hecho">Videojuego en Godot</p>
+                    <div class="botones">
+                        <a href="#desarrollo" class="btn btn-lleno">Ver historia</a>
+                    </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/contragenerator.webp?v=8" alt="Vista previa de Generador de contraseñas" width="1200" height="750">
-                    <h3>Generador de contraseñas</h3>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/contragenerator.webp" alt="Vista previa de Generador de contraseñas" width="1200" height="750">
+                    <p class="tipo">Personal</p>
+                    <h2>Generador de contraseñas</h2>
                     <p>Crea contraseñas seguras y te dice qué tan difíciles son de adivinar.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/contragenerator/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/Rod-Rod-Rod/contragenerator" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/ocr.webp?v=7" alt="Vista previa de Imagen a texto" width="1200" height="750" class="claro">
-                    <h3>Imagen a texto</h3>
-                    <p>Subes, pegas o arrastras una imagen y te devuelve el texto que tiene.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
-                    <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
-                    <img src="img/atrapanumero.webp?v=10" alt="Vista previa de Atrapa el número" width="1200" height="750">
-                    <h3>Atrapa el número</h3>
-                    <p>Juego: toca el número que te piden antes de que se acabe el tiempo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/atrapanumero.webp" alt="Vista previa de Atrapa el número" width="1200" height="750">
+                    <p class="tipo">Personal</p>
+                    <h2>Atrapa el número</h2>
+                    <p>Toca el número que te piden antes de que se acabe el tiempo.</p>
+                    <p class="hecho">Juego en JavaScript</p>
                     <div class="botones">
                         <a href="https://rod-rod-rod.github.io/atrapanumero/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/Rod-Rod-Rod/atrapanumero" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
-                <li class="tarjeta">
-                    <img src="img/portafolio.webp?v=10" alt="Vista previa de Este portafolio" width="1200" height="750">
-                    <h3>Este portafolio</h3>
-                    <p>La página que estás viendo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/ocr.webp" alt="Vista previa de Imagen a texto" width="1200" height="750" class="claro">
+                    <p class="tipo">Personal</p>
+                    <h2>Imagen a texto</h2>
+                    <p>Subes una imagen y te devuelve el texto que tiene.</p>
+                    <p class="hecho">JavaScript</p>
+                    <div class="botones">
+                        <a href="https://rod-rod-rod.github.io/ocrgratuito/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                        <a href="https://github.com/Rod-Rod-Rod/ocrgratuito" target="_blank" rel="noopener" class="btn">Ver código</a>
+                    </div>
+                </li>
+                <li class="tarjeta" data-tipo="trabajo">
+                    <img src="img/ekipment.webp" alt="Vista previa de Página de EKIPMENT" width="1200" height="750">
+                    <p class="tipo">Trabajo</p>
+                    <h2>Página de EKIPMENT</h2>
+                    <p>No la creé yo: la mantengo al día desde marzo de 2026.</p>
+                    <p class="hecho">Google Sites</p>
+                    <div class="botones">
+                        <a href="https://www.ekipment-gt.com" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                    </div>
+                </li>
+                <li class="tarjeta" data-tipo="universidad">
+                    <img src="img/interdepartament.webp" alt="Página de inicio del sistema de estadísticas de fútbol" width="1200" height="750">
+                    <p class="tipo">Universidad</p>
+                    <h2>Estadísticas de fútbol</h2>
+                    <p>Proyecto de 4 personas. Yo hice el backend para guardar y buscar jugadores, y sus páginas.</p>
+                    <p class="hecho">Java y Spring Boot</p>
+                    <p class="original">Repo del grupo: <a href="https://github.com/Donalson-Ical/INTERDEPARTAMENT" target="_blank" rel="noopener">Donalson-Ical/INTERDEPARTAMENT</a></p>
+                    <div class="botones">
+                        <a href="https://github.com/Donalson-Ical/INTERDEPARTAMENT/tree/main/src/main/java/org/rodrodrod" target="_blank" rel="noopener" class="btn">Ver código</a>
+                    </div>
+                </li>
+                <li class="tarjeta" data-tipo="universidad">
+                    <img src="img/circuitos.webp" alt="Vista previa de Simulador de circuitos" width="1200" height="750" class="claro" loading="lazy">
+                    <p class="tipo">Universidad</p>
+                    <h2>Simulador de circuitos</h2>
+                    <p>Calcula resistencia, corriente y voltaje, en serie o en paralelo.</p>
+                    <p class="hecho">JavaScript</p>
+                    <div class="botones">
+                        <a href="circuitos/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                        <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Ver código</a>
+                    </div>
+                </li>
+                <li class="tarjeta" data-tipo="universidad">
+                    <img src="img/estadistica.webp" alt="Vista previa de Tabla de frecuencia" width="1200" height="750" loading="lazy">
+                    <p class="tipo">Universidad</p>
+                    <h2>Tabla de frecuencia</h2>
+                    <p>Pegas tus datos y arma la tabla con media, mediana y moda.</p>
+                    <p class="hecho">JavaScript</p>
+                    <div class="botones">
+                        <a href="https://rodrigoyalibat.github.io/PROYECTOESTADISTICAI/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
+                        <a href="https://github.com/RodrigoYalibat/PROYECTOESTADISTICAI" target="_blank" rel="noopener" class="btn">Ver código</a>
+                    </div>
+                </li>
+                <li class="tarjeta" data-tipo="personal">
+                    <img src="img/portafolio.webp" alt="Vista previa de Este portafolio" width="1200" height="750" loading="lazy">
+                    <p class="tipo">Personal</p>
+                    <h2>Este portafolio</h2>
+                    <p>La página que estás viendo. Tiene una mesa para jugar.</p>
+                    <p class="hecho">JavaScript</p>
                     <div class="botones">
                         <a href="index.html" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
                         <a href="https://github.com/Rod-Rod-Rod/Rod-Rod-Rod" target="_blank" rel="noopener" class="btn">Ver código</a>
                     </div>
                 </li>
             </ul>
-        </section>
-
-        <section id="trabajo">
-            <h2>Trabajo</h2>
-            <p class="cuenta">Páginas a las que les doy mantenimiento.</p>
-            <ul class="tarjetas">
-                <li class="tarjeta">
-                    <img src="img/ekipment.webp" alt="Vista previa de la página de EKIPMENT" width="1200" height="750">
-                    <h3>Página de EKIPMENT</h3>
-                    <p>La mantengo al día desde marzo de 2026: agrego apartados y actualizo textos, fotos y videos.</p>
-                    <p>No la creé yo. Ya existía y sigue el modelo de diseño de la empresa; mi parte es actualizarla.</p>
-                    <p class="hecho">Google Sites</p>
-                    <div class="botones">
-                        <a href="https://www.ekipment-gt.com" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section id="universidad">
-            <h2>Universidad</h2>
-            <p class="cuenta">Proyectos de la carrera. Mi cuenta de la U es <a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a>.</p>
-            <ul class="tarjetas">
-                <li class="tarjeta">
-                    <img src="img/interdepartament.webp?v=6" alt="Vista previa de Estadísticas de fútbol" width="1200" height="750">
-                    <h3>Estadísticas de fútbol</h3>
-                    <p>Posiciones, partidos, goleadores y equipos en un solo lugar.</p>
-                    <p class="hecho">Java, MySQL y Next.js</p>
-                    <div class="botones">
-                        <a href="https://github.com/RodrigoYalibat/INTERDEPARTAMENT" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
-                    <img src="img/circuitos.webp?v=7" alt="Vista previa de Simulador de circuitos" width="1200" height="750" class="claro">
-                    <h3>Simulador de circuitos</h3>
-                    <p>Calcula resistencia, corriente y voltaje, en serie o en paralelo.</p>
-                    <p class="hecho">HTML, CSS y JavaScript</p>
-                    <div class="botones">
-                        <a href="circuitos/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/RodrigoYalibat/PROYECTOFISICAII" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
-                    <img src="img/lockbyte.webp?v=6" alt="Vista previa de Cámaras de seguridad" width="1200" height="750">
-                    <h3>Cámaras de seguridad</h3>
-                    <p>Página de LOCKBYTE para ver cámaras a distancia.</p>
-                    <p class="hecho">HTML</p>
-                    <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-                <li class="tarjeta">
-                    <img src="img/conta2.webp?v=6" alt="Vista previa de Flujo de efectivo" width="1200" height="750" class="claro">
-                    <h3>Flujo de efectivo</h3>
-                    <p>Hoja contable por trimestre, cuatrimestre, semestre o año. Hecha en grupo.</p>
-                    <p class="hecho">HTML y CSS</p>
-                    <div class="botones">
-                        <a href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" class="btn btn-lleno">Abrir</a>
-                        <a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" class="btn">Ver código</a>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="desarrollo" id="desarrollo">
-            <p class="estado">En desarrollo</p>
-            <h2>Circunferencia</h2>
-            <p>Un pong circular dentro de una ruleta. Lo pierdes todo en un casino, cruzas una puerta que no debería estar ahí y encuentras otro donde por fin ganas. Lo difícil es irse.</p>
-            <p class="hecho">Videojuego hecho en Godot. El código es privado por el momento.</p>
-            <div class="galeria" role="group" aria-label="Capturas de Circunferencia">
-                <div class="visor">
-                    <div class="pista" tabindex="0">
-                        <img src="img/circunferencia-arena.webp" alt="Partida: la bola dentro de la ruleta, con un combo de 24 y 3150 puntos" width="1280" height="720">
-                        <img src="img/circunferencia-menu.webp" alt="Menú principal" width="1280" height="720" loading="lazy">
-                        <img src="img/circunferencia-pausa.webp" alt="Menú de pausa" width="1280" height="720" loading="lazy">
-                        <img src="img/circunferencia-opciones.webp" alt="Pantalla de opciones" width="1280" height="720" loading="lazy">
-                    </div>
-                    <button type="button" class="flecha anterior" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-                    <button type="button" class="flecha siguiente" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-                </div>
-                <div class="cuadritos">
-                    <button type="button" aria-label="Ver la arena"><img src="img/circunferencia-arena.webp" alt="" width="1280" height="720" loading="lazy"></button>
-                    <button type="button" aria-label="Ver el menú"><img src="img/circunferencia-menu.webp" alt="" width="1280" height="720" loading="lazy"></button>
-                    <button type="button" aria-label="Ver la pausa"><img src="img/circunferencia-pausa.webp" alt="" width="1280" height="720" loading="lazy"></button>
-                    <button type="button" aria-label="Ver las opciones"><img src="img/circunferencia-opciones.webp" alt="" width="1280" height="720" loading="lazy"></button>
-                </div>
+            <div class="mas" id="mas">
+                <h2>Prácticas y tareas</h2>
+                <ul class="minis">
+                    <li data-tipo="universidad">
+                        <img src="img/lockbyte.webp" alt="Menú de la página de LOCKBYTE" width="1200" height="750" loading="lazy">
+                        <h3>Cámaras de seguridad</h3>
+                        <p>Página de LOCKBYTE para ver cámaras a distancia.</p>
+                        <p class="hecho">HTML</p>
+                        <p class="enlaces-mini"><a href="https://rod-rod-rod.github.io/PROYSMEESTRE3/" target="_blank" rel="noopener" aria-label="Abrir Cámaras de seguridad">Abrir</a><a href="https://github.com/Rod-Rod-Rod/PROYSMEESTRE3" target="_blank" rel="noopener" aria-label="Ver código de Cámaras de seguridad">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/conta2.webp" alt="Menú para elegir el periodo del flujo de efectivo" width="1200" height="750" loading="lazy">
+                        <h3>Flujo de efectivo</h3>
+                        <p>Hoja contable por trimestre, cuatrimestre, semestre o año. Hecha en grupo.</p>
+                        <p class="hecho">HTML y CSS</p>
+                        <p class="enlaces-mini"><a href="https://rod-rod-rod.github.io/conta2/" target="_blank" rel="noopener" aria-label="Abrir Flujo de efectivo">Abrir</a><a href="https://github.com/Rod-Rod-Rod/conta2" target="_blank" rel="noopener" aria-label="Ver código de Flujo de efectivo">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/petcare.webp" alt="Ícono de PetCare: un corazón sobre pelaje de animales" width="1200" height="750" loading="lazy">
+                        <h3>PetCare</h3>
+                        <p>App de Android para mascotas. Por ahora tiene la entrada y el menú.</p>
+                        <p class="hecho">Kotlin</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/PetCare" target="_blank" rel="noopener" aria-label="Ver código de PetCare">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/parcial2.webp" alt="Ventana del registro con los datos de un paciente" width="1200" height="750" loading="lazy">
+                        <h3>Registro médico</h3>
+                        <p>Ventana que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</p>
+                        <p class="hecho">Java y SQL Server</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener" aria-label="Ver código de Registro médico">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/salario.webp" alt="Consola con los descuentos de un salario de 5000 quetzales" width="1200" height="750" loading="lazy">
+                        <h3>Cálculo de salario</h3>
+                        <p>Le resta IGSS e IRTRA al salario y te da el líquido.</p>
+                        <p class="hecho">Java</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener" aria-label="Ver código de Cálculo de salario">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/biblioteca.webp" alt="Consola con los datos de un libro" width="1200" height="750" loading="lazy">
+                        <h3>Biblioteca</h3>
+                        <p>Ejemplo de clase para aprender objetos: guarda un libro y muestra sus datos.</p>
+                        <p class="hecho">C#</p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener" aria-label="Ver código de Biblioteca">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/promedio.webp" alt="Consola con el promedio de cinco notas" width="1200" height="750" loading="lazy">
+                        <h3>Promedio de notas</h3>
+                        <p>Mi solución del primer parcial de Programación II. Revisa que cada dato sea un número.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Examen original: <a href="https://github.com/bcaal87/seccionATest" target="_blank" rel="noopener">bcaal87/seccionATest</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/seccionATest/tree/feature/promedio-0902248046/seccionATest/alumnos/0902248046/Promedio" target="_blank" rel="noopener" aria-label="Ver código de Promedio de notas">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/operaciones.webp" alt="Consola que multiplica 8 por 5" width="1200" height="750" loading="lazy">
+                        <h3>Operaciones básicas</h3>
+                        <p>Suma, resta, multiplica y divide. Ejercicio del equipo Error404.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Grupo-2" target="_blank" rel="noopener">jimmyc29/Grupo-2</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener" aria-label="Ver código de Operaciones básicas">Ver código</a></p>
+                    </li>
+                    <li data-tipo="universidad">
+                        <img src="img/calculadora.webp" alt="Consola con el menú de la calculadora" width="1200" height="750" loading="lazy">
+                        <h3>Calculadora</h3>
+                        <p>Base para un ejercicio del equipo Error404. Solo tiene el menú.</p>
+                        <p class="hecho">C#</p>
+                        <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Calculadora-Grupo2" target="_blank" rel="noopener">jimmyc29/Calculadora-Grupo2</a></p>
+                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener" aria-label="Ver código de Calculadora">Ver código</a></p>
+                    </li>
+                </ul>
             </div>
-            <div class="relato">
-                <div>
+            <p class="cuentas">El resto está en mis cuentas de GitHub: <a href="https://github.com/Rod-Rod-Rod" target="_blank" rel="noopener">Rod-Rod-Rod</a> y <a href="https://github.com/RodrigoYalibat" target="_blank" rel="noopener">RodrigoYalibat</a>.</p>
+        </section>
+
+        <section id="desarrollo">
+            <ul class="tarjetas">
+                <li class="tarjeta ancha">
+                    <img src="img/circunferencia-arena.webp" alt="Partida: la bola dentro de la ruleta, con un combo de 24 y 3150 puntos" width="1280" height="720">
+                    <p class="tipo">En desarrollo</p>
+                    <h2>Circunferencia</h2>
+                    <p>Un pong circular dentro de una ruleta. Lo pierdes todo en un casino, cruzas una puerta que no debería estar ahí y encuentras otro donde por fin ganas. Lo difícil es irse.</p>
+                    <p class="hecho">Videojuego en Godot. El código es privado por el momento.</p>
+                    <div class="botones"><a href="img/circunferencia-arena.webp" target="_blank" rel="noopener" class="btn" aria-label="Ver captura de la partida">Ver captura</a></div>
+                </li>
+                <li class="tarjeta">
+                    <img src="img/circunferencia-menu.webp" alt="Menú principal" width="1280" height="720" loading="lazy">
+                    <p class="tipo">El juego</p>
                     <h3>Cómo se juega</h3>
                     <p>Mueves una paleta por el borde de la mesa para que la bola no se escape. Cada golpe seguido vale más que el anterior, y cuando se te acaban las vidas cobras tus fichas.</p>
                     <p>Con ellas compras mejoras o las apuestas en la ruleta. También puedes renacer: pierdes lo que llevabas, pero vuelves ganando más. Hay 30 bolas para coleccionar y 50 logros.</p>
-                </div>
-                <div>
+                    <div class="botones"><a href="img/circunferencia-menu.webp" target="_blank" rel="noopener" class="btn" aria-label="Ver captura del menú">Ver captura</a></div>
+                </li>
+                <li class="tarjeta">
+                    <img src="img/circunferencia-pausa.webp" alt="Menú de pausa" width="1280" height="720" loading="lazy">
+                    <p class="tipo">3:14</p>
                     <h3>La historia</h3>
                     <p>Son las 3:14 de la madrugada y acabas de perder lo último que te quedaba. Vas al baño a lavarte la cara y en el espejo aparece una puerta sin manija.</p>
                     <p>Del otro lado hay una mesa redonda y un Crupier de porcelana al que le dicen Cero. Te da una bola blanca y te saluda: «Bienvenido. Primera vez, ¿verdad?»</p>
                     <p>Aquí la Casa premia a quien vuelve a empezar. Pero cada bola tiene una placa con una frase, y si las lees todas juntas, no parecen hablar de bolas.</p>
-                </div>
-            </div>
-            <h3 class="idiomas-titulo">Está en 5 idiomas</h3>
-            <ul class="idiomas">
-                <li>Español (Latinoamérica)</li>
-                <li>Español (España)</li>
-                <li>Inglés</li>
-                <li>Portugués</li>
-                <li>Francés</li>
+                    <div class="botones"><a href="img/circunferencia-pausa.webp" target="_blank" rel="noopener" class="btn" aria-label="Ver captura de la pausa">Ver captura</a></div>
+                </li>
+                <li class="tarjeta">
+                    <img src="img/circunferencia-opciones.webp" alt="Pantalla de opciones" width="1280" height="720" loading="lazy">
+                    <p class="tipo">Idiomas</p>
+                    <h3>Está en 5 idiomas</h3>
+                    <ul>
+                        <li>Español (Latinoamérica)</li>
+                        <li>Español (España)</li>
+                        <li>Inglés</li>
+                        <li>Portugués</li>
+                        <li>Francés</li>
+                    </ul>
+                    <div class="botones"><a href="img/circunferencia-opciones.webp" target="_blank" rel="noopener" class="btn" aria-label="Ver captura de las opciones">Ver captura</a></div>
+                </li>
             </ul>
         </section>
 
@@ -219,7 +271,6 @@
         </footer>
     </main>
 
-    <script src="galeria.js?v=10"></script>
-    <script src="proyectos.js?v=1"></script>
+    <script src="proyectos.js?v=3"></script>
 </body>
 </html>
