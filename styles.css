@@ -1306,7 +1306,6 @@ textarea {
     font-size: 1.15rem;
 }
 
-/* Prácticas: más sencillas que las tarjetas, para que no compitan con ellas. */
 .mas {
     margin-top: 4.5rem;
 }
@@ -1320,29 +1319,69 @@ textarea {
     margin-bottom: 2rem;
 }
 
+/* Prácticas: adelante el resultado y atrás el código. */
 .minis {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: 2.5rem 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
 }
 
-.minis li {
+.ventana {
     display: flex;
     flex-direction: column;
+    aspect-ratio: 1200 / 750;
+    border-bottom: 1px solid var(--linea);
 }
 
-.minis img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--linea);
-    border-radius: 6px;
+.tarjeta > .ventana {
+    margin-inline: 0;
 }
 
-.minis h3 {
-    margin-block: 0.9rem 0.3rem;
-    font: 800 1.2rem/1.2 'Archivo', Arial, sans-serif;
-    text-transform: none;
+.ventana p {
+    padding: 0.35rem 1.15rem;
+    background: var(--verde);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.ventana pre {
+    flex: 1;
+    margin: 0;
+    padding: 0.9rem 1.15rem;
+    font: 0.875rem/1.55 ui-monospace, Consolas, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ventana code {
+    font: inherit;
+}
+
+.ventana i {
+    color: var(--gris);
+    font-style: normal;
+}
+
+.ventana mark {
+    padding: 0.1rem 0.35rem;
+    margin-left: -0.35rem;
+    border-radius: 4px;
+    background: var(--verde);
+    color: var(--blanco);
+    font-weight: 700;
+}
+
+.codigo {
+    flex: 1;
+    aspect-ratio: auto;
+}
+
+.codigo pre {
+    font-size: 0.8125rem;
+}
+
+.reverso .codigo {
+    margin-bottom: 1.15rem;
 }
 
 .original {
@@ -1351,16 +1390,8 @@ textarea {
     overflow-wrap: anywhere;
 }
 
-.enlaces-mini {
-    display: flex;
-    gap: 1.25rem;
-    margin-top: auto;
-    padding-top: 0.5rem;
-    font-weight: 700;
-}
-
-.enlaces-mini a {
-    padding-block: 0.4rem;
+.giro .original {
+    margin-bottom: 1.15rem;
 }
 
 .cuentas {

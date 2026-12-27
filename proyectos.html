@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" href="icono.png?v=1">
     <link rel="apple-touch-icon" href="icono.png?v=1">
-    <link rel="stylesheet" href="styles.css?v=38">
+    <link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
     <header class="perfil">
@@ -182,51 +182,148 @@
             </ul>
             <div class="mas" id="mas">
                 <h2>Prácticas y tareas</h2>
+                <p>Lo que hace cada programa y, atrás, un fragmento de su código.</p>
                 <ul class="minis">
-                    <li data-tipo="universidad">
-                        <img src="img/parcial2.webp" alt="Ventana del registro con los datos de un paciente" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <img src="img/parcial2.webp?v=2" alt="Ventana del registro con los datos de un paciente" width="1200" height="750" loading="lazy">
                         <h3>Registro médico</h3>
                         <p>Ventana que guarda pacientes, con tipo de sangre y alergias, en una base de datos.</p>
                         <p class="hecho">Java y SQL Server</p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener" aria-label="Ver código de Registro médico">Ver código</a></p>
+                        <div class="ventana codigo"><p>RM.java</p><pre><code><b>try</b>(    Connection con = DataBase.getConexion();
+        PreparedStatement ps = con.prepareStatement(sql)) {
+    ps.setString(1, txtNombre.getText());
+    ps.setInt(2, Integer.parseInt(txtTel.getText()));
+    ps.setString(3, txtDir.getText());
+    ps.setString(4, cbSangre.getSelectedItem().toString());
+    ps.setString(5, txtAler.getText());
+    ps.executeUpdate();
+    lblInfo.setText(<i>"Registro insertado correctamente"</i>);
+} <b>catch</b> (Exception e) {
+    lblInfo.setText(<i>"Error:"</i>+ e.getMessage());
+}</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/parcial2" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Registro médico">Abrir en GitHub</a></div>
                     </li>
-                    <li data-tipo="universidad">
-                        <img src="img/salario.webp" alt="Consola con los descuentos de un salario de 5000 quetzales" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <div class="ventana"><p>CalculoSalarioJava</p><pre>Ingrese el salario bruto del empleado (Q): <b>5000</b>
+
+--- Detalle de Descuentos ---
+IGSS (4.83%): Q. 241.50
+IRTRA (1%):   Q. 50.00
+Total Descuentos: Q. 291.50
+<mark>Salario Líquido:  Q. 4708.50</mark></pre></div>
                         <h3>Cálculo de salario</h3>
                         <p>Le resta IGSS e IRTRA al salario y te da el líquido.</p>
                         <p class="hecho">Java</p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener" aria-label="Ver código de Cálculo de salario">Ver código</a></p>
+                        <div class="ventana codigo"><p>Main.java</p><pre><code><i>// Calcular descuentos</i>
+<b>double</b> descuentoIGSS = salarioBruto * 0.0483;
+<b>double</b> descuentoIRTRA = salarioBruto * 0.01;
+<b>double</b> totalDescuentos = descuentoIGSS + descuentoIRTRA;
+<b>double</b> salarioLiquido = salarioBruto - totalDescuentos;</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/CalculoSalarioJava" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Cálculo de salario">Abrir en GitHub</a></div>
                     </li>
-                    <li data-tipo="universidad">
-                        <img src="img/biblioteca.webp" alt="Consola con los datos de un libro" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <div class="ventana"><p>EJEMPLOPOO</p><pre>Nombre: La hija del espantapajaros, Autor: Maria Gripe, Editorial: Barco de Papel, Año: 1999
+<mark>El libro es de antes del anio 2000.</mark></pre></div>
                         <h3>Biblioteca</h3>
                         <p>Ejemplo de clase para aprender objetos: guarda un libro y muestra sus datos.</p>
                         <p class="hecho">C#</p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener" aria-label="Ver código de Biblioteca">Ver código</a></p>
+                        <div class="ventana codigo"><p>Program.cs</p><pre><code><i>//Atributos de la clase Bliblioteca</i>
+<b>public</b> <b>string</b> Nombre { <b>get</b>; <b>set</b>; }
+<b>public</b> <b>string</b> Autor { <b>get</b>; <b>set</b>; }
+<b>public</b> <b>string</b> Editorial { <b>get</b>; <b>set</b>; }
+<b>public</b> <b>int</b> Anio { <b>get</b>; <b>set</b>; }
+
+<i>// Constructor de la clase Bliblioteca</i>
+<b>public</b> Bliblioteca(<b>string</b> nombre, <b>string</b> autor, <b>string</b> editorial, <b>int</b> anio)
+{
+    <b>this</b>.Nombre = nombre;
+    <b>this</b>.Autor = autor;
+    <b>this</b>.Editorial = editorial;
+    <b>this</b>.Anio = anio;
+}</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/EJEMPLOPOO.9.8.25" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Biblioteca">Abrir en GitHub</a></div>
                     </li>
-                    <li data-tipo="universidad">
-                        <img src="img/promedio.webp" alt="Consola con el promedio de cinco notas" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <div class="ventana"><p>Promedio</p><pre>Ingresa 5 numeros:
+Número 1: <b>8</b>
+Número 2: <b>6</b>
+Número 3: <b>9</b>
+Número 4: <b>7</b>
+Número 5: <b>10</b>
+
+<mark>El primedio de tus notas es: 8.00</mark></pre></div>
                         <h3>Promedio de notas</h3>
                         <p>Mi solución del primer parcial de Programación II. Revisa que cada dato sea un número.</p>
                         <p class="hecho">C#</p>
                         <p class="original">Examen original: <a href="https://github.com/bcaal87/seccionATest" target="_blank" rel="noopener">bcaal87/seccionATest</a></p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/seccionATest/tree/feature/promedio-0902248046/seccionATest/alumnos/0902248046/Promedio" target="_blank" rel="noopener" aria-label="Ver código de Promedio de notas">Ver código</a></p>
+                        <div class="ventana codigo"><p>Program.cs</p><pre><code><b>if</b> (<b>int</b>.TryParse(input, <b>out</b> <b>int</b> num))
+{
+    numeros[i] = num;
+    valido = <b>true</b>;
+}
+
+<b>static</b> <b>double</b> Promedio(<b>int</b>[] numeros)
+{
+    <b>int</b> suma = 0;
+    <b>foreach</b> (<b>int</b> n <b>in</b> numeros)
+    {
+        suma += n;
+    }
+    <b>return</b> (<b>double</b>)suma / numeros.Length;
+}</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/seccionATest/tree/feature/promedio-0902248046/seccionATest/alumnos/0902248046/Promedio" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Promedio de notas">Abrir en GitHub</a></div>
                     </li>
-                    <li data-tipo="universidad">
-                        <img src="img/operaciones.webp" alt="Consola que multiplica 8 por 5" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <div class="ventana"><p>Grupo-2</p><pre>Ingrese el primer numero:
+<b>8</b>
+Ingrese el segundo numero:
+<b>5</b>
+Ingrese la operacion (suma, resta, multiplicacion, division):
+<b>multiplicacion</b>
+<mark>La multiplicacion es: 40</mark></pre></div>
                         <h3>Operaciones básicas</h3>
                         <p>Suma, resta, multiplica y divide. Ejercicio del equipo Error404.</p>
                         <p class="hecho">C#</p>
                         <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Grupo-2" target="_blank" rel="noopener">jimmyc29/Grupo-2</a></p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener" aria-label="Ver código de Operaciones básicas">Ver código</a></p>
+                        <div class="ventana codigo"><p>Program.cs</p><pre><code><b>switch</b> (operacion)
+{
+    <b>case</b> <i>"suma"</i>:
+        Console.WriteLine(<i>"La suma es: "</i> + (numero1 + numero2));
+        <b>break</b>;
+    <b>case</b> <i>"resta"</i>:
+        Console.WriteLine(<i>"La resta es: "</i> + (numero1 - numero2));
+        <b>break</b>;
+    <b>case</b> <i>"multiplicacion"</i>:
+        Console.WriteLine(<i>"La multiplicacion es: "</i> + (numero1 * numero2));
+        <b>break</b>;
+    …
+}</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/Grupo-2" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Operaciones básicas">Abrir en GitHub</a></div>
                     </li>
-                    <li data-tipo="universidad">
-                        <img src="img/calculadora.webp" alt="Consola con el menú de la calculadora" width="1200" height="750" loading="lazy">
+                    <li class="tarjeta" data-tipo="universidad">
+                        <div class="ventana"><p>Calculadora-Grupo2</p><pre>Bienvenido a la Calculadora
+1. Suma
+2. Resta
+3. Multiplicación
+4. División
+Seleccione una opción: <b>1</b></pre></div>
                         <h3>Calculadora</h3>
                         <p>Base para un ejercicio del equipo Error404. Solo tiene el menú.</p>
                         <p class="hecho">C#</p>
                         <p class="original">Copia. Original: <a href="https://github.com/jimmyc29/Calculadora-Grupo2" target="_blank" rel="noopener">jimmyc29/Calculadora-Grupo2</a></p>
-                        <p class="enlaces-mini"><a href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener" aria-label="Ver código de Calculadora">Ver código</a></p>
+                        <div class="ventana codigo"><p>Program.cs</p><pre><code><b>static</b> <b>void</b> Main()
+{
+    Console.WriteLine(<i>"Bienvenido a la Calculadora"</i>);
+    Console.WriteLine(<i>"1. Suma"</i>);
+    Console.WriteLine(<i>"2. Resta"</i>);
+    Console.WriteLine(<i>"3. Multiplicación"</i>);
+    Console.WriteLine(<i>"4. División"</i>);
+    Console.Write(<i>"Seleccione una opción: "</i>);
+
+    <b>int</b> opcion = <b>int</b>.Parse(Console.ReadLine());
+    <i>// TODO: Implementar la lógica de menú</i>
+}</code></pre></div>
+                        <div class="botones"><a href="https://github.com/RodrigoYalibat/Calculadora-Grupo2" target="_blank" rel="noopener" class="btn" aria-label="Abrir en GitHub: Calculadora">Abrir en GitHub</a></div>
                     </li>
                 </ul>
             </div>
@@ -377,6 +474,6 @@
     </main>
 
     <script src="galeria.js?v=10"></script>
-    <script src="proyectos.js?v=7"></script>
+    <script src="proyectos.js?v=8"></script>
 </body>
 </html>

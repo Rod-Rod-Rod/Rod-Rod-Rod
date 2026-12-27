@@ -35,46 +35,55 @@ filtros.forEach((filtro) => {
 window.addEventListener('hashchange', () => mostrar(elegidoEnEnlace()));
 mostrar(elegidoEnEnlace());
 
-// Atrás de cada proyecto va su versión Prima, copiada de la sección Versiones Prima.
-document.querySelectorAll('[data-prima]').forEach((item) => {
-    const prima = document.getElementById(item.dataset.prima + '-prima');
-    const nombre = item.querySelector('h2').textContent;
+// Arma una tarjeta de dos caras. Cada cara lleva una barra que la voltea.
+function voltear(item, reverso, textos) {
+    const nombre = item.querySelector('h2, h3').textContent;
     const frente = document.createElement('div');
-    const reverso = document.createElement('div');
     const giro = document.createElement('div');
+    const caras = [frente, reverso];
+    let vueltas = 0;
+
     giro.className = 'giro';
     frente.className = 'tarjeta';
     reverso.className = 'tarjeta reverso';
     frente.append(...item.childNodes);
-    reverso.append(...prima.cloneNode(true).childNodes);
-    reverso.querySelector('.hecho').textContent = 'Versión propia y mejorada de mi proyecto de la universidad.';
-    reverso.querySelector('.botones a:last-child').remove();
+    reverso.inert = true;
 
-    let vueltas = 0;
-
-    function mostrarCara(aPrima) {
-        frente.inert = aPrima;
-        reverso.inert = !aPrima;
-    }
-    function flecha(texto, cara, aPrima) {
-        const nueva = document.createElement('button');
-        nueva.type = 'button';
-        nueva.className = 'voltear';
-        nueva.textContent = texto;
-        nueva.setAttribute('aria-label', `${texto} de ${nombre}`);
-        nueva.addEventListener('click', () => {
+    caras.forEach((cara, i) => {
+        const barra = document.createElement('button');
+        barra.type = 'button';
+        barra.className = 'voltear';
+        barra.textContent = textos[i];
+        barra.setAttribute('aria-label', `${textos[i]} de ${nombre}`);
+        barra.addEventListener('click', () => {
+            const otra = caras[1 - i];
             vueltas++; // siempre suma, para que gire hacia el mismo lado
             giro.style.transform = `rotateY(${vueltas * 180}deg)`;
-            mostrarCara(aPrima);
-            (aPrima ? reverso : frente).querySelector('.voltear').focus({ preventScroll: true });
+            otra.inert = false;
+            otra.querySelector('.voltear').focus({ preventScroll: true });
+            cara.inert = true;
         });
-        cara.querySelector('.botones').before(nueva);
-    }
-    flecha('Ver versión Prima', frente, true);
-    flecha('Volver al original', reverso, false);
-    mostrarCara(false);
+        cara.querySelector('.botones').before(barra);
+    });
 
     giro.append(frente, reverso);
     item.classList.replace('tarjeta', 'voltea');
     item.append(giro);
+}
+
+// Atrás de cada proyecto va su versión Prima, copiada de la sección Versiones Prima.
+document.querySelectorAll('[data-prima]').forEach((item) => {
+    const prima = document.getElementById(item.dataset.prima + '-prima');
+    const reverso = document.createElement('div');
+    reverso.append(...prima.cloneNode(true).childNodes);
+    reverso.querySelector('.hecho').textContent = 'Versión propia y mejorada de mi proyecto de la universidad.';
+    reverso.querySelector('.botones a:last-child').remove();
+    voltear(item, reverso, ['Ver versión Prima', 'Volver al original']);
+});
+
+// Atrás de cada práctica va un fragmento de su código.
+document.querySelectorAll('.minis > li').forEach((item) => {
+    const reverso = document.createElement('div');
+    reverso.append(item.querySelector('.codigo'), item.querySelector('.botones').cloneNode(true));
+    voltear(item, reverso, ['Ver el código', 'Volver al resultado']);
 });
