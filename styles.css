@@ -422,23 +422,171 @@ section.puerta {
     min-height: 1.6em;
 }
 
-/* La luz está detrás: se ve por la rendija de abajo y llena todo cuando se abre. */
+/* La luz está detrás: crece con cada pista y llena todo cuando se abre. */
+.entrada {
+    position: relative;
+    width: clamp(12rem, 24vw, 17rem);
+}
+
+.entrada::after {
+    content: '';
+    position: absolute;
+    inset: 100% -35% auto;
+    height: 5rem;
+    background: linear-gradient(rgb(244 241 234 / 0.5), transparent);
+    clip-path: polygon(26% 0, 74% 0, 100% 100%, 0 100%);
+    opacity: calc(0.15 + var(--luz, 0) * 0.85);
+}
+
+.tragaluz {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    overflow: visible;
+}
+
+.tragaluz path {
+    fill: #1c1c1c;
+    stroke: var(--linea);
+}
+
+.tragaluz .prendida {
+    fill: #b3202a;
+    stroke: none;
+    filter: drop-shadow(0 0 7px rgb(214 52 62 / 0.75));
+}
+
+.tragaluz .prendida:nth-of-type(5) {
+    fill: #3ddc84;
+    filter: drop-shadow(0 0 7px rgb(61 220 132 / 0.75));
+}
+
+.tragaluz text {
+    fill: var(--blanco);
+    font: 400 26px var(--titulos);
+    text-anchor: middle;
+}
+
 .marco {
-    width: clamp(11rem, 20vw, 15rem);
-    aspect-ratio: 1 / 2;
-    padding: 0 0 5px;
+    aspect-ratio: 5 / 8;
+    padding-bottom: 5px;
     background: #fff;
-    box-shadow: 0 0 2.5rem rgb(244 241 234 / 0.22);
+    box-shadow: 0 0 calc(1rem + var(--luz, 0) * 3rem) rgb(244 241 234 / 0.25);
     perspective: 60rem;
 }
 
+/* Los dos paneles hundidos de la puerta van dibujados en el fondo. */
 .hoja {
+    position: relative;
     height: 100%;
-    background: #101411;
     border: 1px solid var(--linea);
     border-bottom: 0;
+    background: #141a16;
     transform-origin: left;
     transition: transform 1.6s ease-in;
+}
+
+.hoja::before,
+.hoja::after {
+    content: '';
+    position: absolute;
+    inset: 38% 12% 6%;
+    border: 2px solid;
+    border-color: #060807 #2c352f #2c352f #060807;
+    background: #0f1411;
+}
+
+.hoja::after {
+    inset: 6% 12% 66%;
+}
+
+.mirilla {
+    position: absolute;
+    z-index: 1;
+    top: 13%;
+    left: 32%;
+    width: 36%;
+    overflow: hidden;
+}
+
+#iris {
+    transition: transform 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mirilla {
+        animation: parpadear 6s infinite;
+    }
+
+    .graba::before {
+        animation: titilar 1.2s steps(2, jump-none) infinite;
+    }
+}
+
+@keyframes parpadear {
+    0%, 95%, 100% { transform: none; }
+    97.5% { transform: scaleY(0.06); }
+}
+
+@keyframes titilar {
+    to { opacity: 0; }
+}
+
+.crupier {
+    margin-top: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    background: var(--verde);
+}
+
+#luces {
+    font-weight: 700;
+}
+
+.puerta .crupier p + p {
+    margin-top: 0.25rem;
+}
+
+.puerta details {
+    margin-top: 1.25rem;
+}
+
+.puerta summary {
+    width: fit-content;
+    padding-block: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.camara {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--linea);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.camara #reloj {
+    margin-left: auto;
+}
+
+.graba::before {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: #e5333f;
+}
+
+#compartido {
+    margin-top: 1rem;
+    min-height: 1.6em;
 }
 
 .hoja.entreabierta {
@@ -731,8 +879,8 @@ textarea {
 
 .tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
 }
 
 .tarjeta {
@@ -745,7 +893,7 @@ textarea {
 }
 
 .tarjeta > :not(img) {
-    margin-inline: 1.5rem;
+    margin-inline: 1.15rem;
 }
 
 .tarjeta img {
@@ -762,19 +910,76 @@ textarea {
     filter: brightness(0.82);
 }
 
+/* La categoría va sobre la orilla de la captura. */
+.tarjeta .tipo {
+    z-index: 1;
+    align-self: flex-start;
+    margin-top: -0.95rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    background: var(--verde);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.tarjeta .btn {
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+}
+
+.tarjeta h2,
 .tarjeta h3 {
-    margin-block: 1.4rem 0.4rem;
-    font: 800 1.45rem/1.2 'Archivo', Arial, sans-serif;
+    margin-block: 0.8rem 0.4rem;
+    font: 800 1.3rem/1.2 'Archivo', Arial, sans-serif;
     text-transform: none;
 }
 
-.tarjeta p + p:not(.hecho) {
-    margin-top: 0.6rem;
+.tarjeta .botones {
+    gap: 0.5rem;
+    margin-block: auto 1.15rem;
+    padding-top: 1.25rem;
 }
 
-.tarjeta .botones {
-    margin-block: auto 1.5rem;
-    padding-top: 1.25rem;
+.tarjeta p:not([class]) + p:not([class]) {
+    margin-top: 0.75rem;
+}
+
+/* La principal ocupa toda la fila. Si hay espacio, la captura va a la izquierda. */
+.ancha {
+    grid-column: 1 / -1;
+}
+
+.ancha img {
+    aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 78rem) {
+    .ancha {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-rows: auto auto auto auto 1fr;
+    }
+
+    .ancha img {
+        grid-row: 1 / -1;
+        height: 100%;
+        object-position: left;
+        border-right: 1px solid var(--linea);
+        border-bottom: 0;
+    }
+
+    .ancha > :not(img) {
+        grid-column: 2;
+    }
+
+    .ancha .tipo {
+        justify-self: start;
+        margin-top: 1.15rem;
+    }
+
+    .ancha .botones {
+        align-self: end;
+    }
 }
 
 .filtros [aria-current],
@@ -783,16 +988,10 @@ textarea {
     color: var(--negro);
 }
 
-.tarjeta .estado {
-    margin: 0;
-}
-
 [hidden] {
     display: none !important;
 }
 
-#trabajo,
-#universidad,
 #desarrollo {
     padding-top: 5rem;
 }
@@ -919,40 +1118,6 @@ textarea {
 
 .cuadritos [aria-current] {
     border-color: var(--blanco);
-}
-
-.relato {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 3rem;
-    margin-top: 3rem;
-}
-
-.relato h3,
-.idiomas-titulo {
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
-}
-
-.relato p + p {
-    margin-top: 1rem;
-}
-
-.idiomas-titulo {
-    margin-top: 3rem;
-}
-
-.idiomas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.idiomas li {
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    background: var(--verde);
-    font-weight: 700;
 }
 
 .estado {
@@ -1086,6 +1251,64 @@ textarea {
     font-size: 1.15rem;
 }
 
+/* Prácticas: más sencillas que las tarjetas, para que no compitan con ellas. */
+.mas {
+    margin-top: 4.5rem;
+}
+
+.mas h2 {
+    margin-bottom: 1.5rem;
+}
+
+.minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 2.5rem 1.25rem;
+}
+
+.minis li {
+    display: flex;
+    flex-direction: column;
+}
+
+.minis img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+.minis h3 {
+    margin-block: 0.9rem 0.3rem;
+    font: 800 1.2rem/1.2 'Archivo', Arial, sans-serif;
+    text-transform: none;
+}
+
+.original {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.enlaces-mini {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-weight: 700;
+}
+
+.enlaces-mini a {
+    padding-block: 0.4rem;
+}
+
+.cuentas {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+}
+
 section + section {
     padding-top: 0;
 }
@@ -1149,8 +1372,6 @@ footer {
         padding-block: 3.5rem;
     }
 
-    #trabajo,
-    #universidad,
     #desarrollo {
         padding-top: 3.5rem;
     }
@@ -1205,13 +1426,19 @@ footer {
         padding-bottom: 2.5rem;
     }
 
-    .marco {
+    .entrada {
+        order: -1;
         justify-self: center;
+        width: 9.5rem;
+        margin-bottom: 4rem;
+    }
+
+    .entrada::after {
+        height: 3.5rem;
     }
 
     .inicio,
     .puerta,
-    .relato,
     .fuertes,
     .trayecto li,
     .contacto,

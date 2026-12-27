@@ -98,7 +98,48 @@ if (JUEGO) {
         seccion.hidden = pasada || !Pasos.puerta();
         document.getElementById('nada').hidden = pasada || Pasos.puerta();
         hoja.classList.toggle('entreabierta', Pasos.leer() >= 5);
+        const luces = Pasos.luces();
+        const total = luces.filter(Boolean).length;
+        document.querySelectorAll('#tragaluz path').forEach((luz, i) => luz.classList.toggle('prendida', luces[i]));
+        document.getElementById('luces').textContent = `${total} de 5 luces encendidas`;
+        document.getElementById('pista').textContent = Pasos.pista();
+        seccion.style.setProperty('--luz', total / 5);
     }
+
+    // El ojo de la mirilla sigue el puntero.
+    const iris = document.getElementById('iris');
+    addEventListener('pointermove', (e) => {
+        if (seccion.hidden || quieto.matches) return;
+        const caja = iris.ownerSVGElement.getBoundingClientRect();
+        const dx = e.clientX - caja.left - caja.width / 2;
+        const dy = e.clientY - caja.top - caja.height / 2;
+        const lejos = Math.max(120, Math.hypot(dx, dy));
+        iris.style.transform = `translate(${dx / lejos * 24}px, ${dy / lejos * 8}px)`;
+    });
+
+    // El reloj de la cámara nunca llega a las 3:15.
+    const reloj = document.getElementById('reloj');
+    let segundo = 0;
+    setInterval(() => {
+        segundo = (segundo + 1) % 60;
+        reloj.textContent = `3:14:${String(segundo).padStart(2, '0')}`;
+    }, 1000);
+
+    // Comparte la portada, no la puerta: quien llegue tiene que encontrarla.
+    document.getElementById('compartir').addEventListener('click', async () => {
+        const text = 'Hay una puerta escondida en este portafolio. La abrí a las 3:14. ¿La encuentras?';
+        const url = new URL('./', location.href).href;
+        const estado = document.getElementById('compartido');
+        if (navigator.share) {
+            try { return await navigator.share({ text, url }); } catch (error) { if (error.name === 'AbortError') return; }
+        }
+        try {
+            await navigator.clipboard.writeText(`${text} ${url}`);
+            estado.textContent = 'Copiado. Pégalo donde quieras.';
+        } catch {
+            estado.textContent = `${text} ${url}`;
+        }
+    });
 
     campo.addEventListener('input', () => {
         pintar();
