@@ -77,11 +77,13 @@
         terminar();
     }
 
-    // Quien pierde dos partidas ya se quedó a jugar: la bola se sale de la mesa, rompe la pantalla y deja un anuncio.
+    // Quien pierde dos partidas ya se quedó a jugar: la bola se sale de la mesa y rompe la pantalla.
     async function escapar() {
         Pasos.guardar(1);
-        const anuncio = document.getElementById('anuncio');
-        if (quieto.matches) return anuncio.showModal();
+        if (quieto.matches) {
+            voz.textContent = Pasos.pista();
+            return;
+        }
 
         boton.disabled = true;
         const caja = lienzo.getBoundingClientRect();
@@ -101,11 +103,9 @@
         document.querySelector('main').animate(
             { transform: ['translate(0)', 'translate(-14px, 9px)', 'translate(12px, -8px)', 'translate(-7px, 4px)', 'translate(0)'] },
             { duration: 380 });
-        setTimeout(() => {
-            boton.disabled = false;
-            anuncio.showModal();
-        }, 750);
-        anuncio.addEventListener('close', () => grieta.remove(), { once: true });
+        voz.textContent = Pasos.pista();
+        boton.disabled = false;
+        grieta.animate({ opacity: [1, 0] }, { duration: 900, delay: 1800, fill: 'both' }).finished.then(() => grieta.remove());
     }
 
     // Vidrio roto: rayos torcidos desde el centro y anillos que los unen.
@@ -236,14 +236,6 @@
         lienzo.width = lienzo.height = Math.round(lienzo.clientWidth * Math.min(2, devicePixelRatio));
         dibujar();
     }).observe(lienzo);
-
-    document.getElementById('cerrar-anuncio').addEventListener('click', () => {
-        document.getElementById('anuncio').close();
-    });
-    document.getElementById('reclamar').addEventListener('click', (e) => {
-        e.target.hidden = true;
-        document.getElementById('anuncio-texto').textContent = 'Tarde. Ya va por el espacio, entre planetas con número.';
-    });
 
     // Antes de una jugada verde, la bola no debe caer pegada a esa casilla: el tiro saldría de lado.
     function lejosDelVerde(angulo, desvio) {
