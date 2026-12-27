@@ -927,6 +927,10 @@ textarea {
     aspect-ratio: 16 / 9;
 }
 
+#desarrollo .mas .tarjeta img {
+    aspect-ratio: 1200 / 750;
+}
+
 @media (min-width: 60rem) {
     #desarrollo .tarjetas {
         grid-template-columns: 1fr 1fr;
@@ -1241,10 +1245,6 @@ textarea {
 .mas > p {
     max-width: 38rem;
     margin-bottom: 2rem;
-}
-
-.minis .claro {
-    filter: brightness(0.82);
 }
 
 .minis {
