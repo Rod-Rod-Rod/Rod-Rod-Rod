@@ -55,20 +55,24 @@ document.querySelectorAll('[data-prima]').forEach((item) => {
         frente.inert = aPrima;
         reverso.inert = !aPrima;
     }
-    function boton(texto, detalle, cara, aPrima) {
-        const nuevo = document.createElement('button');
-        nuevo.type = 'button';
-        nuevo.className = 'btn';
-        nuevo.textContent = texto;
-        nuevo.setAttribute('aria-label', `${texto} de ${detalle}`);
-        nuevo.addEventListener('click', () => {
+    function flecha(texto, etiqueta, cara, aPrima) {
+        const nueva = document.createElement('button');
+        const fila = document.createElement('div');
+        const hecho = cara.querySelector('.hecho');
+        nueva.type = 'button';
+        nueva.className = 'voltear';
+        nueva.textContent = texto;
+        nueva.setAttribute('aria-label', `${etiqueta} de ${nombre}`);
+        nueva.addEventListener('click', () => {
             voltear(aPrima);
-            (aPrima ? reverso : frente).querySelector('button').focus({ preventScroll: true });
+            (aPrima ? reverso : frente).querySelector('.voltear').focus({ preventScroll: true });
         });
-        cara.querySelector('.botones').append(nuevo);
+        fila.className = 'vuelta';
+        hecho.replaceWith(fila);
+        fila.append(hecho, nueva);
     }
-    boton('Ver versión Prima', nombre, frente, true);
-    boton('Volver al original', nombre, reverso, false);
+    flecha('Prima', 'Ver versión Prima', frente, true);
+    flecha('Original', 'Volver al original', reverso, false);
     voltear(false);
 
     giro.append(frente, reverso);
