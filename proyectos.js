@@ -50,30 +50,29 @@ document.querySelectorAll('[data-prima]').forEach((item) => {
     reverso.querySelector('.hecho').textContent = 'Versión propia y mejorada de mi proyecto de la universidad.';
     reverso.querySelector('.botones a:last-child').remove();
 
-    function voltear(aPrima) {
-        giro.classList.toggle('volteada', aPrima);
+    let vueltas = 0;
+
+    function mostrarCara(aPrima) {
         frente.inert = aPrima;
         reverso.inert = !aPrima;
     }
     function flecha(texto, etiqueta, cara, aPrima) {
         const nueva = document.createElement('button');
-        const fila = document.createElement('div');
-        const hecho = cara.querySelector('.hecho');
         nueva.type = 'button';
         nueva.className = 'voltear';
         nueva.textContent = texto;
         nueva.setAttribute('aria-label', `${etiqueta} de ${nombre}`);
         nueva.addEventListener('click', () => {
-            voltear(aPrima);
+            vueltas++; // siempre suma, para que gire hacia el mismo lado
+            giro.style.transform = `rotateY(${vueltas * 180}deg)`;
+            mostrarCara(aPrima);
             (aPrima ? reverso : frente).querySelector('.voltear').focus({ preventScroll: true });
         });
-        fila.className = 'vuelta';
-        hecho.replaceWith(fila);
-        fila.append(hecho, nueva);
+        cara.querySelector('.botones').before(nueva);
     }
     flecha('Prima', 'Ver versión Prima', frente, true);
     flecha('Original', 'Volver al original', reverso, false);
-    voltear(false);
+    mostrarCara(false);
 
     giro.append(frente, reverso);
     item.classList.replace('tarjeta', 'voltea');
