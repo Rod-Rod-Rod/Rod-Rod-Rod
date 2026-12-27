@@ -195,7 +195,7 @@ h1 {
     text-wrap: balance;
 }
 
-/* La bola que se sale, el vidrio roto y el anuncio de mentira */
+/* La bola que se sale, y el vidrio roto */
 .bola-fuera {
     position: fixed;
     top: -5rem;
@@ -218,66 +218,6 @@ h1 {
     stroke: #fff;
     stroke-width: 2;
     pointer-events: none;
-}
-
-.anuncio {
-    width: min(27rem, calc(100% - 2.5rem));
-    margin: auto;
-    padding: 2.25rem 1.5rem 1.5rem;
-    border: 10px dashed var(--blanco);
-    border-radius: 6px;
-    background: #b3202a;
-    color: var(--blanco);
-    text-align: center;
-}
-
-.anuncio::backdrop {
-    background: rgb(0 0 0 / 0.45);
-}
-
-.anuncio h2 {
-    margin: 0.75rem 0;
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
-}
-
-.anuncio .premio {
-    display: inline-block;
-    padding: 0.2rem 0.9rem;
-    border-radius: 6px;
-    background: #000;
-    font-weight: 800;
-}
-
-.anuncio .btn {
-    width: 100%;
-    margin: 1.5rem 0 1rem;
-}
-
-.anuncio small {
-    font-size: 0.9375rem;
-}
-
-.cerrar {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 3rem;
-    height: 3rem;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: 700 2rem/1 'Archivo', Arial, sans-serif;
-    cursor: pointer;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .anuncio[open] {
-        animation: brincar 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
-    }
-}
-
-@keyframes brincar {
-    from { transform: scale(0.2) rotate(-14deg); }
 }
 
 /* La puerta */
@@ -567,6 +507,15 @@ section.puerta {
 
 .puerta .crupier p + p {
     margin-top: 0.25rem;
+}
+
+.crupier #ayudas p {
+    margin-top: 0.75rem;
+}
+
+.crupier .btn {
+    min-height: 2.75rem;
+    margin-top: 1rem;
 }
 
 .puerta details {

@@ -104,8 +104,35 @@ if (JUEGO) {
         document.querySelectorAll('#tragaluz path').forEach((luz, i) => luz.classList.toggle('prendida', luces[i]));
         document.getElementById('luces').textContent = `${total} de 5 luces encendidas`;
         document.getElementById('pista').textContent = Pasos.pista();
+        ayudar(Pasos.pedidas());
         seccion.style.setProperty('--luz', total / 5);
     }
+
+    // El Crupier suelta una pista más cada vez. Con la última sale el enlace y se va el botón.
+    const ayudas = document.getElementById('ayudas');
+    const otra = document.getElementById('otra-pista');
+    let dadas = 0;
+    function ayudar(cuantas) {
+        const { textos, enlace } = Pasos.ayudas();
+        dadas = Math.min(cuantas, textos.length);
+        const lineas = textos.slice(0, dadas).map((texto) => {
+            const p = document.createElement('p');
+            p.textContent = texto;
+            return p;
+        });
+        otra.hidden = dadas === textos.length;
+        if (otra.hidden) {
+            const a = document.createElement('a');
+            [a.textContent, a.href] = enlace;
+            lineas.push(a);
+        }
+        ayudas.replaceChildren(...lineas);
+    }
+    otra.addEventListener('click', () => {
+        Pasos.pedidas(dadas + 1);
+        ayudar(dadas + 1);
+        if (otra.hidden) ayudas.querySelector('a').focus();
+    });
 
     // El ojo de la mirilla sigue el puntero y, al escribir, la casilla que toca.
     const iris = document.getElementById('iris');
