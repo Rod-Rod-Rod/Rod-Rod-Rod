@@ -486,6 +486,64 @@ section.puerta {
     margin-top: 1.25rem;
 }
 
+.adentro .completo {
+    margin: 0 auto;
+}
+
+.adentro .completo h1 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 8.4vw, 3.75rem);
+}
+
+.completo h2 {
+    margin-top: 5rem;
+}
+
+.completo h3 {
+    margin: 3.5rem 0 1.25rem;
+    scroll-margin-top: 1.5rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+}
+
+.completo .fin {
+    margin-top: 3rem;
+    font-weight: 700;
+}
+
+.completo .botones {
+    margin-top: 3rem;
+}
+
+.indice {
+    margin-top: 2rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+.indice summary {
+    padding: 0.5rem 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.indice ul {
+    margin: 0;
+    padding: 0 0 0.5rem;
+    list-style: none;
+}
+
+.indice a {
+    display: block;
+    padding: 0.35rem 0;
+}
+
+.indice .parte-indice {
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
 .libro .hecho {
     padding-top: 1.25rem;
     border-top: 1px solid var(--linea);
