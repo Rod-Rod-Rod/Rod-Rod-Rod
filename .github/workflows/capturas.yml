@@ -32,8 +32,8 @@ jobs:
         run: |
           git add img
           if git diff --cached --quiet; then echo "Nada cambió"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Rod-Rod-Rod"
+          git config user.email "contactoraydc@gmail.com"
           git commit -m "Actualizar capturas"
           git pull --rebase
           git push
