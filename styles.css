@@ -935,10 +935,6 @@ textarea {
     #desarrollo .tarjetas {
         grid-template-columns: 1fr 1fr;
     }
-
-    #desarrollo .mas .tarjetas {
-        grid-template-columns: repeat(3, 1fr);
-    }
 }
 
 .filtros [aria-current],

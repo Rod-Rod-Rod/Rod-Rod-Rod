@@ -79,15 +79,16 @@ const CAPTURAS = {
             await p.waitForTimeout(5000); // espera a que se quite el aviso
         }
     },
-    'circuitos-prima': { url: `${ROD}/Rod-Rod-Rod/circuitos-prima/`, ...tarjeta(1000) },
+    'circuitos-prima': { url: `${ROD}/circuitos-prima/`, ...tarjeta(1000) },
     'frecuencia-prima': {
-        url: `${ROD}/Rod-Rod-Rod/frecuencia-prima/`, ...tarjeta(1000),
+        url: `${ROD}/frecuencia-prima/`, ...tarjeta(1000),
         antes: (p) => p.evaluate(() => document.querySelector('.graficas').scrollIntoView())
     },
     'lockbyte-prima': {
-        url: `${ROD}/Rod-Rod-Rod/lockbyte-prima/`, ...tarjeta(1000),
+        url: `${ROD}/lockbyte-prima/`, ...tarjeta(1000),
         distinto: 0.2 // las fechas siempre cambian
     },
+    'flujo-prima': { url: `${ROD}/flujo-prima/`, ...tarjeta(1000) },
     lockbyte: { url: `${ROD}/PROYSMEESTRE3/`, ...tarjeta(900) },
     conta2: { url: `${ROD}/conta2/`, ...tarjeta(1000) },
     ekipment: { url: 'https://www.ekipment-gt.com/quienes-somos', ...tarjeta(960), espera: 4000 }
