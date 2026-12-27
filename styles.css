@@ -944,12 +944,10 @@ textarea {
     margin-top: 0.75rem;
 }
 
-/* La principal ocupa toda la fila. Si hay espacio, la captura va a la izquierda. */
-.ancha {
-    grid-column: 1 / -1;
+#desarrollo .tarjeta {
+    padding-bottom: 1.5rem;
 }
 
-.ancha img,
 #desarrollo .tarjeta img {
     aspect-ratio: 16 / 9;
 }
@@ -957,35 +955,6 @@ textarea {
 @media (min-width: 60rem) {
     #desarrollo .tarjetas {
         grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (min-width: 78rem) {
-    .ancha {
-        display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        grid-template-rows: auto auto auto auto 1fr;
-    }
-
-    .ancha img {
-        grid-row: 1 / -1;
-        height: 100%;
-        object-position: left;
-        border-right: 1px solid var(--linea);
-        border-bottom: 0;
-    }
-
-    .ancha > :not(img) {
-        grid-column: 2;
-    }
-
-    .ancha .tipo {
-        justify-self: start;
-        margin-top: 1.15rem;
-    }
-
-    .ancha .botones {
-        align-self: end;
     }
 }
 
@@ -1118,21 +1087,6 @@ textarea {
     opacity: 0.55;
 }
 
-/* Las seis de Circunferencia se reparten el alto de la captura grande. */
-@media (min-width: 78.01rem) {
-    .desarrollo .cuadritos {
-        height: 0;
-        min-height: 100%;
-        gap: 0.6rem;
-    }
-
-    .desarrollo .cuadritos button {
-        flex: 1 1 0;
-        min-height: 0;
-        aspect-ratio: auto;
-    }
-}
-
 .cuadritos button:hover img,
 .cuadritos [aria-current] img {
     opacity: 1;
@@ -1140,6 +1094,33 @@ textarea {
 
 .cuadritos [aria-current] {
     border-color: var(--blanco);
+}
+
+/* Carrete: la captura a todo el ancho y las miniaturas debajo. */
+.carrete {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 70rem;
+}
+
+.carrete .cuadritos {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.carrete .cuadritos button {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+#desarrollo .carrete {
+    margin: 2rem 0;
+}
+
+@media (max-width: 44rem) {
+    .carrete .cuadritos {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 }
 
 .estado {
